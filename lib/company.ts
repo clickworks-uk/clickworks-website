@@ -93,4 +93,4 @@ export const PRIVACY_CONTACT = COMPANY.privacyEmail || COMPANY.contactEmail;
 export const FORM_ENDPOINT = "/api/enquiry";
 
 /** Review date shown on the policy pages. */
-export const POLICY_UPDATED = "2 November 2026";
+export const POLICY_UPDATED = "29 November 2026";
