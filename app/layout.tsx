@@ -20,11 +20,16 @@ const interDisplay = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Clickworks — Real people, real results",
+  /*
+    The home page's title, and the fallback for any page that sets none.
+    A plain hyphen, matching the holding page, so the two read as one brand
+    in a results list. The inner pages keep their own "Page — Clickworks".
+  */
+  title: "Clickworks - Digital Marketing Agency",
   description:
     "Clickworks pairs world-class strategists with AI that never sleeps. Websites, social media and branding, built on evidence.",
   openGraph: {
-    title: "Clickworks — Real people, real results",
+    title: "Clickworks - Digital Marketing Agency",
     description:
       "Websites, social media and branding, built on evidence-based strategy.",
     type: "website",
