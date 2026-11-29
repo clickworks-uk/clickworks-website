@@ -5,7 +5,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { SERVICE_SLIDES } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Services — Clickworks",
+  title: "Services - Clickworks",
   description:
     "Web development, social media, branding, SEO, digital marketing, consultation, graphic design and software development.",
 };

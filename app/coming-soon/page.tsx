@@ -6,7 +6,7 @@ import { Instagram, Linkedin, Youtube } from "lucide-react";
 import { COMPANY, SOCIALS, SOCIAL_HANDLE, TRADING_NAME } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Coming soon — Clickworks",
+  title: "Coming soon - Clickworks",
   description: "Clickworks is on its way.",
 };
 

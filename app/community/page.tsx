@@ -3,7 +3,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { Testimonials } from "@/components/Testimonials";
 
 export const metadata: Metadata = {
-  title: "Community — Clickworks",
+  title: "Community - Clickworks",
   description: "Life with Clickworks, straight from the people we work with.",
 };
 

@@ -3,7 +3,7 @@ import { LegalPage, LegalSection } from "@/components/LegalPage";
 import { COMPANY, PRIVACY_CONTACT, TRADING_NAME } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Clickworks",
+  title: "Terms of Service - Clickworks",
   description: "The terms on which the Clickworks website is made available.",
 };
 

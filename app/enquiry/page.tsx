@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { EnquiryForm } from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
-  title: "Enquiry — Clickworks",
+  title: "Enquiry - Clickworks",
   description: "Tell us what you are trying to grow.",
 };
 

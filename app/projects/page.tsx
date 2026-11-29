@@ -6,7 +6,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { PROJECTS } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Projects — Clickworks",
+  title: "Projects - Clickworks",
   description: "Selected work from Clickworks.",
 };
 

@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { COMPANY, SOCIALS, TRADING_NAME } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Contact — Clickworks",
+  title: "Contact - Clickworks",
   description: "How to get in touch with the Clickworks team.",
 };
 

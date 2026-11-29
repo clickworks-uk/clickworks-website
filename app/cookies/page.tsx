@@ -4,7 +4,7 @@ import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { PRIVACY_CONTACT, TRACKING_ENABLED } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy — Clickworks",
+  title: "Cookie Policy - Clickworks",
   description: "Which cookies this site sets, and how to control them.",
 };
 

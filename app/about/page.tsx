@@ -4,7 +4,7 @@ import { VideoFrame } from "@/components/VideoFrame";
 import { ServiceCarousel } from "@/components/ServiceCarousel";
 
 export const metadata: Metadata = {
-  title: "About Us — Clickworks",
+  title: "About Us - Clickworks",
   description: "Why Clickworks exists, and the founder behind it.",
 };
 

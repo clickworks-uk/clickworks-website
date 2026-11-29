@@ -3,7 +3,7 @@ import { LegalPage, LegalSection } from "@/components/LegalPage";
 import { PRIVACY_CONTACT, TRACKING_ENABLED, TRADING_NAME } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Clickworks",
+  title: "Privacy Policy - Clickworks",
   description:
     "What Clickworks collects, why, and the rights you have over it under the UK GDPR and CCPA.",
 };

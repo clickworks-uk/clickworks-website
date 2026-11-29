@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   /*
     The home page's title, and the fallback for any page that sets none.
     A plain hyphen, matching the holding page, so the two read as one brand
-    in a results list. The inner pages keep their own "Page — Clickworks".
+    in a results list. The inner pages use the same hyphen: "Page - Clickworks".
   */
   title: "Clickworks - Digital Marketing Agency",
   description:
