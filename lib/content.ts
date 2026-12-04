@@ -35,6 +35,7 @@ export const PROJECTS: Project[] = [
   {
     client: "Purus Clean",
     logo: "/projects/purus-clean.png",
+    photo: "/projects/purus-clean-cover.webp",
     href: "https://getpurusclean.com/",
   },
   { client: "URprint" },

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { Carousel } from "@/components/Carousel";
 import { PROJECTS, type Project } from "@/lib/content";
 
@@ -43,58 +42,48 @@ function ProjectCard({ project }: { project: Project }) {
         />
       )}
 
-      <div className="absolute inset-0 flex flex-col justify-between p-6">
-        {/*
-          Mirrors the play button on a testimonial card, so the two rails
-          carry the same mark in the same corner. Only on cards that go
-          somewhere: an arrow on a card that does not link is a lie.
-        */}
-        {project.href ? (
-          <span className="ml-auto flex size-10 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25 backdrop-blur-sm transition-colors group-hover:bg-white/25">
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-4 text-white"
-              strokeWidth={2.25}
+      {/*
+        A scrim over any photo, so white artwork stays readable whatever the
+        picture underneath is doing. Not drawn when there is no photo: the
+        card's own gradient is already dark enough.
+      */}
+      {project.photo && (
+        <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
+      )}
+
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+        {project.logo ? (
+          /*
+            Logos are white artwork, so they sit straight on the card rather
+            than in a panel. Capped on both axes so a wide wordmark and a
+            square mark end up reading at the same weight.
+          */
+          <span className="relative block h-10 w-[62%]">
+            <Image
+              src={project.logo}
+              alt={project.client}
+              fill
+              sizes="(max-width: 640px) 50vw, 320px"
+              className="object-contain"
             />
           </span>
         ) : (
-          <span />
+          <span className="block text-xl font-semibold tracking-tight text-white">
+            {project.client}
+          </span>
         )}
 
-        <div>
-          {project.logo ? (
-            /*
-              Logos are white artwork, so they sit straight on the card
-              rather than in a panel. Height-capped so a wide wordmark and a
-              square mark end up looking the same weight.
-            */
-            <span className="relative block h-14 w-full">
-              <Image
-                src={project.logo}
-                alt={project.client}
-                fill
-                sizes="(max-width: 640px) 50vw, 320px"
-                className="object-contain object-left"
-              />
-            </span>
-          ) : (
-            <span className="block text-xl font-semibold tracking-tight text-white">
-              {project.client}
-            </span>
-          )}
+        {project.discipline && (
+          <span className="block text-xs font-medium uppercase tracking-[0.14em] text-white/55">
+            {project.discipline}
+          </span>
+        )}
 
-          {project.discipline && (
-            <span className="mt-3 block text-xs font-medium uppercase tracking-[0.14em] text-white/55">
-              {project.discipline}
-            </span>
-          )}
-
-          {project.summary && (
-            <span className="mt-2 block text-sm leading-snug text-white/70">
-              {project.summary}
-            </span>
-          )}
-        </div>
+        {project.summary && (
+          <span className="block text-sm leading-snug text-white/70">
+            {project.summary}
+          </span>
+        )}
       </div>
     </>
   );
