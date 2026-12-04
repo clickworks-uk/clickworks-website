@@ -51,14 +51,14 @@ function ProjectCard({ project }: { project: Project }) {
         <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
       )}
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-end gap-3 p-6 text-center">
         {project.logo ? (
           /*
             Logos are white artwork, so they sit straight on the card rather
             than in a panel. Capped on both axes so a wide wordmark and a
             square mark end up reading at the same weight.
           */
-          <span className="relative block h-10 w-[62%]">
+          <span className="relative block h-12 w-[72%]">
             <Image
               src={project.logo}
               alt={project.client}
