@@ -7,6 +7,13 @@
 export type Project = {
   client: string;
   /**
+   * The client's logo, for the card front. White artwork, because the cards
+   * are dark. Without one the card shows the client's name set in type.
+   */
+  logo?: string;
+  /** Where the card goes. Without one the card is not a link. */
+  href?: string;
+  /**
    * What the work was — "Website", "Branding", "Social Media". Optional
    * because the client names landed before the detail did; the card leaves
    * the line out rather than guessing at it.
@@ -25,6 +32,11 @@ export type Project = {
   name is worse than a sparse card.
 */
 export const PROJECTS: Project[] = [
+  {
+    client: "Purus Clean",
+    logo: "/projects/purus-clean.png",
+    href: "https://getpurusclean.com/",
+  },
   { client: "URprint" },
   { client: "Jatt Life" },
   { client: "Affitto Properties" },
