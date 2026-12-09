@@ -68,8 +68,11 @@ function ServicePanel({
   return (
     <section
       className={clsx(
+        // Tight stack at the top, artwork filling the space below, as
+        // in the reference. Generous padding with a centred group reads as
+        // floating rather than composed.
         "flex flex-col items-center px-6 text-center",
-        full ? "py-16 sm:py-24" : "py-14 sm:py-20",
+        full ? "pb-14 pt-12 sm:pb-20 sm:pt-16" : "pb-12 pt-10 sm:pb-16 sm:pt-14",
         tone === "grey" && "bg-paper-soft",
         tone === "light" && "bg-[#fbfbfd]",
         dark && "bg-ink",
@@ -87,7 +90,7 @@ function ServicePanel({
 
       <p
         className={clsx(
-          "mt-3 max-w-[36ch] text-balance leading-snug",
+          "mt-2 max-w-[36ch] text-balance leading-snug",
           full ? "text-base sm:text-lg" : "text-sm sm:text-base",
           dark ? "text-white/65" : "text-ink-muted",
         )}
@@ -102,7 +105,7 @@ function ServicePanel({
       */}
       <Link
         href={`/enquiry?service=${service.slug}`}
-        className="mt-6 inline-flex items-center justify-center rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        className="mt-5 inline-flex items-center justify-center rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       >
         Learn more
         <span className="sr-only"> about {service.label}</span>
@@ -118,8 +121,8 @@ function ServicePanel({
           className={clsx(
             "mt-10 object-contain",
             full
-              ? "size-[clamp(150px,30vw,300px)]"
-              : "size-[clamp(120px,24vw,200px)]",
+              ? "size-[clamp(180px,34vw,360px)]"
+              : "size-[clamp(140px,26vw,240px)]",
             // The halftone is black ink; on a dark panel it has to flip.
             dark && "invert",
           )}

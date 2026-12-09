@@ -41,7 +41,9 @@ function ServiceTile({
   return (
     <article
       className={clsx(
-        "flex h-full flex-col items-center px-6 pb-10 pt-12 text-center sm:pt-16",
+        // Same proportions as the services page: a tight stack at the
+        // top, artwork filling the space below.
+        "flex h-full flex-col items-center px-6 pb-12 pt-10 text-center sm:pb-16 sm:pt-14",
         dark ? "bg-ink" : "bg-paper-soft",
       )}
     >
@@ -79,7 +81,7 @@ function ServiceTile({
           height={420}
           sizes="(max-width: 640px) 50vw, 240px"
           className={clsx(
-            "mt-8 size-[clamp(120px,24vw,210px)] object-contain",
+            "mt-10 size-[clamp(140px,26vw,250px)] object-contain",
             // The halftone is black ink; on a dark tile it has to flip.
             dark && "invert",
           )}
