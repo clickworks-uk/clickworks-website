@@ -130,13 +130,6 @@ export const SERVICE_SLIDES: ServiceSlide[] = [
     image: "/services/consultation.png",
   },
   {
-    label: "Graphic Design",
-    slug: "graphic-design",
-    description:
-      "Artwork, assets and print that carry the brand everywhere it appears.",
-    image: "/services/tag.png",
-  },
-  {
     label: "Cyber Security",
     slug: "cyber-security",
     description:

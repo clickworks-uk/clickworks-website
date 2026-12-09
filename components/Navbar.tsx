@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Wordmark } from "@/components/Wordmark";
-import { NavDropdown } from "@/components/NavDropdown";
 import { ENQUIRY_HREF } from "@/lib/links";
 import { NAV_LINKS } from "@/lib/nav";
 import { clsx } from "@/lib/clsx";
@@ -16,8 +15,6 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [retracted, setRetracted] = useState(false);
-  /** Which desktop nav item is showing its dropdown, by label. */
-  const [menu, setMenu] = useState<string | null>(null);
   const lastY = useRef(0);
   const idle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -60,10 +57,9 @@ export function Navbar() {
     };
   }, []);
 
-  // A route change closes the sheet, and any menu, behind it.
+  // A route change closes the sheet behind it.
   useEffect(() => {
     setOpen(false);
-    setMenu(null);
   }, [pathname]);
 
   // The menu cannot be open behind a retracted bar.
@@ -88,15 +84,6 @@ export function Navbar() {
     <>
       <header
         onFocusCapture={() => setRetracted(false)}
-        onMouseLeave={() => setMenu(null)}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") setMenu(null);
-        }}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-            setMenu(null);
-          }
-        }}
         className={clsx(
           "sticky top-0 z-50 border-b transition-colors duration-300",
           // Tailwind v4 drives these from the `translate` property, so that is
@@ -156,12 +143,7 @@ export function Navbar() {
                     the menu be reached by keyboard without a second control
                     beside the link.
                   */
-                  <li
-                    key={link.label}
-                    className="flex h-16 items-center"
-                    onMouseEnter={() => setMenu(link.menu ? link.label : null)}
-                    onFocus={() => setMenu(link.menu ? link.label : null)}
-                  >
+                  <li key={link.label} className="flex h-16 items-center">
                     <Link
                       href={link.href}
                       aria-current={
@@ -175,17 +157,6 @@ export function Navbar() {
                       )}
                     >
                       {link.label}
-                      {link.menu && (
-                        <ChevronDown
-                          aria-hidden="true"
-                          className={clsx(
-                            "size-3.5",
-                            "transition-transform duration-200 ease-(--ease-out-soft)",
-                            "motion-reduce:transition-none",
-                            menu === link.label && "rotate-180",
-                          )}
-                        />
-                      )}
                     </Link>
 
                   </li>
@@ -226,26 +197,6 @@ export function Navbar() {
           </nav>
         </div>
 
-        {/*
-          One panel for the whole bar rather than one per item, so it can
-          span the window the way apple.co.uk's does. That also means the
-          pointer moving from a link down into the panel never leaves the
-          element that owns the open state, so the menu cannot flicker shut
-          on the way.
-        */}
-        <div className="hidden md:block">
-          {NAV_LINKS.filter((link) => link.menu).map((link) => (
-            <NavDropdown
-              key={link.label}
-              items={link.menu!}
-              open={menu === link.label}
-              allHref={link.href}
-              allLabel={link.menuAll ?? `See all ${link.label}`}
-              heading={link.label}
-              onNavigate={() => setMenu(null)}
-            />
-          ))}
-        </div>
       </header>
 
       {/*
