@@ -241,6 +241,7 @@ export function Navbar() {
               open={menu === link.label}
               allHref={link.href}
               allLabel={link.menuAll ?? `See all ${link.label}`}
+              heading={link.label}
               onNavigate={() => setMenu(null)}
             />
           ))}

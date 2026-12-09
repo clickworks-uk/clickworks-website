@@ -1,7 +1,6 @@
 import { Hero } from "@/components/Hero";
+import { ServiceShowcase } from "@/components/ServiceShowcase";
 import { ProjectCarousel } from "@/components/ProjectCarousel";
-import { WelcomeFeatures } from "@/components/WelcomeFeatures";
-import { Services } from "@/components/Services";
 import { MissionPanel } from "@/components/MissionPanel";
 
 export default function Home() {
@@ -9,12 +8,13 @@ export default function Home() {
     <>
       <Hero />
 
-      {/* The projects rail, as it appears on the projects page. */}
+      {/* Services first, then the projects rail under them. */}
+      <ServiceShowcase />
+
       <div className="py-16 sm:py-24">
         <ProjectCarousel />
       </div>
-      <WelcomeFeatures />
-      <Services />
+
       <MissionPanel />
     </>
   );
