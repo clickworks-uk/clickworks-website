@@ -29,7 +29,7 @@ export default function ServicesPage() {
         lede="Pick the one you need and tell us what you are trying to grow."
       />
 
-      <div className="flex flex-col gap-3 pb-20 sm:gap-4 sm:pb-28">
+      <div className="flex flex-col pb-20 sm:pb-28">
         {featured.map((service, index) => (
           <ServicePanel
             key={service.slug}
@@ -39,13 +39,20 @@ export default function ServicesPage() {
           />
         ))}
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+        {/* Flush, with the same hairline as the home grid. */}
+        <div className="grid grid-cols-1 border-t border-line sm:grid-cols-2">
           {rest.map((service, index) => (
-            <ServicePanel
+            <div
               key={service.slug}
-              service={service}
-              tone={index % 3 === 1 ? "dark" : index % 2 === 0 ? "grey" : "light"}
-            />
+              className="border-b border-line sm:odd:border-r"
+            >
+              <ServicePanel
+                service={service}
+                tone={
+                  index % 3 === 1 ? "dark" : index % 2 === 0 ? "grey" : "light"
+                }
+              />
+            </div>
           ))}
         </div>
       </div>
@@ -69,7 +76,7 @@ function ServicePanel({
       className={clsx(
         // Even padding with the stack centred: with no artwork below it
         // there is nothing to weight the panel towards the top.
-        "flex flex-col items-center justify-center px-6 text-center",
+        "flex h-full flex-col items-center justify-center px-6 text-center",
         full ? "py-20 sm:py-28" : "py-16 sm:py-20",
         tone === "grey" && "bg-paper-soft",
         tone === "light" && "bg-[#fbfbfd]",

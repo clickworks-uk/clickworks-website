@@ -13,9 +13,14 @@ import { clsx } from "@/lib/clsx";
 export function ServiceShowcase() {
   return (
     <section id="services" className="scroll-mt-20">
-      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
+      {/*
+        Flush: no gutters between the tiles. The hairline on each cell is
+        what keeps two light tiles that happen to sit next to each other
+        reading as two tiles rather than one wide block.
+      */}
+      <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-2">
         {SERVICE_SLIDES.map((service, index) => (
-          <li key={service.slug}>
+          <li key={service.slug} className="border-b border-line sm:odd:border-r">
             <ServiceTile
               service={service}
               // Every third tile dark. A strict alternation lines the dark
