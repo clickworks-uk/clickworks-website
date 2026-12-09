@@ -69,6 +69,30 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
+      {/*
+        The statutory identification the Companies (Trading Disclosures)
+        Regulations 2015 require of a limited company's website. It used to
+        sit in the footer; it lives here now, and the footer's small print
+        links to this page. The regulations ask for it on the website, not
+        on every page of it.
+      */}
+      <LegalSection heading="Company details">
+        <p>
+          {COMPANY.legalName}, registered in England and Wales, company
+          number{" "}
+          <a
+            href={COMPANY.companiesHouseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-ink underline underline-offset-4 hover:text-ink-muted"
+          >
+            {COMPANY.registrationNumber}
+          </a>
+          .
+        </p>
+        <p>Registered office: {COMPANY.registeredAddress}</p>
+      </LegalSection>
+
       <LegalSection heading="Contact">
         {PRIVACY_CONTACT ? (
           <p>

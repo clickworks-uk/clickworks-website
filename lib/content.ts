@@ -143,11 +143,4 @@ export const SERVICE_SLIDES: ServiceSlide[] = [
       "Finding the holes in your systems before somebody else does.",
     image: "/services/cyber-security.png",
   },
-  {
-    label: "Software Development",
-    slug: "software-development",
-    description:
-      "Internal tools, integrations and systems built to fit how you work.",
-    image: "/services/software-development.png",
-  },
 ];

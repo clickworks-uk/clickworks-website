@@ -79,22 +79,23 @@ export function NavDropdown({
                       {item.label}
                     </span>
 
-                    <span className="flex min-w-0 items-center gap-4">
-                      <span className="hidden text-sm text-white/45 transition-colors group-hover:text-white/70 lg:block">
-                        {item.description}
-                      </span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        className={clsx(
-                          "size-4 shrink-0 text-white",
-                          "-translate-x-1 opacity-0",
-                          "transition-[opacity,translate] duration-200 ease-(--ease-out-soft)",
-                          "motion-reduce:transition-none",
-                          "group-hover:translate-x-0 group-hover:opacity-100",
-                          "group-focus-visible:translate-x-0 group-focus-visible:opacity-100",
-                        )}
-                      />
-                    </span>
+                    {/*
+                      Title only. The descriptions that sat here are gone:
+                      Apple's menus are a plain list of names, and a column
+                      of explanatory text beside them is the thing that made
+                      this not look like one.
+                    */}
+                    <ArrowRight
+                      aria-hidden="true"
+                      className={clsx(
+                        "size-4 shrink-0 text-white",
+                        "-translate-x-1 opacity-0",
+                        "transition-[opacity,translate] duration-200 ease-(--ease-out-soft)",
+                        "motion-reduce:transition-none",
+                        "group-hover:translate-x-0 group-hover:opacity-100",
+                        "group-focus-visible:translate-x-0 group-focus-visible:opacity-100",
+                      )}
+                    />
                   </Link>
                 </li>
               ))}

@@ -192,14 +192,18 @@ export function Navbar() {
                 ))}
               </ul>
 
+              {/*
+                In the cluster now, after Community, rather than pinned to
+                the right edge — so it rides with the links instead of
+                sitting apart from them.
+              */}
+              <a
+                href={ENQUIRY_HREF}
+                className="hidden shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong md:inline-flex"
+              >
+                Get Started
+              </a>
             </div>
-
-            <a
-              href={ENQUIRY_HREF}
-              className="absolute right-0 hidden shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong md:inline-flex"
-            >
-              Get Started
-            </a>
 
             {/*
               While the sheet is open the phone bar swaps to the close control

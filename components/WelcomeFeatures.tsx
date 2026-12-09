@@ -1,12 +1,10 @@
 import { Container } from "@/components/Container";
-import { VideoFrame } from "@/components/VideoFrame";
 import { Wordmark } from "@/components/Wordmark";
 
 /**
  * Centred "Welcome to clickworks" over the founder's video.
  *
  * The frame is empty until a file is dropped in `public/` and passed to
- * VideoFrame as `src`.
  */
 export function WelcomeFeatures() {
   return (
@@ -16,7 +14,6 @@ export function WelcomeFeatures() {
           Welcome to <Wordmark className="h-[0.85em]" />
         </h2>
 
-        <VideoFrame className="mt-10 sm:mt-14" />
       </Container>
     </section>
   );
