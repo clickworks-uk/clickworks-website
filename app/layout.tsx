@@ -4,6 +4,8 @@ import "./globals.css";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CookieConsent } from "@/components/CookieConsent";
 import { AccessibilityToolbar } from "@/components/AccessibilityToolbar";
+import { StructuredData } from "@/components/StructuredData";
+import { SITE_URL, TRACKING_ENABLED } from "@/lib/company";
 
 /**
  * Inter, self-hosted as a single variable file (SIL OFL — see
@@ -20,6 +22,7 @@ const interDisplay = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   /*
     The home page's title, and the fallback for any page that sets none.
     A plain hyphen, matching the holding page, so the two read as one brand
@@ -53,10 +56,18 @@ export default function RootLayout({
           Skip to content
         </a>
 
+        <StructuredData />
+
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
-        <CookieConsent />
+        {/*
+          Only when something is set that needs consent. A cookie notice on a
+          site that sets no cookies is itself a misleading statement, and the
+          privacy and cookie policies both say plainly that none are set.
+          Flipping TRACKING_ENABLED brings it back with the scripts it is for.
+        */}
+        {TRACKING_ENABLED && <CookieConsent />}
         <AccessibilityToolbar />
       </body>
     </html>

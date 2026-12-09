@@ -15,7 +15,7 @@ export const COMPANY = {
   /** Companies House (or equivalent) registration number. */
   registrationNumber: "17597304",
   /** Registered office, one line. */
-  registeredAddress: "",
+  registeredAddress: "86-90 Paul Street, London, EC2A 4NE, United Kingdom",
   /** VAT number, if registered. */
   vatNumber: "",
   /** General enquiries. Also the address for privacy requests below. */
@@ -29,6 +29,16 @@ export const COMPANY = {
   companiesHouseUrl:
     "https://find-and-update.company-information.service.gov.uk/company/17597304",
 } as const;
+
+/**
+ * The site's canonical origin, no trailing slash. Used by robots.txt, the
+ * sitemap, the structured data and metadataBase, so every absolute URL the
+ * site emits agrees with every other one.
+ *
+ * www, matching the holding page's canonical and the apex redirect already
+ * set on the domain. Changing this changes all of them together.
+ */
+export const SITE_URL = "https://www.getclickworks.com";
 
 /** Trading name, shown in the UI. Safe to display before the rest is filled. */
 export const TRADING_NAME = "Clickworks";
@@ -64,13 +74,11 @@ export const SOCIAL_HANDLE = "@getclickworks";
 export const TRACKING_ENABLED = false;
 
 /**
- * True once any field that must be shown publicly has been supplied.
- *
- * NOTE: the footer no longer renders this block — it was removed on request.
- * These values are still here and still correct. Before launch the block
- * needs restoring: the Companies (Trading Disclosures) Regulations 2015
- * require a limited company's website to show its registered name, company
- * number, place of registration and registered office address.
+ * True once any field that must be shown publicly has been supplied. The
+ * footer renders the statutory block on the strength of it — the Companies
+ * (Trading Disclosures) Regulations 2015 require a limited company's website
+ * to show its registered name, company number, place of registration and
+ * registered office address.
  */
 export const HAS_LEGAL_DETAILS = Boolean(
   COMPANY.legalName ||
