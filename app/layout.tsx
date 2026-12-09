@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CookieConsent } from "@/components/CookieConsent";
 import { AccessibilityToolbar } from "@/components/AccessibilityToolbar";
 import { StructuredData } from "@/components/StructuredData";
+import { Assistant } from "@/components/Assistant";
 import { SITE_URL, TRACKING_ENABLED } from "@/lib/company";
 
 /**
@@ -69,6 +70,7 @@ export default function RootLayout({
         */}
         {TRACKING_ENABLED && <CookieConsent />}
         <AccessibilityToolbar />
+        <Assistant />
       </body>
     </html>
   );

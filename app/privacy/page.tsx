@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 /*
   Written against what this site actually does today: an enquiry form, a
-  newsletter signup, no analytics, no cookies set by us. If that changes — a pixel, an embedded
+  newsletter signup, an AI assistant, no analytics, no cookies set by us. If that changes — a pixel, an embedded
   player, a newsletter — the "What we collect" and "Cookies" sections must be
   updated in the same change, and TRACKING_ENABLED flipped in lib/company.ts.
 
@@ -46,6 +46,13 @@ export default function PrivacyPage() {
           give us, and nothing else.
         </p>
         <p>
+          If you use the assistant in the corner of the page, what you type is
+          sent to Anthropic, which runs the model that answers you. Do not put
+          anything confidential into it. The conversation is held in your
+          browser for as long as the page is open and is not stored by us;
+          closing or reloading the page ends it.
+        </p>
+        <p>
           Our hosting provider records standard server logs for every request —
           IP address, timestamp, the page requested, and browser user agent.
           These are kept for a short period for security and to diagnose
@@ -70,6 +77,11 @@ export default function PrivacyPage() {
           unsubscribe link on every issue or by emailing us, and we will stop
           and delete your address.
         </p>
+        <p>
+          The assistant rests on our legitimate interest in answering
+          questions about what we do. Using it is your choice — the rest of
+          the site works without it.
+        </p>
       </LegalSection>
 
       <LegalSection heading="Cookies">
@@ -84,8 +96,9 @@ export default function PrivacyPage() {
         <p>
           We do not sell personal data, and we do not share it for advertising.
           Data is processed by our hosting provider purely to deliver the site,
-          and enquiries are passed through Resend, our email provider, purely
-          to deliver them to our inbox.
+          enquiries are passed through Resend, our email provider, purely to
+          deliver them to our inbox, and anything typed into the assistant is
+          processed by Anthropic purely to produce a reply.
         </p>
       </LegalSection>
 

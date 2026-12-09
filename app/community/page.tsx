@@ -3,7 +3,7 @@ import { PageIntro } from "@/components/PageIntro";
 
 export const metadata: Metadata = {
   title: "Community - Clickworks",
-  description: "Life with Clickworks, straight from the people we work with.",
+  description: "Clickworks in the wild \u2014 clients, work and what we are learning.",
 };
 
 export default function CommunityPage() {
@@ -11,7 +11,7 @@ export default function CommunityPage() {
     <>
       <PageIntro
         title="Community"
-        lede="Life with Clickworks, straight from the people we work with."
+        lede="Clickworks in the wild \u2014 clients, work and what we are learning."
       />
     </>
   );
