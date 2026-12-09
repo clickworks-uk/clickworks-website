@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { SERVICE_SLIDES, type ServiceSlide } from "@/lib/content";
@@ -68,11 +67,10 @@ function ServicePanel({
   return (
     <section
       className={clsx(
-        // Tight stack at the top, artwork filling the space below, as
-        // in the reference. Generous padding with a centred group reads as
-        // floating rather than composed.
-        "flex flex-col items-center px-6 text-center",
-        full ? "pb-14 pt-12 sm:pb-20 sm:pt-16" : "pb-12 pt-10 sm:pb-16 sm:pt-14",
+        // Even padding with the stack centred: with no artwork below it
+        // there is nothing to weight the panel towards the top.
+        "flex flex-col items-center justify-center px-6 text-center",
+        full ? "py-20 sm:py-28" : "py-16 sm:py-20",
         tone === "grey" && "bg-paper-soft",
         tone === "light" && "bg-[#fbfbfd]",
         dark && "bg-ink",
@@ -111,23 +109,6 @@ function ServicePanel({
         <span className="sr-only"> about {service.label}</span>
       </Link>
 
-      {service.image && (
-        <Image
-          src={service.image}
-          alt=""
-          width={420}
-          height={420}
-          sizes={full ? "(max-width: 640px) 60vw, 320px" : "(max-width: 640px) 50vw, 220px"}
-          className={clsx(
-            "mt-10 object-contain",
-            full
-              ? "size-[clamp(180px,34vw,360px)]"
-              : "size-[clamp(140px,26vw,240px)]",
-            // The halftone is black ink; on a dark panel it has to flip.
-            dark && "invert",
-          )}
-        />
-      )}
     </section>
   );
 }

@@ -60,18 +60,6 @@ export type ServiceSlide = {
    * to say what Clickworks actually sells.
    */
   description: string;
-  /**
-   * Artwork for the cell. Drop the file in /public and reference it here,
-   * e.g. "/services/websites.png". Until one is set the cell shows a neutral
-   * slot at the right size, so the row is already laid out correctly.
-   */
-  image?: string;
-  /**
-   * What the artwork shows, for anyone who cannot see it. Leave unset for a
-   * purely decorative icon: the label underneath already names the service,
-   * so repeating it would just be read out twice.
-   */
-  alt?: string;
 };
 
 /**
@@ -83,35 +71,30 @@ export const SERVICE_SLIDES: ServiceSlide[] = [
     slug: "web-development",
     description:
       "Fast, accessible sites built to convert, not just to look good.",
-    image: "/services/websites.png",
   },
   {
     label: "Social Media",
     slug: "social-media",
     description:
       "Content and community management that keeps you in the feed.",
-    image: "/services/social-media.png",
   },
   {
     label: "Branding",
     slug: "branding",
     description:
       "Identity, tone of voice, and the system that keeps both consistent.",
-    image: "/services/branding.png",
   },
   {
     label: "Search Engine Optimisation",
     slug: "seo",
     description:
       "Technical fixes and content that earn the rankings you are missing.",
-    image: "/services/seo.png",
   },
   {
     label: "Digital Marketing",
     slug: "digital-marketing",
     description:
       "Paid and organic campaigns measured on what they actually return.",
-    image: "/services/digital-marketing.png",
   },
   {
     // "Optimisation" to match Search Engine Optimisation above and the rest
@@ -120,20 +103,17 @@ export const SERVICE_SLIDES: ServiceSlide[] = [
     slug: "generative-engine-optimisation",
     description:
       "Getting your brand named and quoted by AI search and chat assistants.",
-    image: "/services/geo.png",
   },
   {
     label: "Consultation",
     slug: "consultation",
     description:
       "A clear read on what to fix first, and what to leave alone.",
-    image: "/services/consultation.png",
   },
   {
     label: "Cyber Security",
     slug: "cyber-security",
     description:
       "Finding the holes in your systems before somebody else does.",
-    image: "/services/cyber-security.png",
   },
 ];

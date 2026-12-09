@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SERVICE_SLIDES, type ServiceSlide } from "@/lib/content";
 import { clsx } from "@/lib/clsx";
@@ -41,9 +40,10 @@ function ServiceTile({
   return (
     <article
       className={clsx(
-        // Same proportions as the services page: a tight stack at the
-        // top, artwork filling the space below.
-        "flex h-full flex-col items-center px-6 pb-12 pt-10 text-center sm:pb-16 sm:pt-14",
+        // Nothing fills the lower half of these tiles any more, so the
+        // stack is centred with even padding rather than sitting at the
+        // top above a gap.
+        "flex h-full flex-col items-center justify-center px-6 py-14 text-center sm:py-20",
         dark ? "bg-ink" : "bg-paper-soft",
       )}
     >
@@ -73,20 +73,6 @@ function ServiceTile({
         <span className="sr-only"> about {service.label}</span>
       </Link>
 
-      {service.image && (
-        <Image
-          src={service.image}
-          alt=""
-          width={420}
-          height={420}
-          sizes="(max-width: 640px) 50vw, 240px"
-          className={clsx(
-            "mt-10 size-[clamp(140px,26vw,250px)] object-contain",
-            // The halftone is black ink; on a dark tile it has to flip.
-            dark && "invert",
-          )}
-        />
-      )}
     </article>
   );
 }

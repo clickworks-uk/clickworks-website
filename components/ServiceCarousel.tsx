@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { clsx } from "@/lib/clsx";
 import { SERVICE_SLIDES, type ServiceSlide } from "@/lib/content";
 
@@ -70,26 +69,7 @@ function Cell({ slide, clone = false }: { slide: ServiceSlide; clone?: boolean }
         tabIndex={clone ? -1 : undefined}
         className="block transition-colors hover:bg-paper-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
-      <div className="flex h-[clamp(120px,30vw,170px)] items-center justify-center px-5">
-        {slide.image ? (
-          <Image
-            src={slide.image}
-            alt={slide.alt ?? ""}
-            width={420}
-            height={420}
-            sizes="(max-width: 640px) 42vw, 228px"
-            className="size-[clamp(72px,18vw,110px)] object-contain"
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="size-[clamp(64px,16vw,96px)] rounded-xl bg-paper-soft ring-1 ring-line"
-          />
-        )}
-      </div>
-
-      {/* Light weight, so the halftone artwork stays the loudest thing here. */}
-        <h3 className="text-balance px-5 pb-8 pt-2 text-base font-normal tracking-tight text-ink sm:text-lg">
+        <h3 className="text-balance px-5 py-10 text-base font-normal tracking-tight text-ink sm:text-lg">
           {slide.label}
         </h3>
       </a>
