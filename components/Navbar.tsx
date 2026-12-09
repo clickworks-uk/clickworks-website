@@ -88,6 +88,15 @@ export function Navbar() {
     <>
       <header
         onFocusCapture={() => setRetracted(false)}
+        onMouseLeave={() => setMenu(null)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setMenu(null);
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setMenu(null);
+          }
+        }}
         className={clsx(
           "sticky top-0 z-50 border-b transition-colors duration-300",
           // Tailwind v4 drives these from the `translate` property, so that is
@@ -103,16 +112,23 @@ export function Navbar() {
         )}
       >
         {/*
-          Full-bleed rather than inside the page container, so the wordmark
-          sits against the left edge of the window and the CTA against the
-          right, instead of both pulling in to the 72rem content column.
+          Full-bleed rather than inside the page container, so the CTA sits
+          against the right edge of the window rather than pulling in to the
+          72rem content column.
         */}
         <div className="w-full px-5 sm:px-8">
           <nav
             aria-label="Main"
-            className="relative flex h-16 items-center justify-start gap-4 md:justify-between"
+            className="relative flex h-16 items-center justify-start gap-4 md:justify-center"
           >
-            {/* Wordmark alone on the left; links and the CTA sit opposite. */}
+            {/*
+              Wordmark and links travel together as one centred cluster, the
+              wordmark sitting immediately left of About Us. The CTA is taken
+              out of the flow so that it cannot pull the cluster off centre:
+              laid out normally, a wider or narrower button would shift every
+              link.
+            */}
+            <div className="flex min-w-0 items-center gap-7 md:gap-8">
               <Link
                 href="/"
                 className="shrink-0 text-2xl text-white md:text-xl"
@@ -125,8 +141,7 @@ export function Navbar() {
                 />
               </Link>
 
-            <div className="hidden min-w-0 items-center gap-7 md:flex">
-              <ul className="flex items-center gap-7">
+              <ul className="hidden items-center gap-7 md:flex">
                 {NAV_LINKS.map((link) => (
                   /*
                     Each item is the full height of the bar so that its
@@ -143,32 +158,9 @@ export function Navbar() {
                   */
                   <li
                     key={link.label}
-                    className="relative flex h-16 items-center"
-                    onMouseEnter={
-                      link.menu ? () => setMenu(link.label) : undefined
-                    }
-                    onMouseLeave={link.menu ? () => setMenu(null) : undefined}
-                    onFocus={link.menu ? () => setMenu(link.label) : undefined}
-                    onBlur={
-                      link.menu
-                        ? (event) => {
-                            if (
-                              !event.currentTarget.contains(
-                                event.relatedTarget as Node | null,
-                              )
-                            ) {
-                              setMenu(null);
-                            }
-                          }
-                        : undefined
-                    }
-                    onKeyDown={
-                      link.menu
-                        ? (event) => {
-                            if (event.key === "Escape") setMenu(null);
-                          }
-                        : undefined
-                    }
+                    className="flex h-16 items-center"
+                    onMouseEnter={() => setMenu(link.menu ? link.label : null)}
+                    onFocus={() => setMenu(link.menu ? link.label : null)}
                   >
                     <Link
                       href={link.href}
@@ -196,26 +188,18 @@ export function Navbar() {
                       )}
                     </Link>
 
-                    {link.menu && (
-                      <NavDropdown
-                        items={link.menu}
-                        open={menu === link.label}
-                        allHref={link.href}
-                        allLabel={link.menuAll ?? `See all ${link.label}`}
-                        onNavigate={() => setMenu(null)}
-                      />
-                    )}
                   </li>
                 ))}
               </ul>
 
-              <a
-                href={ENQUIRY_HREF}
-                className="inline-flex shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong"
-              >
-                Get Started
-              </a>
             </div>
+
+            <a
+              href={ENQUIRY_HREF}
+              className="absolute right-0 hidden shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong md:inline-flex"
+            >
+              Get Started
+            </a>
 
             {/*
               While the sheet is open the phone bar swaps to the close control
@@ -236,6 +220,26 @@ export function Navbar() {
             </button>
 
           </nav>
+        </div>
+
+        {/*
+          One panel for the whole bar rather than one per item, so it can
+          span the window the way apple.co.uk's does. That also means the
+          pointer moving from a link down into the panel never leaves the
+          element that owns the open state, so the menu cannot flicker shut
+          on the way.
+        */}
+        <div className="hidden md:block">
+          {NAV_LINKS.filter((link) => link.menu).map((link) => (
+            <NavDropdown
+              key={link.label}
+              items={link.menu!}
+              open={menu === link.label}
+              allHref={link.href}
+              allLabel={link.menuAll ?? `See all ${link.label}`}
+              onNavigate={() => setMenu(null)}
+            />
+          ))}
         </div>
       </header>
 

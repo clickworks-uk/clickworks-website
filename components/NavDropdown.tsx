@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Container } from "@/components/Container";
 import { clsx } from "@/lib/clsx";
 import type { NavMenuItem } from "@/lib/nav";
 
@@ -16,18 +17,18 @@ type Props = {
 };
 
 /**
- * The desktop nav dropdown: one compact column of titles. Hovering a row
- * slides an arrow in on the right and expands that row's description
- * underneath it, pushing the rows below down.
+ * The desktop nav dropdown, in the manner of apple.co.uk: a full-width
+ * panel that grows downward out of the bar rather than a small menu hanging
+ * off one link.
  *
- * The expansion is a grid-template-rows 0fr → 1fr transition rather than a
- * max-height one. max-height has to guess a height large enough for the
- * longest description, and every row shorter than that guess then animates at
- * a different apparent speed; 0fr → 1fr animates to the content's own height,
- * so every row opens at the same rate.
+ * The movement is a grid-template-rows 0fr -> 1fr transition on a wrapper,
+ * so the panel animates to its own content height. A max-height transition
+ * would have to guess a height large enough for the longest menu, and every
+ * shorter menu then opens at a different apparent speed.
  *
- * The description sits inside the link, so a screen reader reads it as part
- * of the link rather than needing it duplicated somewhere hidden.
+ * The rows inside fade and rise a little behind the panel edge, each one
+ * fractionally after the one above, which is what gives Apple's menus their
+ * unfurling feel rather than a plain reveal.
  */
 export function NavDropdown({
   items,
@@ -39,82 +40,93 @@ export function NavDropdown({
   return (
     <div
       className={clsx(
-        // Centred under its own nav link. Left-aligning would run the panel
-        // off the right of the window for the rightmost links at narrower
-        // desktop widths; centred, it stays on screen at every size the
-        // dropdown exists at.
-        "absolute left-1/2 top-full w-[21rem] -translate-x-1/2 pt-2",
-        "transition-[opacity,visibility] duration-200 ease-(--ease-out-soft)",
+        // Spans the window, not the trigger: pinned to the viewport's left
+        // edge by way of the bar, which is itself full-bleed.
+        "absolute inset-x-0 top-full",
+        "grid transition-[grid-template-rows,opacity,visibility] duration-[400ms] ease-(--ease-out-soft)",
         "motion-reduce:transition-none",
-        open ? "visible opacity-100" : "invisible pointer-events-none opacity-0",
+        open
+          ? "visible grid-rows-[1fr] opacity-100"
+          : "invisible grid-rows-[0fr] opacity-0",
       )}
     >
-      <div className="border border-white/10 bg-[#0a0a0a]/95 shadow-soft backdrop-blur-2xl">
-        <ul className="py-1.5">
-          {items.map((item) => (
-            <li key={item.label}>
-              <Link
-                href={item.href}
-                tabIndex={open ? undefined : -1}
-                onClick={onNavigate}
-                className="group block px-5 py-2.5 transition-colors hover:bg-white/[0.06] focus-visible:bg-white/[0.06]"
-              >
-                <span className="flex items-center justify-between gap-3">
-                  <span className="min-w-0 text-sm text-white/80 transition-colors group-hover:text-white group-focus-visible:text-white">
-                    {item.label}
-                  </span>
-                  <ArrowRight
-                    aria-hidden="true"
+      <div className="overflow-hidden">
+        <div className="border-t border-white/10 bg-[#0a0a0a]/98 backdrop-blur-2xl">
+          <Container className="py-8">
+            <ul className="mx-auto flex max-w-3xl flex-col">
+              {items.map((item, index) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    tabIndex={open ? undefined : -1}
+                    onClick={onNavigate}
+                    style={{
+                      // Staggered only on the way in. On the way out they
+                      // leave together, so the panel does not look like it
+                      // is unravelling as it closes.
+                      transitionDelay: open ? `${120 + index * 28}ms` : "0ms",
+                    }}
                     className={clsx(
-                      "size-4 shrink-0 text-white",
-                      "-translate-x-1 opacity-0",
-                      "transition-[opacity,translate] duration-200 ease-(--ease-out-soft)",
+                      "group flex items-center justify-between gap-6 border-b border-white/5 py-3",
+                      "transition-[opacity,translate,color] duration-300 ease-(--ease-out-soft)",
                       "motion-reduce:transition-none",
-                      "group-hover:translate-x-0 group-hover:opacity-100",
-                      "group-focus-visible:translate-x-0 group-focus-visible:opacity-100",
+                      open
+                        ? "translate-y-0 opacity-100"
+                        : "-translate-y-2 opacity-0",
                     )}
-                  />
-                </span>
+                  >
+                    <span className="min-w-0 text-lg font-medium text-white/80 transition-colors group-hover:text-white group-focus-visible:text-white">
+                      {item.label}
+                    </span>
 
-                <span
+                    <span className="flex min-w-0 items-center gap-4">
+                      <span className="hidden text-sm text-white/45 transition-colors group-hover:text-white/70 lg:block">
+                        {item.description}
+                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className={clsx(
+                          "size-4 shrink-0 text-white",
+                          "-translate-x-1 opacity-0",
+                          "transition-[opacity,translate] duration-200 ease-(--ease-out-soft)",
+                          "motion-reduce:transition-none",
+                          "group-hover:translate-x-0 group-hover:opacity-100",
+                          "group-focus-visible:translate-x-0 group-focus-visible:opacity-100",
+                        )}
+                      />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+
+              <li>
+                <Link
+                  href={allHref}
+                  tabIndex={open ? undefined : -1}
+                  onClick={onNavigate}
+                  style={{
+                    transitionDelay: open
+                      ? `${120 + items.length * 28}ms`
+                      : "0ms",
+                  }}
                   className={clsx(
-                    "grid grid-rows-[0fr]",
-                    "transition-[grid-template-rows] duration-300 ease-(--ease-out-soft)",
-                    "motion-reduce:transition-none",
-                    "group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]",
+                    "group mt-5 inline-flex items-center gap-2 text-sm font-medium text-white/70",
+                    "transition-[opacity,translate,color] duration-300 ease-(--ease-out-soft)",
+                    "motion-reduce:transition-none hover:text-white focus-visible:text-white",
+                    open
+                      ? "translate-y-0 opacity-100"
+                      : "-translate-y-2 opacity-0",
                   )}
                 >
-                  <span className="overflow-hidden">
-                    <span
-                      className={clsx(
-                        "block pr-7 pt-1 text-[0.8125rem] leading-snug text-white/55",
-                        "opacity-0 transition-opacity duration-200 ease-(--ease-out-soft)",
-                        "motion-reduce:transition-none",
-                        "group-hover:opacity-100 group-focus-visible:opacity-100",
-                      )}
-                    >
-                      {item.description}
-                    </span>
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="border-t border-white/10 px-5 py-3.5">
-          <Link
-            href={allHref}
-            tabIndex={open ? undefined : -1}
-            onClick={onNavigate}
-            className="group inline-flex items-center gap-2 text-sm font-medium text-white/70 transition-colors hover:text-white focus-visible:text-white"
-          >
-            {allLabel}
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-[translate] duration-200 ease-(--ease-out-soft) group-hover:translate-x-1 motion-reduce:transition-none"
-            />
-          </Link>
+                  {allLabel}
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-[translate] duration-200 ease-(--ease-out-soft) group-hover:translate-x-1 motion-reduce:transition-none"
+                  />
+                </Link>
+              </li>
+            </ul>
+          </Container>
         </div>
       </div>
     </div>

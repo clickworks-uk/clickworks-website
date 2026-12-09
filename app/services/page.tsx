@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Container } from "@/components/Container";
 import { PageIntro } from "@/components/PageIntro";
 import { SERVICE_SLIDES } from "@/lib/content";
+import { clsx } from "@/lib/clsx";
 
 export const metadata: Metadata = {
   title: "Services - Clickworks",
   description:
-    "Web development, social media, branding, SEO, digital marketing, consultation, graphic design and software development.",
+    "Web development, social media, branding, SEO, digital marketing, generative engine optimisation, consultation, graphic design, cyber security and software development.",
 };
 
 export default function ServicesPage() {
@@ -20,41 +22,72 @@ export default function ServicesPage() {
 
       <Container className="pb-20 sm:pb-28">
         {/*
-          A grid rather than the rail: every service visible at once, three
-          to a row, each cell an equal share of the width. Seven services
-          leaves the last row short, so the rules live on the cells rather
-          than on a filled container behind them — otherwise the empty
-          ninth cell shows up as a grey block.
+          Two large tiles to a row, each one its own panel with a gap between
+          them rather than a ruled grid. Every third tile is dark, which
+          gives the page a rhythm down the column instead of the flat wall a
+          strict alternation produces at two columns wide.
         */}
-        <ul className="grid grid-cols-1 border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICE_SLIDES.map((service) => (
-            <li key={service.slug} className="border-b border-r border-line">
-              <a
-                href={`/enquiry?service=${service.slug}`}
-                className="flex h-full flex-col items-center justify-start gap-5 px-6 py-10 transition-colors hover:bg-paper-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
-              >
-                {service.image ? (
-                  <Image
-                    src={service.image}
-                    alt=""
-                    width={420}
-                    height={420}
-                    sizes="(max-width: 640px) 40vw, 160px"
-                    className="size-[clamp(84px,22vw,128px)] object-contain"
-                  />
-                ) : (
-                  <div
-                    aria-hidden="true"
-                    className="size-[clamp(84px,22vw,128px)] bg-paper-soft ring-1 ring-line"
-                  />
-                )}
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+          {SERVICE_SLIDES.map((service, index) => {
+            const dark = index % 3 === 2;
 
-                <h2 className="text-balance text-center text-base font-normal tracking-tight text-ink sm:text-lg">
-                  {service.label}
-                </h2>
-              </a>
-            </li>
-          ))}
+            return (
+              <li key={service.slug}>
+                <article
+                  className={clsx(
+                    "flex h-full flex-col items-center px-6 pb-0 pt-12 text-center sm:px-10 sm:pt-16",
+                    dark ? "bg-ink" : "bg-paper-soft",
+                  )}
+                >
+                  <h2
+                    className={clsx(
+                      "text-balance text-2xl font-semibold tracking-tight sm:text-3xl",
+                      dark ? "text-white" : "text-ink",
+                    )}
+                  >
+                    {service.label}
+                  </h2>
+
+                  <p
+                    className={clsx(
+                      "mt-3 max-w-[32ch] text-balance text-sm leading-snug sm:text-base",
+                      dark ? "text-white/65" : "text-ink-muted",
+                    )}
+                  >
+                    {service.description}
+                  </p>
+
+                  <Link
+                    href={`/enquiry?service=${service.slug}`}
+                    className="mt-6 inline-flex items-center justify-center rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    Learn more
+                    <span className="sr-only"> about {service.label}</span>
+                  </Link>
+
+                  {service.image && (
+                    /*
+                      The artwork sits at the foot of the tile and is allowed
+                      to run to the bottom edge, as the product shots do in
+                      the reference. Inverted on the dark tiles, where the
+                      halftone's black ink would otherwise disappear.
+                    */
+                    <Image
+                      src={service.image}
+                      alt=""
+                      width={420}
+                      height={420}
+                      sizes="(max-width: 640px) 50vw, 260px"
+                      className={clsx(
+                        "mt-10 size-[clamp(120px,26vw,200px)] object-contain",
+                        dark && "invert",
+                      )}
+                    />
+                  )}
+                </article>
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </>

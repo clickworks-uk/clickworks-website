@@ -31,18 +31,24 @@ export function Hero() {
             minimum.
           */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            {/*
+              The labels are swapped from how they started, and their
+              destinations swapped with them: a button reading "Learn More"
+              that opened the enquiry form would be a trap. Styling stays
+              where it was, so the filled pill is still the first of the two.
+            */}
             <Link
-              href={ENQUIRY_HREF}
+              href="/about"
               className="inline-flex items-center justify-center rounded-full border border-transparent bg-accent px-7 py-3.5 text-base font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong"
             >
-              Get Started
+              Learn More
             </Link>
 
             <Link
-              href="/about"
+              href={ENQUIRY_HREF}
               className="inline-flex items-center justify-center rounded-full border border-white/45 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
             >
-              Learn More
+              Get Started
             </Link>
           </div>
         </Container>

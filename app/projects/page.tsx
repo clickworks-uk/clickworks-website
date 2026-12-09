@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/PageIntro";
 import { ProjectCarousel } from "@/components/ProjectCarousel";
 import { ServiceCarousel } from "@/components/ServiceCarousel";
-import { Testimonials } from "@/components/Testimonials";
 
 export const metadata: Metadata = {
   title: "Projects - Clickworks",
@@ -24,8 +23,6 @@ export default function ProjectsPage() {
       <div className="py-16 sm:py-24">
         <ServiceCarousel />
       </div>
-
-      <Testimonials />
     </>
   );
 }

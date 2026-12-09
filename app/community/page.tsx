@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/PageIntro";
-import { Testimonials } from "@/components/Testimonials";
 
 export const metadata: Metadata = {
   title: "Community - Clickworks",
@@ -14,8 +13,6 @@ export default function CommunityPage() {
         title="Community"
         lede="Life with Clickworks, straight from the people we work with."
       />
-
-      <Testimonials />
     </>
   );
 }
