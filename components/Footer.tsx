@@ -34,6 +34,10 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
       links: [
         { label: "Start an enquiry", href: "/enquiry" },
         { label: "Contact", href: "/contact" },
+        // The portals are reachable from here and nowhere else: they are for
+        // people who already have an account, not for passing visitors.
+        { label: "Client portal", href: "/portal/client" },
+        { label: "Team portal", href: "/portal/employee" },
       ],
     },
   ];

@@ -1,12 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { CookieConsent } from "@/components/CookieConsent";
 import { AccessibilityToolbar } from "@/components/AccessibilityToolbar";
-import { StructuredData } from "@/components/StructuredData";
-import { ChatWidget } from "@/components/ChatWidget";
-import { SITE_URL, TRACKING_ENABLED } from "@/lib/company";
+import { SITE_URL } from "@/lib/company";
 
 /**
  * Inter, self-hosted as a single variable file (SIL OFL — see
@@ -57,20 +53,9 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        <StructuredData />
+        {children}
 
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
-        {/*
-          Only when something is set that needs consent. A cookie notice on a
-          site that sets no cookies is itself a misleading statement, and the
-          privacy and cookie policies both say plainly that none are set.
-          Flipping TRACKING_ENABLED brings it back with the scripts it is for.
-        */}
-        {TRACKING_ENABLED && <CookieConsent />}
         <AccessibilityToolbar />
-        <ChatWidget />
       </body>
     </html>
   );
