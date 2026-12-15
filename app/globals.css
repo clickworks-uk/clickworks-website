@@ -28,6 +28,7 @@
   --font-sans: var(--font-inter-display), "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
 
+
   /* Soft UI shadows for cards */
   --shadow-soft: 0 1px 2px rgba(9, 9, 11, 0.04),
     0 8px 24px -12px rgba(9, 9, 11, 0.12);
@@ -35,6 +36,27 @@
     0 24px 48px -20px rgba(9, 9, 11, 0.18);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer utilities {
+  /*
+   * Retroica, the portal's display face.
+   *
+   * Deliberately not a @theme token. Tailwind declares those on :root, and
+   * --font-retroica is set on the portal shell, not the document — and a
+   * custom property is substituted where it is *declared*, not where it is
+   * used. A token reading var(--font-retroica) would therefore resolve
+   * against :root, find nothing, and compute to nothing at all. Reading it
+   * here, on the element, resolves it where it is actually set, and falls
+   * back to Inter everywhere else.
+   *
+   * Headings only. The file holds 67 glyphs — A-Z, a-z, 0-9, comma, full
+   * stop, space — and nothing else, so a £, an @ or a hyphen drops to Inter
+   * mid-word. In a heading there are none; in body text there are plenty.
+   */
+  .font-retro {
+    font-family: var(--font-retroica, var(--font-sans));
+  }
 }
 
 @layer base {

@@ -45,7 +45,7 @@ export async function Scores({
             className="border-b border-line px-5 py-4 last:border-b-0"
           >
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h3 className="text-[13px] font-semibold tracking-tight text-ink">
+              <h3 className="font-retro text-[14px] tracking-tight text-ink">
                 {source.name}
               </h3>
               {source.state === "ok" ? (

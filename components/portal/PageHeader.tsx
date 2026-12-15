@@ -35,7 +35,7 @@ export function PageHeader({
 
       <div className="flex flex-wrap items-start gap-4">
         <div className="min-w-0 flex-1">
-          <h1 className="text-[26px] font-semibold tracking-tight text-ink">
+          <h1 className="font-retro text-[28px] tracking-tight text-ink">
             {title}
           </h1>
           {description ? (

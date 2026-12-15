@@ -22,7 +22,7 @@ export function Panel({
     >
       <header className="flex flex-wrap items-start gap-3 border-b border-line px-5 py-4">
         <div className="min-w-0 flex-1">
-          <h2 className="text-[15px] font-semibold tracking-tight text-ink">
+          <h2 className="font-retro text-[16px] tracking-tight text-ink">
             {title}
           </h2>
           {description ? (

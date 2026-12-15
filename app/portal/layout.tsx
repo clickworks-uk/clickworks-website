@@ -1,8 +1,26 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { auth } from "@/auth";
 import { Sidebar } from "@/components/portal/Sidebar";
 import { EMPLOYEE_NAV, CLIENT_NAV } from "@/lib/portal/nav";
 import { signOutAction } from "./actions";
+
+/**
+ * Retroica (Runsell Studio, Edi Gunawan) — the portal's display face.
+ *
+ * Loaded here rather than in the root layout so it is only fetched by
+ * people who are signed in: the marketing site does not use it.
+ */
+const retroica = localFont({
+  src: "../fonts/Retroica.woff2",
+  variable: "--font-retroica",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  // The file carries no £, @, colon or hyphen, so anything it cannot draw
+  // comes from Inter instead of a browser default.
+  fallback: ["var(--font-inter-display)", "Helvetica Neue", "Arial", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   title: "Portal - Clickworks",
@@ -21,7 +39,7 @@ export default async function PortalLayout({
   */
   if (!session?.user) {
     return (
-      <div className="min-h-screen bg-paper-soft">
+      <div className={`${retroica.variable} min-h-screen bg-paper-soft`}>
         <main id="main" className="mx-auto w-full max-w-6xl px-5 py-14">
           {children}
         </main>
@@ -32,7 +50,7 @@ export default async function PortalLayout({
   const employee = session.user.role === "employee";
 
   return (
-    <div className="flex min-h-screen bg-paper-soft lg:flex-row">
+    <div className={`${retroica.variable} flex min-h-screen bg-paper-soft lg:flex-row`}>
       <Sidebar
         groups={employee ? EMPLOYEE_NAV : CLIENT_NAV}
         workspace={employee ? "Team" : "Client"}

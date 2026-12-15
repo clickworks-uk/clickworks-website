@@ -196,7 +196,7 @@ export function Sidebar({
           {groups.map((group, index) => (
             <div key={group.heading ?? index} className={index > 0 ? "mt-6" : undefined}>
               {group.heading && !collapsed ? (
-                <h2 className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
+                <h2 className="px-2.5 pb-1.5 font-retro text-[11px] uppercase tracking-[0.1em] text-ink-muted">
                   {group.heading}
                 </h2>
               ) : null}
@@ -223,7 +223,11 @@ export function Sidebar({
                         )}
                       >
                         <Icon className="size-[18px] shrink-0" />
-                        {!collapsed ? <span className="truncate">{item.label}</span> : null}
+                        {!collapsed ? (
+                          <span className="truncate font-retro text-[15px]">
+                            {item.label}
+                          </span>
+                        ) : null}
                       </Link>
                     </li>
                   );

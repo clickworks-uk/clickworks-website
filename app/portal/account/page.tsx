@@ -25,7 +25,7 @@ export default async function AccountPage() {
         <PasswordForm />
       </Panel>
 
-      <Panel title="Two-factor authentication">
+      <Panel title="Authenticator app">
         <TwoFactorForm />
       </Panel>
     </div>
