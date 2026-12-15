@@ -41,3 +41,36 @@ export function Wordmark({
     />
   );
 }
+
+const MARK = { width: 512, height: 512 };
+
+/**
+ * The square mark — the wordmark's own "c", cut from the same artwork.
+ *
+ * For the places a 6.4:1 wordmark will not go: a collapsed sidebar, an
+ * avatar slot, a browser tab. Sized in pixels rather than `em` because
+ * those places have a fixed box to fill.
+ */
+export function Mark({
+  className,
+  onDark = false,
+  alt = "",
+}: {
+  className?: string;
+  onDark?: boolean;
+  /** Empty by default: next to the word "Clickworks" it is decoration. */
+  alt?: string;
+}) {
+  return (
+    <Image
+      src={onDark ? "/clickworks-mark-white.png" : "/clickworks-mark-black.png"}
+      alt={alt}
+      width={MARK.width}
+      height={MARK.height}
+      aria-hidden={alt === "" ? true : undefined}
+      className={clsx("w-auto", className)}
+      sizes="64px"
+    />
+  );
+}
+

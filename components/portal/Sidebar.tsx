@@ -19,6 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { clsx } from "@/lib/clsx";
+import { Wordmark, Mark } from "@/components/Wordmark";
 import { isActive, type IconName, type NavGroup } from "@/lib/portal/nav";
 
 /*
@@ -117,12 +118,18 @@ export function Sidebar({
         >
           <Menu className="size-5" />
         </button>
-        <Link href="/portal" className="text-[15px] font-semibold tracking-tight text-ink">
-          Clickworks
+        <Link
+          href="/portal"
+          aria-label={`Clickworks ${workspace} portal`}
+          className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <span className="text-[24px] leading-none">
+            <Wordmark alt="" />
+          </span>
+          <span className="rounded-full bg-paper-soft px-2.5 py-0.5 text-[12px] font-medium text-ink-muted">
+            {workspace}
+          </span>
         </Link>
-        <span className="rounded-full bg-paper-soft px-2.5 py-0.5 text-[12px] font-medium text-ink-muted">
-          {workspace}
-        </span>
       </div>
 
       {open ? (
@@ -152,19 +159,26 @@ export function Sidebar({
         >
           <Link
             href="/portal"
-            className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            aria-label={`Clickworks ${workspace} portal`}
+            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="grid size-7 shrink-0 place-items-center rounded-[9px] bg-ink text-[13px] font-bold text-white">
-              C
-            </span>
-            {!collapsed ? (
-              <span className="flex min-w-0 flex-col leading-tight">
-                <span className="truncate text-[14px] font-semibold tracking-tight text-ink">
-                  Clickworks
+            {collapsed ? (
+              <Mark className="h-[22px]" />
+            ) : (
+              <>
+                {/*
+                  The wordmark sizes itself in `em`, so the height is set by
+                  the font size of the box it sits in rather than by a class
+                  that would fight the component's own.
+                */}
+                <span className="text-[26px] leading-none">
+                  <Wordmark alt="" />
                 </span>
-                <span className="truncate text-[11px] text-ink-muted">{workspace}</span>
-              </span>
-            ) : null}
+                <span className="shrink-0 rounded-full bg-paper-soft px-2 py-0.5 text-[11px] font-medium text-ink-muted">
+                  {workspace}
+                </span>
+              </>
+            )}
           </Link>
 
           <button
