@@ -1,46 +1,164 @@
 import Link from "next/link";
 import { requireEmployee } from "@/lib/auth/guards";
-import { listClientsWithCounts } from "@/lib/portal/queries";
-import { Panel, Empty } from "@/components/portal/Panel";
-import { createClient } from "./actions";
+import {
+  listAllBookings,
+  listAllTasks,
+  listClientsWithCounts,
+  teamTotals,
+} from "@/lib/portal/queries";
+import { Panel, Empty, Stat, Badge } from "@/components/portal/Panel";
+import { PageHeader } from "@/components/portal/PageHeader";
+import { money, shortDate, dateAndTime, TASK_LABELS } from "@/lib/portal/format";
 
-export default async function EmployeeHome() {
-  const session = await requireEmployee();
-  const rows = await listClientsWithCounts();
+export default async function TeamDashboard() {
+  await requireEmployee();
+  const [totals, tasks, bookings, clients] = await Promise.all([
+    teamTotals(),
+    listAllTasks(),
+    listAllBookings(),
+    listClientsWithCounts(),
+  ]);
+
+  const open = tasks.filter((task) => task.status !== "done");
+  const now = Date.now();
+  const overdue = open.filter(
+    (task) => task.dueOn && task.dueOn.getTime() < now,
+  );
+  const next = bookings.filter((b) => b.startsAt.getTime() >= now).slice(0, 5);
 
   return (
-    <div className="space-y-8">
-      <header>
-        <h1 className="text-[28px] font-semibold tracking-tight text-ink">
-          Clients
-        </h1>
-        <p className="mt-1 text-[15px] text-ink-muted">
-          Signed in as {session.user.name ?? session.user.email}.
-        </p>
-      </header>
+    <>
+      <PageHeader
+        title="Dashboard"
+        description="Everything across every client, in one place."
+      />
 
-      <Panel title="Every client" description="Open a client to see their tasks, products and search performance.">
-        {rows.length === 0 ? (
-          <Empty>No clients yet. Add the first one below.</Empty>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Stat label="Clients" value={String(totals.clients)} />
+        <Stat
+          label="Open tasks"
+          value={String(totals.openTasks)}
+          hint={totals.overdueTasks ? `${totals.overdueTasks} overdue` : "None overdue"}
+        />
+        <Stat
+          label="Unpaid"
+          value={money(totals.unpaidPence)}
+          hint={`${totals.unpaidInvoices} ${totals.unpaidInvoices === 1 ? "invoice" : "invoices"}`}
+        />
+        <Stat label="Meetings booked" value={String(totals.upcomingMeetings)} />
+      </div>
+
+      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+        <Panel
+          title={overdue.length ? "Overdue" : "Next up"}
+          description={
+            overdue.length
+              ? "Past their due date and not done."
+              : "The oldest open tasks across every client."
+          }
+          action={
+            <Link
+              href="/portal/employee/tasks"
+              className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              All tasks
+            </Link>
+          }
+        >
+          {(overdue.length ? overdue : open).length === 0 ? (
+            <Empty>Nothing open. Enjoy it.</Empty>
+          ) : (
+            <ul>
+              {(overdue.length ? overdue : open).slice(0, 6).map((task) => (
+                <li
+                  key={task.id}
+                  className="flex items-center gap-3 border-b border-line px-5 py-3 last:border-b-0"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] text-ink">{task.title}</p>
+                    <p className="mt-0.5 text-[12px] text-ink-muted">
+                      <Link
+                        href={`/portal/employee/clients/${task.clientId}`}
+                        className="hover:text-ink hover:underline"
+                      >
+                        {task.clientName}
+                      </Link>
+                      {task.dueOn ? ` · due ${shortDate(task.dueOn)}` : ""}
+                    </p>
+                  </div>
+                  <Badge status={task.status} label={TASK_LABELS[task.status]} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+
+        <Panel
+          title="Meetings"
+          description="What clients have booked."
+          action={
+            <Link
+              href="/portal/employee/meetings"
+              className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              All meetings
+            </Link>
+          }
+        >
+          {next.length === 0 ? (
+            <Empty>Nothing in the diary.</Empty>
+          ) : (
+            <ul>
+              {next.map((booking) => (
+                <li
+                  key={booking.id}
+                  className="flex items-center gap-3 border-b border-line px-5 py-3 last:border-b-0"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] text-ink">{booking.subject}</p>
+                    <p className="mt-0.5 text-[12px] text-ink-muted">
+                      {booking.clientName} · {dateAndTime(booking.startsAt)}
+                    </p>
+                  </div>
+                  <Badge status={booking.status} label={booking.status} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
+
+      <Panel
+        className="mt-5"
+        title="Clients"
+        description="Open one to see their tasks, products and search performance."
+        action={
+          <Link
+            href="/portal/employee/clients"
+            className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            All clients
+          </Link>
+        }
+      >
+        {clients.length === 0 ? (
+          <Empty>No clients yet.</Empty>
         ) : (
           <ul>
-            {rows.map((row) => (
-              <li key={row.id} className="border-b border-line last:border-b-0">
+            {clients.slice(0, 6).map((client) => (
+              <li key={client.id} className="border-b border-line last:border-b-0">
                 <Link
-                  href={`/portal/employee/clients/${row.id}`}
-                  className="flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-4 transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                  href={`/portal/employee/clients/${client.id}`}
+                  className="flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-3.5 transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                 >
-                  <span className="min-w-0 flex-1 text-[15px] font-medium text-ink">
-                    {row.name}
+                  <span className="min-w-0 flex-1 text-[14px] font-medium text-ink">
+                    {client.name}
                   </span>
                   <span className="text-[13px] text-ink-muted">
-                    {row.openTasks} open {row.openTasks === 1 ? "task" : "tasks"}
+                    {client.openTasks} open
                   </span>
                   <span className="text-[13px] text-ink-muted">
-                    {row.activeProducts} active
-                  </span>
-                  <span className="text-[13px] text-ink-muted">
-                    {row.unpaidInvoices} unpaid
+                    {client.unpaidInvoices} unpaid
                   </span>
                 </Link>
               </li>
@@ -48,26 +166,6 @@ export default async function EmployeeHome() {
           </ul>
         )}
       </Panel>
-
-      <Panel title="Add a client">
-        <form action={createClient} className="flex flex-wrap gap-3 px-5 py-4">
-          <label className="min-w-[220px] flex-1">
-            <span className="sr-only">Client name</span>
-            <input
-              name="name"
-              required
-              placeholder="Company name"
-              className="w-full rounded-xl border border-line bg-paper px-4 py-2.5 text-[15px] text-ink outline-none focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            />
-          </label>
-          <button
-            type="submit"
-            className="rounded-full bg-ink px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Add client
-          </button>
-        </form>
-      </Panel>
-    </div>
+    </>
   );
 }

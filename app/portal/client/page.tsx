@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireClient } from "@/lib/auth/guards";
 import {
   getClient,
@@ -5,18 +6,12 @@ import {
   listInvoices,
   listProducts,
 } from "@/lib/portal/queries";
-import { Panel, Empty, Badge } from "@/components/portal/Panel";
-import { Performance } from "@/components/portal/Performance";
+import { Panel, Empty, Badge, Stat } from "@/components/portal/Panel";
+import { PageHeader } from "@/components/portal/PageHeader";
 import { money, shortDate, dateAndTime } from "@/lib/portal/format";
-import { COMPANY } from "@/lib/company";
-import { BookingForm } from "./BookingForm";
-import { cancelBooking } from "./actions";
 
-/** Whether online card payment is switched on for this deployment. */
-const PAYMENTS_LIVE = Boolean(process.env.STRIPE_SECRET_KEY);
-
-export default async function ClientPortal() {
-  const { session, clientId } = await requireClient();
+export default async function ClientOverview() {
+  const { clientId } = await requireClient();
   const client = await getClient(clientId);
 
   const [productRows, invoiceRows, bookingRows] = await Promise.all([
@@ -26,21 +21,38 @@ export default async function ClientPortal() {
   ]);
 
   const owing = invoiceRows.filter((invoice) => invoice.status === "sent");
+  const owed = owing.reduce((sum, invoice) => sum + invoice.amountPence, 0);
+  const active = productRows.filter((product) => product.status === "active");
+  const nextMeeting = bookingRows.find(
+    (booking) => booking.startsAt.getTime() >= Date.now(),
+  );
 
   return (
-    <div className="space-y-8">
-      <header>
-        <h1 className="text-[28px] font-semibold tracking-tight text-ink">
-          {client?.name ?? "Your account"}
-        </h1>
-        <p className="mt-1 text-[15px] text-ink-muted">
-          Signed in as {session.user.name ?? session.user.email}.
-        </p>
-      </header>
+    <>
+      <PageHeader
+        title={client?.name ?? "Your account"}
+        description="Where everything we are doing for you lives."
+      />
 
-      <Performance clientId={clientId} canConnect={false} />
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+        <Stat
+          label="Services"
+          value={String(active.length)}
+          hint={active.length === 1 ? "Active" : "Active with us"}
+        />
+        <Stat
+          label="Outstanding"
+          value={money(owed)}
+          hint={owing.length ? `${owing.length} unpaid` : "Nothing due"}
+        />
+        <Stat
+          label="Next meeting"
+          value={nextMeeting ? shortDate(nextMeeting.startsAt) : "—"}
+          hint={nextMeeting ? nextMeeting.subject : "Nothing booked"}
+        />
+      </div>
 
-      <Panel title="What we are doing for you">
+      <Panel className="mt-6" title="What we are doing for you">
         {productRows.length === 0 ? (
           <Empty>Nothing on your account yet.</Empty>
         ) : (
@@ -66,101 +78,77 @@ export default async function ClientPortal() {
         )}
       </Panel>
 
-      <Panel
-        title="Invoices"
-        description={
-          owing.length === 0
-            ? "Nothing outstanding."
-            : `${owing.length} outstanding.`
-        }
-      >
-        {invoiceRows.length === 0 ? (
-          <Empty>No invoices yet.</Empty>
-        ) : (
-          <ul>
-            {invoiceRows.map((invoice) => (
-              <li
-                key={invoice.id}
-                className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-5 py-3.5 last:border-b-0"
-              >
-                <div className="min-w-0 flex-1">
-                  <p className="text-[14px] font-medium text-ink">{invoice.description}</p>
-                  <p className="mt-0.5 text-[12px] text-ink-muted">
-                    {invoice.reference} · issued {shortDate(invoice.issuedOn)} · due{" "}
-                    {shortDate(invoice.dueOn)}
-                    {invoice.paidAt ? ` · paid ${shortDate(invoice.paidAt)}` : ""}
-                  </p>
-                </div>
-                <span className="text-[14px] font-medium text-ink">
-                  {money(invoice.amountPence, invoice.currency)}
-                </span>
-                <Badge status={invoice.status} label={invoice.status} />
-                {invoice.status === "sent" ? (
-                  PAYMENTS_LIVE ? (
-                    <a
-                      href={`/portal/client/invoices/${invoice.id}/pay`}
-                      className="rounded-full bg-accent px-4 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                    >
-                      Pay
-                    </a>
-                  ) : (
-                    <a
-                      href={`mailto:${COMPANY.contactEmail}?subject=${encodeURIComponent(`Invoice ${invoice.reference}`)}`}
-                      className="rounded-full border border-line px-4 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                    >
-                      Ask about this invoice
-                    </a>
-                  )
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        )}
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <Panel
+          title="Invoices"
+          description={owing.length ? `${owing.length} outstanding.` : "Nothing outstanding."}
+          action={
+            <Link
+              href="/portal/client/invoices"
+              className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              See all
+            </Link>
+          }
+        >
+          {invoiceRows.length === 0 ? (
+            <Empty>No invoices yet.</Empty>
+          ) : (
+            <ul>
+              {invoiceRows.slice(0, 4).map((invoice) => (
+                <li
+                  key={invoice.id}
+                  className="flex items-center gap-4 border-b border-line px-5 py-3 last:border-b-0"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] text-ink">{invoice.description}</p>
+                    <p className="mt-0.5 text-[12px] text-ink-muted">
+                      due {shortDate(invoice.dueOn)}
+                    </p>
+                  </div>
+                  <span className="text-[14px] font-medium text-ink">
+                    {money(invoice.amountPence, invoice.currency)}
+                  </span>
+                  <Badge status={invoice.status} label={invoice.status} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
 
-        {!PAYMENTS_LIVE ? (
-          <p className="border-t border-line px-5 py-3 text-[12px] text-ink-muted">
-            Card payment in the portal is not switched on yet. Until it is,
-            invoices are paid the way they always have been and this page is
-            where you can see what is outstanding.
-          </p>
-        ) : null}
-      </Panel>
-
-      <Panel title="Meetings" description="Book half an hour with us.">
-        {bookingRows.length === 0 ? (
-          <Empty>Nothing booked.</Empty>
-        ) : (
-          <ul>
-            {bookingRows.map((booking) => (
-              <li
-                key={booking.id}
-                className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-5 py-3.5 last:border-b-0"
-              >
-                <div className="min-w-0 flex-1">
-                  <p className="text-[14px] font-medium text-ink">{booking.subject}</p>
-                  <p className="mt-0.5 text-[12px] text-ink-muted">
-                    {dateAndTime(booking.startsAt)}
-                  </p>
-                </div>
-                <Badge status={booking.status} label={booking.status} />
-                <form action={cancelBooking}>
-                  <input type="hidden" name="bookingId" value={booking.id} />
-                  <button
-                    type="submit"
-                    className="rounded-full border border-line px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    Cancel
-                  </button>
-                </form>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="border-t border-line">
-          <BookingForm />
-        </div>
-      </Panel>
-    </div>
+        <Panel
+          title="Meetings"
+          action={
+            <Link
+              href="/portal/client/meetings"
+              className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Book one
+            </Link>
+          }
+        >
+          {bookingRows.length === 0 ? (
+            <Empty>Nothing booked.</Empty>
+          ) : (
+            <ul>
+              {bookingRows.slice(0, 4).map((booking) => (
+                <li
+                  key={booking.id}
+                  className="flex items-center gap-4 border-b border-line px-5 py-3 last:border-b-0"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] text-ink">{booking.subject}</p>
+                    <p className="mt-0.5 text-[12px] text-ink-muted">
+                      {dateAndTime(booking.startsAt)}
+                    </p>
+                  </div>
+                  <Badge status={booking.status} label={booking.status} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
+    </>
   );
 }

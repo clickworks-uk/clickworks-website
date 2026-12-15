@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireEmployee } from "@/lib/auth/guards";
 import {
@@ -9,6 +8,7 @@ import {
   listTasks,
 } from "@/lib/portal/queries";
 import { Panel, Empty, Badge } from "@/components/portal/Panel";
+import { PageHeader } from "@/components/portal/PageHeader";
 import { Performance } from "@/components/portal/Performance";
 import { money, shortDate, dateAndTime, TASK_LABELS } from "@/lib/portal/format";
 import {
@@ -43,21 +43,14 @@ export default async function ClientPage({
   ]);
 
   return (
-    <div className="space-y-8">
-      <header>
-        <Link
-          href="/portal/employee"
-          className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          ← All clients
-        </Link>
-        <h1 className="mt-2 text-[28px] font-semibold tracking-tight text-ink">
-          {client.name}
-        </h1>
-        <p className="mt-1 text-[13px] text-ink-muted">
-          Client since {shortDate(client.createdAt)}
-        </p>
-      </header>
+    <>
+      <PageHeader
+        title={client.name}
+        description={`Client since ${shortDate(client.createdAt)}`}
+        breadcrumb={[{ label: "Clients", href: "/portal/employee/clients" }]}
+      />
+
+      <div className="space-y-5">
 
       {/* ---- tasks ---- */}
       <Panel title="Task list" description={`${taskRows.filter((t) => t.status !== "done").length} still open`}>
@@ -253,7 +246,8 @@ export default async function ClientPage({
             ))}
           </ul>
         )}
-      </Panel>
-    </div>
+        </Panel>
+      </div>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Accessibility, Minus, Plus, X } from "lucide-react";
 import { clsx } from "@/lib/clsx";
 
@@ -37,6 +38,7 @@ function apply(p: Prefs) {
  * stylesheet already understands.
  */
 export function AccessibilityToolbar() {
+  const inPortal = usePathname().startsWith("/portal");
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
   const [ready, setReady] = useState(false);
@@ -83,7 +85,18 @@ export function AccessibilityToolbar() {
   const atMax = index >= SCALES.length - 1;
 
   return (
-    <div className="fixed bottom-4 left-4 z-[55] print:hidden">
+    /*
+      Bottom left on the public site, bottom right inside the portal: the
+      portal's rail owns the bottom-left corner and the toolbar sat on top
+      of its sign-out button. The portal has no chat bubble, so the right
+      corner is free there.
+    */
+    <div
+      className={clsx(
+        "fixed bottom-4 z-[55] print:hidden",
+        inPortal ? "right-4" : "left-4",
+      )}
+    >
       {open && (
         <div
           ref={panelRef}

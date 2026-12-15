@@ -53,6 +53,7 @@ export async function bookMeeting(
     status: "requested",
   });
 
+  revalidatePath("/portal/client/meetings");
   revalidatePath("/portal/client");
   return {
     ok: "Requested. We will confirm by email once it is in the diary.",
@@ -70,5 +71,6 @@ export async function cancelBooking(formData: FormData): Promise<void> {
     .set({ status: "cancelled" })
     .where(and(eq(bookings.id, id.data), eq(bookings.clientId, clientId)));
 
+  revalidatePath("/portal/client/meetings");
   revalidatePath("/portal/client");
 }

@@ -17,23 +17,30 @@ import {
 */
 
 export async function listClientsWithCounts() {
+  /*
+    db.$count rather than a hand-written subquery. A raw `sql` template
+    renders a column with no table prefix, so `tasks.client_id = clients.id`
+    came out as `"client_id" = "id"` — inside the subquery both of those
+    resolve to tasks, the condition is never true, and every count showed
+    zero. $count qualifies them properly.
+  */
   return db
     .select({
       id: clients.id,
       name: clients.name,
       slug: clients.slug,
-      openTasks: sql<number>`(
-        select count(*) from ${tasks}
-        where ${tasks.clientId} = ${clients.id} and ${tasks.status} <> 'done'
-      )`.mapWith(Number),
-      activeProducts: sql<number>`(
-        select count(*) from ${products}
-        where ${products.clientId} = ${clients.id} and ${products.status} = 'active'
-      )`.mapWith(Number),
-      unpaidInvoices: sql<number>`(
-        select count(*) from ${invoices}
-        where ${invoices.clientId} = ${clients.id} and ${invoices.status} = 'sent'
-      )`.mapWith(Number),
+      openTasks: db.$count(
+        tasks,
+        and(eq(tasks.clientId, clients.id), ne(tasks.status, "done")),
+      ),
+      activeProducts: db.$count(
+        products,
+        and(eq(products.clientId, clients.id), eq(products.status, "active")),
+      ),
+      unpaidInvoices: db.$count(
+        invoices,
+        and(eq(invoices.clientId, clients.id), eq(invoices.status, "sent")),
+      ),
     })
     .from(clients)
     .orderBy(asc(clients.name));
@@ -118,4 +125,104 @@ export async function countStaff(): Promise<number> {
     .from(users)
     .where(eq(users.role, "employee"));
   return row?.value ?? 0;
+}
+
+/* ---- team-wide views, for the pages that cut across every client ---- */
+
+export async function listAllTasks() {
+  return db
+    .select({
+      id: tasks.id,
+      title: tasks.title,
+      status: tasks.status,
+      dueOn: tasks.dueOn,
+      clientId: tasks.clientId,
+      clientName: clients.name,
+      assigneeName: users.name,
+    })
+    .from(tasks)
+    .innerJoin(clients, eq(tasks.clientId, clients.id))
+    .leftJoin(users, eq(tasks.assigneeId, users.id))
+    .orderBy(asc(tasks.status), asc(tasks.dueOn), desc(tasks.createdAt));
+}
+
+export async function listAllInvoices() {
+  return db
+    .select({
+      id: invoices.id,
+      reference: invoices.reference,
+      description: invoices.description,
+      amountPence: invoices.amountPence,
+      currency: invoices.currency,
+      status: invoices.status,
+      issuedOn: invoices.issuedOn,
+      dueOn: invoices.dueOn,
+      clientId: invoices.clientId,
+      clientName: clients.name,
+    })
+    .from(invoices)
+    .innerJoin(clients, eq(invoices.clientId, clients.id))
+    .where(ne(invoices.status, "draft"))
+    .orderBy(desc(invoices.issuedOn), desc(invoices.createdAt));
+}
+
+export async function listAllBookings() {
+  return db
+    .select({
+      id: bookings.id,
+      subject: bookings.subject,
+      notes: bookings.notes,
+      startsAt: bookings.startsAt,
+      status: bookings.status,
+      clientId: bookings.clientId,
+      clientName: clients.name,
+    })
+    .from(bookings)
+    .innerJoin(clients, eq(bookings.clientId, clients.id))
+    .where(
+      and(
+        ne(bookings.status, "cancelled"),
+        gte(bookings.startsAt, new Date(Date.now() - 24 * 60 * 60 * 1000)),
+      ),
+    )
+    .orderBy(asc(bookings.startsAt));
+}
+
+/** The numbers on the team dashboard. One round trip, not four. */
+export async function teamTotals() {
+  const [row] = await db
+    .select({
+      clients: sql<number>`(select count(*) from ${clients})`.mapWith(Number),
+      openTasks: sql<number>`(
+        select count(*) from ${tasks} where ${tasks.status} <> 'done'
+      )`.mapWith(Number),
+      overdueTasks: sql<number>`(
+        select count(*) from ${tasks}
+        where ${tasks.status} <> 'done' and ${tasks.dueOn} < now()
+      )`.mapWith(Number),
+      unpaidInvoices: sql<number>`(
+        select count(*) from ${invoices} where ${invoices.status} = 'sent'
+      )`.mapWith(Number),
+      unpaidPence: sql<number>`(
+        select coalesce(sum(${invoices.amountPence}), 0) from ${invoices}
+        where ${invoices.status} = 'sent'
+      )`.mapWith(Number),
+      upcomingMeetings: sql<number>`(
+        select count(*) from ${bookings}
+        where ${bookings.status} <> 'cancelled' and ${bookings.startsAt} >= now()
+      )`.mapWith(Number),
+    })
+    .from(clients)
+    .limit(1);
+
+  return (
+    row ?? {
+      clients: 0,
+      openTasks: 0,
+      overdueTasks: 0,
+      unpaidInvoices: 0,
+      unpaidPence: 0,
+      upcomingMeetings: 0,
+    }
+  );
 }

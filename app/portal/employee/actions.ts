@@ -38,7 +38,7 @@ export async function createClient(formData: FormData): Promise<void> {
     .onConflictDoNothing({ target: clients.slug })
     .returning({ id: clients.id });
 
-  revalidatePath("/portal/employee");
+  revalidatePath("/portal/employee/clients");
   if (row) redirect(`/portal/employee/clients/${row.id}`);
 }
 
