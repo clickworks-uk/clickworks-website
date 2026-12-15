@@ -12,25 +12,47 @@ Both are reached from the site footer and nowhere else. Both need a password
 
 ---
 
-## 1. A database
+## 1. A database — done
 
-The portal needs Postgres. Anything that speaks Postgres works; Neon through
-the Vercel Marketplace is the least work on Vercel.
+A Neon Postgres database is provisioned and connected:
 
-Set `DATABASE_URL` to the pooled connection string, then create the tables:
+| | |
+| --- | --- |
+| Name | `clickworks-portal` |
+| Region | London (`lhr1` / `eu-west-2`) |
+| Plan | Free — 0.5 GB storage, no card required |
+| Connected to | `clickworks-website`, on production, preview and development |
+
+Connecting it set `DATABASE_URL` and the other Postgres variables on the
+project automatically. `DATABASE_URL` is the **pooled** host, which is what
+the app should use; `DATABASE_URL_UNPOOLED` is the direct one, for
+migrations and anything that needs a session to itself.
+
+The tables are already created. To apply a later migration:
 
 ```bash
+vercel env pull .env.local          # gets DATABASE_URL
 npx drizzle-kit migrate
 ```
 
+On a machine that cannot open a normal Postgres connection — a locked-down
+build container, for instance — `npx tsx scripts/migrate-neon.ts` does the
+same work over Neon's HTTPS endpoint instead.
+
 ## 2. Secrets
 
-| Variable | What it is |
-| --- | --- |
-| `DATABASE_URL` | Postgres connection string |
-| `AUTH_SECRET` | Signs session cookies and the login challenge. `openssl rand -base64 32` |
-| `AUTH_URL` | The site's own URL, e.g. `https://www.getclickworks.com` |
-| `PORTAL_ENCRYPTION_KEY` | Encrypts Google refresh tokens at rest. `openssl rand -base64 32` |
+| Variable | What it is | Set? |
+| --- | --- | --- |
+| `DATABASE_URL` | Postgres connection string | Yes, by the Neon connection |
+| `AUTH_SECRET` | Signs session cookies and the login challenge. `openssl rand -base64 32` | Not yet |
+| `PORTAL_ENCRYPTION_KEY` | Encrypts Google refresh tokens at rest. `openssl rand -base64 32` | Not yet |
+
+`AUTH_URL` is deliberately not set: Auth.js works it out from the request on
+Vercel, so nothing breaks when the domain moves onto this project.
+
+Without `AUTH_SECRET` nobody can sign in at all — it is the first thing to
+add. `PORTAL_ENCRYPTION_KEY` is only needed before connecting Search
+Console, but setting both at once saves a second deployment.
 
 Never commit these. On Vercel they go in Project → Settings → Environment
 Variables; locally they go in `.env.local`, which git ignores.
@@ -41,9 +63,12 @@ unreadable, and each client has to be connected again.
 
 ## 3. Accounts
 
-There is no sign-up page: accounts are created deliberately.
+There is no sign-up page: accounts are created deliberately. The database
+has no accounts in it yet, so the first one has to be made from a machine
+that can reach Postgres:
 
 ```bash
+vercel env pull .env.local
 # A member of staff
 npx tsx scripts/create-user.ts --email sam@getclickworks.com --name "Sam" --role employee
 
@@ -96,6 +121,9 @@ exists the portal says so in plain words rather than showing a button that
 does nothing.
 
 ## Local development
+
+Either point `.env.local` at the Neon database with `vercel env pull`, or run
+Postgres locally:
 
 ```bash
 # Postgres on this machine

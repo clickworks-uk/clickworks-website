@@ -34,6 +34,14 @@ const sql =
     // connections open that nothing is using.
     max: 5,
     idle_timeout: 20,
+    /*
+      DATABASE_URL points at Neon's pooled host, which is PgBouncer in
+      transaction mode: a connection is handed to the next request as soon
+      as a statement finishes, so a prepared statement made on one request
+      is gone by the time the next one tries to use it. Turning preparation
+      off is what makes a pooled connection string safe.
+    */
+    prepare: false,
   });
 
 if (process.env.NODE_ENV !== "production") globalForDb.clickworksSql = sql;

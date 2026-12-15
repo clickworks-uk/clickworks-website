@@ -4,14 +4,19 @@ import { TikTokIcon, XIcon } from "@/components/BrandIcons";
 import { COMPANY, SOCIALS, SOCIAL_HANDLE, TRADING_NAME } from "@/lib/company";
 import { SERVICE_SLIDES } from "@/lib/content";
 
+type Link = { label: string; href: string };
+
 /*
   Columns of plain links with a small bold heading each, after the
-  reference footer. Every column is its own list; nothing is nested under
-  anything else, which is what keeps the columns readable as the list of
-  services grows.
+  reference footer. A column may also carry a sub-heading with its own
+  links under it — only the portals use that, because "Client portal" and
+  "Team portal" mean nothing on their own next to "About Us".
 */
-const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
-  [
+const COLUMNS: {
+  heading: string;
+  links: Link[];
+  groups?: { heading: string; links: Link[] }[];
+}[] = [
     {
       heading: "Services",
       // From the one list the rails and the services page use, so the
@@ -28,16 +33,23 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
         { label: "Projects", href: "/projects" },
         { label: "Community", href: "/community" },
       ],
+      groups: [
+        {
+          // The portals are reachable from here and nowhere else: they are
+          // for people who already have an account, not passing visitors.
+          heading: "Database",
+          links: [
+            { label: "Client portal", href: "/portal/client" },
+            { label: "Team portal", href: "/portal/employee" },
+          ],
+        },
+      ],
     },
     {
       heading: "Get in touch",
       links: [
         { label: "Start an enquiry", href: "/enquiry" },
         { label: "Contact", href: "/contact" },
-        // The portals are reachable from here and nowhere else: they are for
-        // people who already have an account, not for passing visitors.
-        { label: "Client portal", href: "/portal/client" },
-        { label: "Team portal", href: "/portal/employee" },
       ],
     },
   ];
@@ -79,6 +91,24 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
+
+              {column.groups?.map((group) => (
+                <div key={group.heading} className="mt-5">
+                  <h3 className="font-semibold text-ink">{group.heading}</h3>
+                  <ul className="mt-3 space-y-2.5">
+                    {group.links.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          className="text-ink-muted transition-colors hover:text-ink hover:underline"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </nav>
           ))}
 
