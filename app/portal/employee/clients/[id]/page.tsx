@@ -9,7 +9,9 @@ import {
 } from "@/lib/portal/queries";
 import { Panel, Empty, Badge } from "@/components/portal/Panel";
 import { PageHeader } from "@/components/portal/PageHeader";
+import Link from "next/link";
 import { Performance } from "@/components/portal/Performance";
+import { Scores } from "@/components/portal/Scores";
 import { money, shortDate, dateAndTime, TASK_LABELS } from "@/lib/portal/format";
 import {
   addProduct,
@@ -163,8 +165,21 @@ export default async function ClientPage({
         </form>
       </Panel>
 
-      {/* ---- performance ---- */}
-      <Performance clientId={id} canConnect />
+        {/* ---- performance ---- */}
+        <Scores
+          clientId={id}
+          connectHref={`/portal/employee/clients/${id}/meta`}
+          action={
+            <Link
+              href={`/portal/employee/clients/${id}/meta`}
+              className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Connections
+            </Link>
+          }
+        />
+
+        <Performance clientId={id} canConnect />
 
       {/* ---- invoices ---- */}
       <Panel title="Invoices">

@@ -4,6 +4,7 @@ import {
   bookings,
   clients,
   invoices,
+  metaAccounts,
   products,
   searchConsoleSites,
   tasks,
@@ -43,7 +44,30 @@ export async function listClientsWithCounts() {
       ),
     })
     .from(clients)
+    .where(eq(clients.kind, "client"))
     .orderBy(asc(clients.name));
+}
+
+/*
+  Clickworks' own row. Its connected accounts are read exactly like a
+  client's, which is why it lives in the same table — but it is created on
+  first use rather than seeded, so a fresh database has no stray company in
+  it until someone actually opens the performance page.
+*/
+export async function getHouseClient() {
+  const [existing] = await db
+    .select()
+    .from(clients)
+    .where(eq(clients.kind, "house"))
+    .limit(1);
+  if (existing) return existing;
+
+  const [created] = await db
+    .insert(clients)
+    .values({ name: "Clickworks", slug: "clickworks", kind: "house" })
+    .onConflictDoUpdate({ target: clients.slug, set: { kind: "house" } })
+    .returning();
+  return created;
 }
 
 export async function getClient(clientId: string) {
@@ -192,7 +216,10 @@ export async function listAllBookings() {
 export async function teamTotals() {
   const [row] = await db
     .select({
-      clients: sql<number>`(select count(*) from ${clients})`.mapWith(Number),
+      // Clickworks' own house row is not a client and must not be counted.
+      clients: sql<number>`(
+        select count(*) from ${clients} where ${clients.kind} = 'client'
+      )`.mapWith(Number),
       openTasks: sql<number>`(
         select count(*) from ${tasks} where ${tasks.status} <> 'done'
       )`.mapWith(Number),
@@ -225,4 +252,13 @@ export async function teamTotals() {
       upcomingMeetings: 0,
     }
   );
+}
+
+/** The Meta accounts connected for a client, Facebook Page first. */
+export async function listMetaAccounts(clientId: string) {
+  return db
+    .select()
+    .from(metaAccounts)
+    .where(eq(metaAccounts.clientId, clientId))
+    .orderBy(asc(metaAccounts.kind));
 }

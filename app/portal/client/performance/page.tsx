@@ -1,6 +1,8 @@
 import { requireClient } from "@/lib/auth/guards";
 import { Performance } from "@/components/portal/Performance";
+import { Scores } from "@/components/portal/Scores";
 import { PageHeader } from "@/components/portal/PageHeader";
+import { SCORE_WINDOW_DAYS } from "@/lib/portal/scores";
 
 export default async function ClientPerformancePage() {
   const { clientId } = await requireClient();
@@ -9,9 +11,15 @@ export default async function ClientPerformancePage() {
     <>
       <PageHeader
         title="Performance"
-        description="How you are doing in Google search, straight from Search Console."
+        description={`Google Search, Facebook and Instagram. Last ${SCORE_WINDOW_DAYS} days.`}
       />
-      <Performance clientId={clientId} canConnect={false} />
+
+      {/* No connect links here: a client cannot grant their own access. */}
+      <Scores clientId={clientId} title="Scores" />
+
+      <div className="mt-5">
+        <Performance clientId={clientId} canConnect={false} />
+      </div>
     </>
   );
 }

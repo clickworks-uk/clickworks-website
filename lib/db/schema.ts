@@ -43,6 +43,18 @@ export const invoiceStatusEnum = pgEnum("invoice_status", [
   "paid",
   "void",
 ]);
+/*
+  Clickworks' own numbers live in a "house" row of the clients table rather
+  than in a table of their own: the same connections, the same queries, the
+  same pages. Every list of clients filters it out, because we are not one.
+*/
+export const clientKindEnum = pgEnum("client_kind", ["client", "house"]);
+
+export const metaAccountKindEnum = pgEnum("meta_account_kind", [
+  "facebook_page",
+  "instagram",
+]);
+
 export const bookingStatusEnum = pgEnum("booking_status", [
   "requested",
   "confirmed",
@@ -56,6 +68,7 @@ export const clients = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
     slug: text("slug").notNull(),
+    kind: clientKindEnum("kind").notNull().default("client"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -235,6 +248,35 @@ export const searchConsoleSites = pgTable(
   (t) => [uniqueIndex("sc_client_site_idx").on(t.clientId, t.siteUrl)],
 );
 
+/**
+ * A connected Meta account — a Facebook Page or the Instagram account
+ * attached to one.
+ *
+ * The token is encrypted at rest for the same reason the Search Console one
+ * is: it reads a client's audience data, and the database is the thing most
+ * likely to be dumped. Long-lived Page tokens do not expire on a timer, but
+ * they do die when the person who granted them changes their password or
+ * removes the app, so every read has to cope with being turned away.
+ */
+export const metaAccounts = pgTable(
+  "meta_accounts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    clientId: uuid("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    kind: metaAccountKindEnum("kind").notNull(),
+    /** Meta's own id for the page or account. */
+    accountId: text("account_id").notNull(),
+    name: text("name").notNull(),
+    accessTokenEncrypted: text("access_token_encrypted").notNull(),
+    connectedAt: timestamp("connected_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [uniqueIndex("meta_client_account_idx").on(t.clientId, t.accountId)],
+);
+
 export const clientsRelations = relations(clients, ({ many }) => ({
   users: many(users),
   tasks: many(tasks),
@@ -242,6 +284,7 @@ export const clientsRelations = relations(clients, ({ many }) => ({
   invoices: many(invoices),
   bookings: many(bookings),
   searchConsoleSites: many(searchConsoleSites),
+  metaAccounts: many(metaAccounts),
 }));
 
 export const usersRelations = relations(users, ({ one, many }) => ({

@@ -36,6 +36,7 @@ export const EMPLOYEE_NAV: NavGroup[] = [
       { label: "Tasks", href: "/portal/employee/tasks", icon: "tasks" },
       { label: "Invoices", href: "/portal/employee/invoices", icon: "invoices" },
       { label: "Meetings", href: "/portal/employee/meetings", icon: "meetings" },
+      { label: "Performance", href: "/portal/employee/performance", icon: "performance" },
     ],
   },
   {

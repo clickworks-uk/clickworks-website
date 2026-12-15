@@ -1,22 +1,25 @@
 import Link from "next/link";
 import { requireEmployee } from "@/lib/auth/guards";
 import {
+  getHouseClient,
   listAllBookings,
   listAllTasks,
   listClientsWithCounts,
   teamTotals,
 } from "@/lib/portal/queries";
+import { Scores } from "@/components/portal/Scores";
 import { Panel, Empty, Stat, Badge } from "@/components/portal/Panel";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { money, shortDate, dateAndTime, TASK_LABELS } from "@/lib/portal/format";
 
 export default async function TeamDashboard() {
   await requireEmployee();
-  const [totals, tasks, bookings, clients] = await Promise.all([
+  const [totals, tasks, bookings, clients, house] = await Promise.all([
     teamTotals(),
     listAllTasks(),
     listAllBookings(),
     listClientsWithCounts(),
+    getHouseClient(),
   ]);
 
   const open = tasks.filter((task) => task.status !== "done");
@@ -48,7 +51,24 @@ export default async function TeamDashboard() {
         <Stat label="Meetings booked" value={String(totals.upcomingMeetings)} />
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+      {/* Clickworks' own numbers, not a client's. */}
+      <div className="mt-6">
+        <Scores
+          clientId={house.id}
+          connectHref="/portal/employee/performance"
+          description="How getclickworks.com is doing. Last 28 days."
+          action={
+            <Link
+              href="/portal/employee/performance"
+              className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              In full
+            </Link>
+          }
+        />
+      </div>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <Panel
           title={overdue.length ? "Overdue" : "Next up"}
           description={

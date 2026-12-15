@@ -44,8 +44,8 @@ same work over Neon's HTTPS endpoint instead.
 | Variable | What it is | Set? |
 | --- | --- | --- |
 | `DATABASE_URL` | Postgres connection string | Yes, by the Neon connection |
-| `AUTH_SECRET` | Signs session cookies and the login challenge. `openssl rand -base64 32` | Not yet |
-| `PORTAL_ENCRYPTION_KEY` | Encrypts Google refresh tokens at rest. `openssl rand -base64 32` | Not yet |
+| `AUTH_SECRET` | Signs session cookies and the login challenge. `openssl rand -base64 32` | Yes |
+| `PORTAL_ENCRYPTION_KEY` | Encrypts Google and Meta tokens at rest. `openssl rand -base64 32` | Yes |
 
 `AUTH_URL` is deliberately not set: Auth.js works it out from the request on
 Vercel, so nothing breaks when the domain moves onto this project.
@@ -111,7 +111,44 @@ encrypted with `PORTAL_ENCRYPTION_KEY` before it is stored.
 While the app is unverified, Google shows an "unverified app" warning and
 limits it to accounts added as test users; publishing it removes that.
 
-## 5. Card payment (not switched on)
+## 5. Facebook and Instagram (optional)
+
+Same shape as Search Console, and the same honesty: with nothing connected
+the performance panels say so rather than showing zeros.
+
+1. In the Meta developer console, create an app and add **Facebook Login**.
+2. Add the redirect URI
+   `https://www.getclickworks.com/api/portal/meta/callback`.
+3. Request these permissions: `pages_show_list`, `pages_read_engagement`,
+   `read_insights`, `instagram_basic`, `instagram_manage_insights`. All of
+   them are read-only — nothing here can post.
+4. Set `META_APP_ID`, `META_APP_SECRET` and `META_REDIRECT_URI`.
+
+Then, in the team portal, open a client → **Connections** → connect the
+Page, or **Performance** → **Connect** for Clickworks' own Page. Signing in
+with a Facebook account that manages the Page is enough; what gets stored is
+the *Page* token, which reads that Page and nothing else, encrypted with
+`PORTAL_ENCRYPTION_KEY`.
+
+Instagram comes with the Page when a professional Instagram account is
+attached to it — there is no second connection to make.
+
+While the app is in development mode, Meta limits it to people with a role
+on the app; submitting it for review removes that.
+
+**Not yet verified.** The Meta code is written against the Graph API as
+documented but has never run against a real app, because there isn't one
+yet. The first connection is also the first test of it.
+
+## 6. Clickworks' own numbers
+
+The team dashboard and **Performance** show how `getclickworks.com` itself
+is doing, from the same two connections. They hang off a row in the clients
+table with `kind = 'house'`, created the first time the page is opened, so
+every query, page and connect flow is the one clients already use. It never
+appears in the client list or the client count.
+
+## 7. Card payment (not switched on)
 
 The client portal lists invoices and what is outstanding. Paying by card from
 the portal needs a payment provider, which means a Stripe account connected
