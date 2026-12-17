@@ -7,7 +7,7 @@ import { clsx } from "@/lib/clsx";
 export const metadata: Metadata = {
   title: "Services - Clickworks",
   description:
-    "Web development, social media, branding, SEO, digital marketing, generative engine optimisation, consultation, graphic design and cyber security.",
+    "AI automation, AI integration, CRM and systems, web development, branding, social media, SEO and GEO, and automation audits.",
 };
 
 /*
@@ -26,7 +26,7 @@ export default function ServicesPage() {
     <>
       <PageIntro
         title="All services"
-        lede="Pick the one you need and tell us what you are trying to grow."
+        lede="Pick the one you need and tell us what is eating your team’s time."
       />
 
       <div className="flex flex-col pb-20 sm:pb-28">
@@ -85,8 +85,8 @@ function ServicePanel({
     >
       <h2
         className={clsx(
-          "text-balance font-semibold tracking-tight",
-          full ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl",
+          "text-balance font-retro tracking-tight",
+          full ? "text-4xl sm:text-6xl" : "text-3xl sm:text-4xl",
           dark ? "text-white" : "text-ink",
         )}
       >

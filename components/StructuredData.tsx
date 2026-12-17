@@ -36,7 +36,7 @@ export function StructuredData() {
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/clickworks-black.png`,
     description:
-      "Digital marketing agency covering web development, social media, branding, SEO, generative engine optimisation and cyber security.",
+      "Business automation and AI integration: AI automation, AI integration, CRM and systems, web development, branding, social media, SEO and GEO, and automation audits.",
     ...(COMPANY.contactEmail ? { email: COMPANY.contactEmail } : {}),
     ...(COMPANY.registeredAddress
       ? {

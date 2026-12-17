@@ -21,7 +21,7 @@ export default function ContactPage() {
     <>
       <PageIntro
         title="Get in touch"
-        lede={`Tell us what you are trying to grow and we will tell you whether ${TRADING_NAME} is the right fit.`}
+        lede={`Tell us what is eating your team\u2019s time and we will tell you whether ${TRADING_NAME} is the right fit.`}
       />
 
       <Container className="max-w-3xl pb-20 sm:pb-28">

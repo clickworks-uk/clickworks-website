@@ -4,7 +4,7 @@ import { ServiceCarousel } from "@/components/ServiceCarousel";
 
 export const metadata: Metadata = {
   title: "About Us - Clickworks",
-  description: "Why Clickworks exists, and what we do.",
+  description: "Why Clickworks exists, and how we automate and integrate businesses with AI.",
 };
 
 export default function AboutPage() {
@@ -12,7 +12,7 @@ export default function AboutPage() {
     <>
       <ServiceSquares
         heading="What we do"
-        lede="Every way we help businesses grow, and one way to start."
+        lede="Every way we automate and integrate a business, and one way to start."
       />
 
       <div className="pb-16 sm:pb-24">

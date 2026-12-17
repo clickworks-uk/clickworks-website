@@ -13,7 +13,7 @@ export function Hero() {
       */}
       <div className="hero-sky">
         <Container className="flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center py-20 text-center sm:py-24">
-          <p className="text-5xl font-semibold leading-none tracking-tight text-white sm:text-7xl">
+          <p className="font-retro text-5xl leading-none tracking-tight text-white sm:text-7xl">
             Introducing
           </p>
           {/*
@@ -24,6 +24,12 @@ export function Hero() {
           <h1 className="mt-1 flex justify-center text-6xl sm:text-8xl lg:text-9xl">
             <Wordmark onDark priority />
           </h1>
+
+          {/* One line, so the hero says what the wordmark cannot. */}
+          <p className="mt-6 max-w-[34ch] text-balance text-base leading-snug text-white/70 sm:max-w-[46ch] sm:text-lg">
+            We automate and integrate your business with AI, adding our own
+            spice of design along the way.
+          </p>
 
           {/*
             The pair wraps rather than shrinks on narrow phones: two pills

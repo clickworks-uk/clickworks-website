@@ -19,7 +19,7 @@ export function ServiceSquares({
   return (
     <section id="services" className="scroll-mt-20 py-16 sm:py-24">
       <Container>
-        <h2 className="text-balance text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        <h2 className="text-balance font-retro text-4xl tracking-tight text-ink sm:text-5xl">
           {heading}
         </h2>
         {lede && (
@@ -38,7 +38,7 @@ export function ServiceSquares({
               */}
               <div className="flex aspect-square flex-col items-start justify-between border border-line bg-paper-soft p-7 transition-colors hover:bg-paper-soft/60 sm:p-8">
                 <div>
-                  <h3 className="text-balance text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                  <h3 className="text-balance font-retro text-xl tracking-tight text-ink sm:text-2xl">
                     {service.label}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">

@@ -10,7 +10,7 @@ export function PageIntro({
 }) {
   return (
     <Container className="pb-8 pt-12 text-center sm:pb-14 sm:pt-20">
-      <h1 className="text-balance text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+      <h1 className="text-balance font-retro text-4xl tracking-tight text-ink sm:text-5xl lg:text-6xl">
         {title}
       </h1>
       {lede && (

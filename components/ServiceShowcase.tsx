@@ -54,7 +54,7 @@ function ServiceTile({
     >
       <h3
         className={clsx(
-          "text-balance text-2xl font-semibold tracking-tight sm:text-3xl",
+          "text-balance font-retro text-3xl tracking-tight sm:text-4xl",
           dark ? "text-white" : "text-ink",
         )}
       >

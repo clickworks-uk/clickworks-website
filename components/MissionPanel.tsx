@@ -164,7 +164,7 @@ export function MissionPanel() {
           />
 
           <div className="relative flex h-full flex-col items-center justify-center px-6 text-center sm:px-10">
-            <h2 className="max-w-[16ch] text-balance text-2xl font-semibold leading-[1.15] tracking-tight text-white sm:text-3xl lg:text-4xl">
+            <h2 className="max-w-[16ch] text-balance font-retro text-2xl leading-[1.15] tracking-tight text-white sm:text-3xl lg:text-4xl">
               Artificial marketing is broken &amp; failing us
             </h2>
             <p className="mt-4 max-w-[42ch] text-balance text-sm font-medium leading-snug text-white/55 sm:mt-6 sm:text-base">

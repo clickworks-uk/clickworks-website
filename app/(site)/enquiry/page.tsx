@@ -5,7 +5,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
   title: "Enquiry - Clickworks",
-  description: "Tell us what you are trying to grow.",
+  description: "Tell us what is eating your team\u2019s time.",
 };
 
 export default function EnquiryPage() {
@@ -13,7 +13,7 @@ export default function EnquiryPage() {
     <>
       <PageIntro
         title="Start an enquiry"
-        lede="Tell us what you are trying to grow and we will come back to you."
+        lede="Tell us what is eating your team’s time and we will come back to you."
       />
 
       <Container className="max-w-3xl pb-20 sm:pb-28">

@@ -11,6 +11,23 @@ import { SITE_URL } from "@/lib/company";
  * 345KB file therefore covers every weight the page uses and is smaller than
  * shipping the static Display weights separately.
  */
+/**
+ * Retroica (Runsell Studio, Edi Gunawan) — the display face.
+ *
+ * Headings only, everywhere. The file holds 67 glyphs: A-Z, a-z, 0-9,
+ * comma, full stop and space. Anything else — a £, an @, a colon, a
+ * hyphen, an ampersand — comes from Inter instead, which is fine in a
+ * heading and wrong in a sentence.
+ */
+const retroica = localFont({
+  src: "./fonts/Retroica.woff2",
+  variable: "--font-retroica",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+});
+
 const interDisplay = localFont({
   src: "./fonts/InterVariable.woff2",
   variable: "--font-inter-display",
@@ -22,16 +39,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   /*
     The home page's title, and the fallback for any page that sets none.
-    A plain hyphen, matching the holding page, so the two read as one brand
-    in a results list. The inner pages use the same hyphen: "Page - Clickworks".
+    The inner pages keep a plain hyphen — "Page - Clickworks" — so they and
+    the holding page still read as one brand in a results list.
   */
-  title: "Clickworks - Digital Marketing Agency",
+  title: "Clickworks \u2014 Business Automation & AI Integration",
   description:
-    "Clickworks pairs world-class strategists with AI that never sleeps. Websites, social media and branding, built on evidence.",
+    "Clickworks automates and integrates UK businesses with AI, adding our own spice of design along the way.",
   openGraph: {
-    title: "Clickworks - Digital Marketing Agency",
+    title: "Clickworks \u2014 Business Automation & AI Integration",
     description:
-      "Websites, social media and branding, built on evidence-based strategy.",
+      "Business automation and AI integration, with our own spice of design along the way.",
     type: "website",
   },
 };
@@ -44,7 +61,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={interDisplay.variable}>
+    <html lang="en" className={`${interDisplay.variable} ${retroica.variable}`}>
       <body className="font-sans antialiased">
         <a
           href="#main"

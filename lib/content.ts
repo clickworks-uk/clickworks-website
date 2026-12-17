@@ -56,8 +56,6 @@ export type ServiceSlide = {
    * dropdown when the item is hovered, so keep it to a single sentence —
    * roughly ten to fourteen words reads best in that panel.
    *
-   * DRAFT COPY: written to get the menu working, not signed off. Edit these
-   * to say what Clickworks actually sells.
    */
   description: string;
 };
@@ -67,16 +65,28 @@ export type ServiceSlide = {
  */
 export const SERVICE_SLIDES: ServiceSlide[] = [
   {
+    label: "AI Automation",
+    slug: "ai-automation",
+    description:
+      "The repetitive work handed to software, so your team stops doing it.",
+  },
+  {
+    label: "AI Integration",
+    slug: "ai-integration",
+    description:
+      "AI built into the tools you already run, not bolted on beside them.",
+  },
+  {
+    label: "CRM & Systems",
+    slug: "crm-systems",
+    description:
+      "One place your customer data lives, and systems that talk to each other.",
+  },
+  {
     label: "Web Development",
     slug: "web-development",
     description:
-      "Fast, accessible sites built to convert, not just to look good.",
-  },
-  {
-    label: "Social Media",
-    slug: "social-media",
-    description:
-      "Content and community management that keeps you in the feed.",
+      "Fast, accessible sites built to work hard, not just to look good.",
   },
   {
     label: "Branding",
@@ -85,35 +95,23 @@ export const SERVICE_SLIDES: ServiceSlide[] = [
       "Identity, tone of voice, and the system that keeps both consistent.",
   },
   {
-    label: "Search Engine Optimisation",
-    slug: "seo",
+    label: "Social Media",
+    slug: "social-media",
     description:
-      "Technical fixes and content that earn the rankings you are missing.",
+      "Content and community management that keeps you in the feed.",
   },
   {
-    label: "Digital Marketing",
-    slug: "digital-marketing",
+    // Search engines and the AI assistants people now ask instead, which is
+    // one job rather than two.
+    label: "SEO & GEO",
+    slug: "seo-geo",
     description:
-      "Paid and organic campaigns measured on what they actually return.",
+      "Found by search engines, and named by the AI assistants people ask.",
   },
   {
-    // "Optimisation" to match Search Engine Optimisation above and the rest
-    // of the site's British spelling.
-    label: "Generative Engine Optimisation",
-    slug: "generative-engine-optimisation",
+    label: "Automation Audit",
+    slug: "automation-audit",
     description:
-      "Getting your brand named and quoted by AI search and chat assistants.",
-  },
-  {
-    label: "Consultation",
-    slug: "consultation",
-    description:
-      "A clear read on what to fix first, and what to leave alone.",
-  },
-  {
-    label: "Cyber Security",
-    slug: "cyber-security",
-    description:
-      "Finding the holes in your systems before somebody else does.",
+      "A clear read on what to automate first, and what to leave alone.",
   },
 ];

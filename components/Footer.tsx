@@ -78,7 +78,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
           {COLUMNS.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
-              <h2 className="font-semibold text-ink">{column.heading}</h2>
+              <h2 className="font-retro text-[13px] text-ink">{column.heading}</h2>
               <ul className="mt-3 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
@@ -94,7 +94,7 @@ export function Footer() {
 
               {column.groups?.map((group) => (
                 <div key={group.heading} className="mt-5">
-                  <h3 className="font-semibold text-ink">{group.heading}</h3>
+                  <h3 className="font-retro text-[13px] text-ink">{group.heading}</h3>
                   <ul className="mt-3 space-y-2.5">
                     {group.links.map((link) => (
                       <li key={link.label}>
@@ -113,7 +113,7 @@ export function Footer() {
           ))}
 
           <div>
-            <h2 className="font-semibold text-ink">Follow</h2>
+            <h2 className="font-retro text-[13px] text-ink">Follow</h2>
             <p className="mt-3 text-ink-muted">{SOCIAL_HANDLE}</p>
             <div className="mt-3 flex items-center gap-4">
               {profiles.map(({ label, href }) => {

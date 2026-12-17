@@ -162,7 +162,7 @@ export function EnquiryForm() {
 
       <div>
         <label className={LABEL} htmlFor="message">
-          What are you trying to grow?
+          What is eating your team&rsquo;s time?
         </label>
         <textarea id="message" name="message" rows={6} required className={FIELD} />
       </div>
