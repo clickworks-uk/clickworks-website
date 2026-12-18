@@ -31,8 +31,16 @@ export default async function PortalLayout({
 
   const employee = session.user.role === "employee";
 
+  /*
+    The shell is a column on a phone and a row from lg.
+
+    "flex" on its own is a row, and the rail's small-screen top bar is a
+    real flex item — so in a row it sat beside the page rather than above
+    it, taking its own width out of the viewport and pushing everything
+    else off the right-hand edge. flex-col is what makes the bar a bar.
+  */
   return (
-    <div className="flex min-h-screen bg-paper-soft lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-paper-soft lg:flex-row">
       <Sidebar
         groups={employee ? EMPLOYEE_NAV : CLIENT_NAV}
         workspace={employee ? "Team" : "Client"}

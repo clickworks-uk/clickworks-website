@@ -14,9 +14,16 @@ export function Panel({
   className?: string;
 }) {
   return (
+    /*
+      min-w-0 for the same reason it is on the header's first child, one
+      level up: a grid or flex item is min-width:auto by default, so it
+      refuses to shrink below its widest unbreakable content. A panel
+      holding a long task title then widened its grid column past the
+      screen, and the `truncate` inside never got the chance to do its job.
+    */
     <section
       className={clsx(
-        "rounded-2xl border border-line bg-paper shadow-soft",
+        "min-w-0 rounded-2xl border border-line bg-paper shadow-soft",
         className,
       )}
     >
