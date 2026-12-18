@@ -15,6 +15,7 @@ import {
   Receipt,
   CalendarDays,
   LineChart,
+  Sparkles,
   Settings,
   type LucideIcon,
 } from "lucide-react";
@@ -34,6 +35,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   invoices: Receipt,
   meetings: CalendarDays,
   performance: LineChart,
+  assistant: Sparkles,
   settings: Settings,
 };
 

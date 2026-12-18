@@ -15,6 +15,13 @@
       "when": 1797371221250,
       "tag": "0001_meta_and_house",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797631072033,
+      "tag": "0002_assistant",
+      "breakpoints": true
     }
   ]
 }

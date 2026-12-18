@@ -4,6 +4,7 @@ import {
   timestamp,
   uuid,
   integer,
+  jsonb,
   pgEnum,
   uniqueIndex,
   index,
@@ -60,6 +61,45 @@ export const bookingStatusEnum = pgEnum("booking_status", [
   "confirmed",
   "cancelled",
 ]);
+
+/*
+  The assistant.
+
+  A run is one thing a client asked for, in their own words. The assistant
+  breaks it into steps, and a step is either a read — which it may do on its
+  own, because looking costs nobody anything — or a write, which it may only
+  propose. Nothing a client has not approved ever reaches the team.
+*/
+export const agentRunStatusEnum = pgEnum("agent_run_status", [
+  /** The model is working out what to do. */
+  "thinking",
+  /** It has proposed at least one step and is waiting on the client. */
+  "waiting",
+  /** Everything proposed has been dealt with and it has finished. */
+  "done",
+  /** It could not finish. `error` says why, in plain words. */
+  "failed",
+]);
+
+export const agentStepStateEnum = pgEnum("agent_step_state", [
+  /** Proposed, not yet decided. Only writes ever sit here. */
+  "proposed",
+  /** The client said yes and it has been carried out. */
+  "done",
+  /** The client said no. Nothing happened. */
+  "rejected",
+  /** It was carried out and then undone. */
+  "undone",
+  /** It was approved but failed on the way. `result` says why. */
+  "failed",
+]);
+
+/*
+  Reads run themselves; writes wait. The distinction is in the data rather
+  than in a list of tool names somewhere in the code, so a tool added later
+  cannot quietly default to running without asking.
+*/
+export const agentStepKindEnum = pgEnum("agent_step_kind", ["read", "write"]);
 
 /** A client company. Staff see all of them; a client user sees only theirs. */
 export const clients = pgTable(
@@ -277,6 +317,94 @@ export const metaAccounts = pgTable(
   (t) => [uniqueIndex("meta_client_account_idx").on(t.clientId, t.accountId)],
 );
 
+/** One thing a client asked the assistant to do. */
+export const agentRuns = pgTable(
+  "agent_runs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    clientId: uuid("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    /** The person who asked. Kept so the log says who, not just what. */
+    askedById: uuid("asked_by_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    /** Their own words, stored verbatim. */
+    goal: text("goal").notNull(),
+    status: agentRunStatusEnum("status").notNull().default("thinking"),
+    /** What the assistant said when it finished. */
+    summary: text("summary"),
+    /** Why it stopped, if it stopped badly. Shown to the client as written. */
+    error: text("error"),
+    /*
+      The conversation so far, exactly as the Messages API needs it back.
+      A run pauses for approval and resumes in a later request, which means
+      the transcript cannot live in memory. It is this client's own words
+      and this client's own data, and it is never read across clients.
+    */
+    transcript: jsonb("transcript").notNull().default([]),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("agent_runs_client_idx").on(t.clientId),
+    index("agent_runs_created_idx").on(t.createdAt),
+  ],
+);
+
+/** A single thing the assistant did, or asked to do. */
+export const agentSteps = pgTable(
+  "agent_steps",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    runId: uuid("run_id")
+      .notNull()
+      .references(() => agentRuns.id, { onDelete: "cascade" }),
+    /** Position in the run, so the log reads in the order it happened. */
+    ordinal: integer("ordinal").notNull(),
+    /** The tool it used, e.g. "request_meeting". */
+    tool: text("tool").notNull(),
+    /*
+      The id the model gave this call. A turn can propose several things at
+      once, and the API wants one result per call, all in one message — so
+      when a run resumes after approval, this is how each decision finds the
+      call it answers.
+    */
+    toolUseId: text("tool_use_id").notNull(),
+    kind: agentStepKindEnum("kind").notNull(),
+    /** One line, in the client's language, not the model's. */
+    title: text("title").notNull(),
+    /** The full thing being proposed: the message body, the meeting notes. */
+    detail: text("detail"),
+    /** The arguments, kept so an approval is an approval of exactly this. */
+    input: jsonb("input").notNull(),
+    state: agentStepStateEnum("state").notNull().default("proposed"),
+    /** What came back: a confirmation, or the reason it failed. */
+    result: text("result"),
+    /*
+      What it created, so it can be taken back. A task id, a booking id.
+      Null for a read, which created nothing and needs no undoing.
+    */
+    undoRef: text("undo_ref"),
+    /** Who approved or rejected it, and when. */
+    decidedById: uuid("decided_by_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("agent_steps_run_idx").on(t.runId),
+    uniqueIndex("agent_steps_order_idx").on(t.runId, t.ordinal),
+  ],
+);
+
 export const clientsRelations = relations(clients, ({ many }) => ({
   users: many(users),
   tasks: many(tasks),
@@ -298,4 +426,23 @@ export const usersRelations = relations(users, ({ one, many }) => ({
 export const tasksRelations = relations(tasks, ({ one }) => ({
   client: one(clients, { fields: [tasks.clientId], references: [clients.id] }),
   assignee: one(users, { fields: [tasks.assigneeId], references: [users.id] }),
+}));
+
+export const agentRunsRelations = relations(agentRuns, ({ one, many }) => ({
+  client: one(clients, {
+    fields: [agentRuns.clientId],
+    references: [clients.id],
+  }),
+  askedBy: one(users, {
+    fields: [agentRuns.askedById],
+    references: [users.id],
+  }),
+  steps: many(agentSteps),
+}));
+
+export const agentStepsRelations = relations(agentSteps, ({ one }) => ({
+  run: one(agentRuns, {
+    fields: [agentSteps.runId],
+    references: [agentRuns.id],
+  }),
 }));

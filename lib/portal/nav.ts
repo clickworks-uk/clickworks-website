@@ -13,6 +13,7 @@ export type IconName =
   | "invoices"
   | "meetings"
   | "performance"
+  | "assistant"
   | "settings";
 
 export type NavItem = {
@@ -52,6 +53,7 @@ export const CLIENT_NAV: NavGroup[] = [
   {
     heading: "Your account",
     items: [
+      { label: "Assistant", href: "/portal/client/assistant", icon: "assistant" },
       { label: "Performance", href: "/portal/client/performance", icon: "performance" },
       { label: "Invoices", href: "/portal/client/invoices", icon: "invoices" },
       { label: "Meetings", href: "/portal/client/meetings", icon: "meetings" },
