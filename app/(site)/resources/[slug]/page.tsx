@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/Container";
+import { COMPANY, SITE_URL, TRADING_NAME } from "@/lib/company";
 import {
   ARTICLES,
   articleBySlug,
@@ -38,8 +39,38 @@ export default async function ArticlePage({
   const article = articleBySlug(slug);
   if (!article) notFound();
 
+  /*
+    Article markup, so the structure of the piece is stated rather than
+    inferred — by search, and by the assistants that summarise it. The
+    articles here argue for doing this; the site should do it too.
+  */
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.publishedOn,
+    dateModified: article.publishedOn,
+    inLanguage: "en-GB",
+    author: { "@type": "Organization", name: article.author },
+    publisher: {
+      "@type": "Organization",
+      name: TRADING_NAME,
+      legalName: COMPANY.legalName,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/resources/${article.slug}`,
+    },
+  };
+
   return (
     <Container className="py-14 sm:py-20">
+      <script
+        type="application/ld+json"
+        // The object is ours, built from our own data, not user input.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <article className="mx-auto max-w-[68ch]">
         <Link
           href="/resources"
