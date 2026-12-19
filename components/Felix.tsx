@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { MessageCircle, X, ArrowUp, Phone, PhoneOff } from "lucide-react";
+import { X, ArrowUp, Phone, PhoneOff } from "lucide-react";
 import { clsx } from "@/lib/clsx";
+import { FelixBear } from "@/components/FelixBear";
 import { COMPANY } from "@/lib/company";
 import { FELIX_GREETING, FELIX_NAME, MAX_MESSAGE } from "@/lib/felix";
 
@@ -45,6 +45,15 @@ export function Felix({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [calling, setCalling] = useState(false);
+  /*
+    Set when the server says the failure is not going to fix itself — a
+    rejected key, no credit, a model it cannot reach. The panel then stops
+    offering a chat box, because the next question would fail the same way.
+  */
+  const [offline, setOffline] = useState(false);
+
+  /* He can take a question only if he is set up and has not just failed. */
+  const answering = configured && !offline;
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
@@ -58,11 +67,11 @@ export function Felix({
     } catch {
       // Private window or blocked storage. Teasing once is no hardship.
     }
-    if (dismissed || !configured) return;
+    if (dismissed || !answering) return;
 
     const id = setTimeout(() => setTeasing(true), TEASE_AFTER_MS);
     return () => clearTimeout(id);
-  }, [configured]);
+  }, [answering]);
 
   const stopTeasing = useCallback(() => {
     setTeasing(false);
@@ -119,11 +128,16 @@ export function Felix({
       });
 
       if (!response.ok || !response.body) {
-        const payload = await response.json().catch(() => null);
-        throw new Error(
-          (payload as { error?: string } | null)?.error ??
-            "Felix could not answer just then.",
-        );
+        const payload = (await response.json().catch(() => null)) as
+          | { error?: string; offline?: boolean }
+          | null;
+        if (payload?.offline) {
+          setOffline(true);
+          setTurns(turns);
+          setDraft(text);
+          return;
+        }
+        throw new Error(payload?.error ?? "Felix could not answer just then.");
       }
 
       const reader = response.body.getReader();
@@ -233,12 +247,12 @@ export function Felix({
             </button>
           </div>
 
-          <Avatar className="size-14" />
+          <Avatar className="size-14" resting={busy} />
           <p className="mt-2 rounded-full bg-paper-soft px-3 py-1 text-sm font-medium text-ink">
             {FELIX_NAME}
           </p>
           <p className="mt-1 text-[11px] text-ink-muted">
-            {configured
+            {answering
               ? "Clickworks\u2019 assistant · not a human"
               : "Clickworks\u2019 assistant · not switched on yet"}
           </p>
@@ -254,7 +268,7 @@ export function Felix({
         {/* ---- the conversation ---- */}
         <div ref={logRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
           <Bubble from="felix">
-            {configured ? (
+            {answering ? (
               <>
                 {FELIX_GREETING}. I know what Clickworks does and how we work.
                 For anything about pricing or your own project, I will point
@@ -273,7 +287,7 @@ export function Felix({
             it. A visitor who types into something that cannot reply has
             been wasted, and it reflects on the business, not on me.
           */}
-          {!configured ? (
+          {!answering ? (
             <div className="flex flex-col gap-2 pt-1">
               <a
                 href="/enquiry"
@@ -314,7 +328,7 @@ export function Felix({
         </div>
 
         {/* ---- what you type ---- */}
-        {configured ? (
+        {answering ? (
         <form
           onSubmit={send}
           className="shrink-0 border-t border-line bg-paper px-3 py-3"
@@ -367,27 +381,31 @@ export function Felix({
         aria-label={open ? `Close ${FELIX_NAME}` : `Ask ${FELIX_NAME}`}
         className="fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full bg-ink text-paper shadow-soft transition-transform hover:scale-105 sm:right-6"
       >
-        {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
+        {open ? (
+          <X className="size-6" />
+        ) : (
+          <FelixBear className="size-9" />
+        )}
       </button>
     </>
   );
 }
 
-function Avatar({ className }: { className?: string }) {
+function Avatar({
+  className,
+  resting = false,
+}: {
+  className?: string;
+  resting?: boolean;
+}) {
   return (
     <span
       className={clsx(
-        "relative flex items-center justify-center overflow-hidden rounded-full bg-ink",
+        "relative flex items-center justify-center overflow-hidden rounded-full bg-ink text-paper",
         className,
       )}
     >
-      <Image
-        src="/clickworks-mark-white.png"
-        alt=""
-        width={64}
-        height={64}
-        className="size-[58%] object-contain"
-      />
+      <FelixBear className="size-[76%]" resting={resting} />
     </span>
   );
 }

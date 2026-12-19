@@ -77,16 +77,63 @@ export async function POST(request: Request) {
       messages: turns,
     });
 
+    /*
+      Wait for the first words before committing to a 200.
+
+      Once a byte of the body has gone out there is no way back: a failure
+      after that can only be appended to a half-written reply, which is how
+      a visitor ends up reading "Something went wrong at my end" in Felix's
+      own voice. Nearly every failure that matters — a rejected key, no
+      credit on the account, a model this account cannot reach — happens
+      before the first token, so holding the response until then turns all
+      of them into a clean "he is not answering" instead.
+    */
+    const events = stream[Symbol.asyncIterator]();
+    let opening = "";
+
+    try {
+      for (;;) {
+        const { value, done } = await events.next();
+        if (done) break;
+        if (
+          value.type === "content_block_delta" &&
+          value.delta.type === "text_delta"
+        ) {
+          opening = value.delta.text;
+          break;
+        }
+      }
+    } catch (error) {
+      console.error("[felix] model call failed:", describe(error));
+      stream.abort();
+      return Response.json(
+        {
+          error: "Felix is not answering just now.",
+          /*
+            Tells the panel to stop offering a chat box and show the enquiry
+            form instead. These are the failures a visitor cannot do
+            anything about and that will not fix themselves on a retry.
+          */
+          offline: isPersistent(error),
+        },
+        { status: 503 },
+      );
+    }
+
     const encoder = new TextEncoder();
     const out = new ReadableStream<Uint8Array>({
       async start(controller) {
         try {
-          for await (const event of stream) {
+          if (opening) controller.enqueue(encoder.encode(opening));
+
+          for (;;) {
+            const { value, done } = await events.next();
+            if (done) break;
             if (
-              event.type === "content_block_delta" &&
-              event.delta.type === "text_delta"
+              value.type === "content_block_delta" &&
+              value.delta.type === "text_delta"
             ) {
-              controller.enqueue(encoder.encode(event.delta.text));
+              controller.enqueue(encoder.encode(value.delta.text));
             }
           }
 
@@ -99,15 +146,11 @@ export async function POST(request: Request) {
             );
           }
         } catch (error) {
-          /*
-            Logged so a failure here is diagnosable from the runtime logs
-            rather than from a visitor saying "it did not work". Only the
-            shape of the error: never the key, never the conversation.
-          */
-          console.error("[felix] model call failed:", describe(error));
+          // Mid-answer now, so the only option left is to say so in place.
+          console.error("[felix] stream broke mid-answer:", describe(error));
           controller.enqueue(
             encoder.encode(
-              "\n\nSomething went wrong at my end. Try again, or use the enquiry form.",
+              "\n\nI lost my train of thought there. Ask me again?",
             ),
           );
         } finally {
@@ -143,6 +186,19 @@ export async function POST(request: Request) {
  * message is included because Anthropic's are specific and useful; the
  * request body and the key never are.
  */
+function isPersistent(error: unknown): boolean {
+  if (!(error instanceof Anthropic.APIError)) return false;
+  // 401 a rejected key, 403 a forbidden one, 400 most often no credit,
+  // 404 a model this account cannot reach. None of these come good on a
+  // second try, and none of them are the visitor's problem to solve.
+  return (
+    error.status === 400 ||
+    error.status === 401 ||
+    error.status === 403 ||
+    error.status === 404
+  );
+}
+
 function describe(error: unknown): string {
   if (error instanceof Anthropic.APIError) {
     const type =

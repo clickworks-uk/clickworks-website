@@ -1,4 +1,3 @@
-import { Play } from "lucide-react";
 import { Container } from "@/components/Container";
 import { clsx } from "@/lib/clsx";
 
@@ -26,7 +25,7 @@ export function VideoPanel({
 }: {
   src?: string;
   poster?: string;
-  /** Read out to screen readers, and shown on the empty frame. */
+  /** Read out to screen readers once there is a video to label. */
   label?: string;
   /** One line under the frame, if it needs explaining. */
   caption?: string;
@@ -36,7 +35,7 @@ export function VideoPanel({
 }) {
   const frame = (
     <div className={clsx("w-full", className)}>
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-line bg-paper-soft">
+      <div className="relative aspect-video w-full overflow-hidden border border-line bg-paper-soft">
         {src ? (
           <video
             className="size-full object-cover"
@@ -50,16 +49,13 @@ export function VideoPanel({
             Your browser cannot play this video.
           </video>
         ) : (
-          <div className="flex size-full flex-col items-center justify-center gap-3 px-6 text-center">
-            <span className="flex size-12 items-center justify-center rounded-full border border-line bg-paper">
-              <Play className="size-5 text-ink-muted" aria-hidden="true" />
-            </span>
-            <p className="text-sm font-medium text-ink">{label}</p>
-            <p className="max-w-[40ch] text-xs text-ink-muted">
-              This space is reserved for a video. Drop the file into the site
-              and it plays here.
-            </p>
-          </div>
+          /*
+            An empty rectangle, and nothing else. A play button with no
+            video behind it is a button that does not work, and a caption
+            explaining the gap only draws the eye to it. The frame holds
+            the space; the space says enough.
+          */
+          <div className="size-full" aria-hidden="true" />
         )}
       </div>
 

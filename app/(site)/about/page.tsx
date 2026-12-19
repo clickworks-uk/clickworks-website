@@ -29,7 +29,7 @@ export default function AboutPage() {
           the fastest way to lose somebody.
         */}
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
-          <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-line bg-paper-soft lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-md overflow-hidden border border-line bg-paper-soft lg:max-w-none">
             <Image
               src="/about/founder.webp"
               alt="A Clickworks call in progress at the office"
