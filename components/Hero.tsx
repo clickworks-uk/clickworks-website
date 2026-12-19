@@ -25,18 +25,12 @@ export function Hero() {
             <Wordmark onDark priority />
           </h1>
 
-          {/* One line, so the hero says what the wordmark cannot. */}
-          <p className="mt-6 max-w-[34ch] text-balance text-base leading-snug text-white/70 sm:max-w-[46ch] sm:text-lg">
-            We automate and integrate your business with AI, adding our own
-            spice of design along the way.
-          </p>
-
           {/*
             The pair wraps rather than shrinks on narrow phones: two pills
             squeezed onto one line would leave tap targets below the 44px
             minimum.
           */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
             {/*
               The labels are swapped from how they started, and their
               destinations swapped with them: a button reading "Learn More"

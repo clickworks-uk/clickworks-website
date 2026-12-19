@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
-import { SERVICE_SLIDES, type ServiceSlide } from "@/lib/content";
-import { clsx } from "@/lib/clsx";
+import { Container } from "@/components/Container";
+import { ENQUIRY_HREF } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Services - Clickworks",
@@ -11,111 +11,45 @@ export const metadata: Metadata = {
 };
 
 /*
-  After the reference: the first services get a full-bleed panel each, and
-  the rest pair up two to a row further down. Panels alternate between the
-  two greys, with the occasional dark one, so the page has a rhythm rather
-  than being one long flat column.
+  Cleared on purpose, ready for the real service pages.
+
+  The panels that were here restated the one-liners already on the home
+  page, so the page said nothing the visitor had not just read. Rather
+  than leave a dead end, it points at the two things that do work: the
+  home page's list, and the enquiry form.
 */
-const FULL_WIDTH = 3;
-
 export default function ServicesPage() {
-  const featured = SERVICE_SLIDES.slice(0, FULL_WIDTH);
-  const rest = SERVICE_SLIDES.slice(FULL_WIDTH);
-
   return (
     <>
       <PageIntro
         title="All services"
-        lede="Pick the one you need and tell us what is eating your team’s time."
+        lede="The full write-ups are on their way."
       />
 
-      <div className="flex flex-col pb-20 sm:pb-28">
-        {featured.map((service, index) => (
-          <ServicePanel
-            key={service.slug}
-            service={service}
-            tone={index === 1 ? "dark" : index % 2 === 0 ? "grey" : "light"}
-            full
-          />
-        ))}
+      <Container className="pb-24 sm:pb-32">
+        <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-line bg-paper-soft px-6 py-10 text-center">
+          <p className="text-base leading-relaxed text-ink-muted">
+            We are rewriting this page properly — one page per service, what
+            it involves and what you get. Until it is ready, the list on the
+            home page is the short version.
+          </p>
 
-        {/* Flush, with the same hairline as the home grid. */}
-        <div className="grid grid-cols-1 border-t border-line sm:grid-cols-2">
-          {rest.map((service, index) => (
-            <div
-              key={service.slug}
-              className="border-b border-line sm:odd:border-r"
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href={ENQUIRY_HREF}
+              className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong"
             >
-              <ServicePanel
-                service={service}
-                tone={
-                  index % 3 === 1 ? "dark" : index % 2 === 0 ? "grey" : "light"
-                }
-              />
-            </div>
-          ))}
+              Tell us what you need
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center rounded-full border border-line px-6 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            >
+              See the list
+            </Link>
+          </div>
         </div>
-      </div>
+      </Container>
     </>
-  );
-}
-
-function ServicePanel({
-  service,
-  tone,
-  full = false,
-}: {
-  service: ServiceSlide;
-  tone: "grey" | "light" | "dark";
-  full?: boolean;
-}) {
-  const dark = tone === "dark";
-
-  return (
-    <section
-      className={clsx(
-        // Even padding with the stack centred: with no artwork below it
-        // there is nothing to weight the panel towards the top.
-        "flex h-full flex-col items-center justify-center px-6 text-center",
-        full ? "py-20 sm:py-28" : "py-16 sm:py-20",
-        tone === "grey" && "bg-paper-soft",
-        tone === "light" && "bg-[#fbfbfd]",
-        dark && "bg-ink",
-      )}
-    >
-      <h2
-        className={clsx(
-          "text-balance font-retro tracking-tight",
-          full ? "text-4xl sm:text-6xl" : "text-3xl sm:text-4xl",
-          dark ? "text-white" : "text-ink",
-        )}
-      >
-        {service.label}
-      </h2>
-
-      <p
-        className={clsx(
-          "mt-2 max-w-[36ch] text-balance leading-snug",
-          full ? "text-base sm:text-lg" : "text-sm sm:text-base",
-          dark ? "text-white/65" : "text-ink-muted",
-        )}
-      >
-        {service.description}
-      </p>
-
-      {/*
-        One button, not the reference's two. Its second is "Buy", and there
-        is nothing here that a second button could do that the first does
-        not — two pills to the same destination is decoration.
-      */}
-      <Link
-        href={`/enquiry?service=${service.slug}`}
-        className="mt-5 inline-flex items-center justify-center rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-      >
-        Learn more
-        <span className="sr-only"> about {service.label}</span>
-      </Link>
-
-    </section>
   );
 }

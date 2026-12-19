@@ -7,6 +7,7 @@ import {
   listClientsWithCounts,
   teamTotals,
 } from "@/lib/portal/queries";
+import { articleDate, articlesNewestFirst } from "@/lib/resources";
 import { Scores } from "@/components/portal/Scores";
 import { Panel, Empty, Stat, Badge } from "@/components/portal/Panel";
 import { PageHeader } from "@/components/portal/PageHeader";
@@ -186,6 +187,89 @@ export default async function TeamDashboard() {
           </ul>
         )}
       </Panel>
+
+      <ResourcesPanel />
     </>
+  );
+}
+
+/*
+  The SEO pipeline.
+
+  Counts come from the published list itself, so this panel cannot claim
+  more articles than the site is actually serving. It says what is there
+  and what is not; "nothing published yet" is the honest reading of an
+  empty list, and a number invented to make the panel look busy would be
+  the first thing anyone checked.
+*/
+function ResourcesPanel() {
+  const articles = articlesNewestFirst();
+  const latest = articles[0];
+
+  return (
+    <Panel
+      className="mt-5"
+      title="Resources"
+      description="What we are publishing, and when it last went out."
+      action={
+        <Link
+          href="/resources"
+          className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          View
+        </Link>
+      }
+    >
+      <div className="border-b border-line px-5 py-4">
+        <p className="text-[13px] leading-relaxed text-ink-muted">
+          Articles here are written with AI and edited by us, then published
+          to the site so search engines and AI assistants have something of
+          ours to find. Steady, useful pieces beat a burst and then silence:
+          both Google and the assistants reward a site that keeps answering
+          the question people actually typed.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-px bg-line">
+        <div className="bg-paper px-5 py-4">
+          <p className="text-[12px] uppercase tracking-[0.12em] text-ink-muted">
+            Published
+          </p>
+          <p className="mt-1 font-retro text-2xl tracking-tight text-ink">
+            {articles.length}
+          </p>
+        </div>
+        <div className="bg-paper px-5 py-4">
+          <p className="text-[12px] uppercase tracking-[0.12em] text-ink-muted">
+            Last published
+          </p>
+          <p className="mt-1 text-[14px] font-medium text-ink">
+            {latest ? articleDate(latest.publishedOn) : "—"}
+          </p>
+        </div>
+      </div>
+
+      {articles.length === 0 ? (
+        <Empty>
+          Nothing published yet. The first articles go in lib/resources.ts.
+        </Empty>
+      ) : (
+        <ul>
+          {articles.slice(0, 5).map((article) => (
+            <li
+              key={article.slug}
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-5 py-3 last:border-b-0"
+            >
+              <span className="min-w-0 flex-1 truncate text-[14px] text-ink">
+                {article.title}
+              </span>
+              <span className="text-[13px] text-ink-muted">
+                {articleDate(article.publishedOn)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Panel>
   );
 }

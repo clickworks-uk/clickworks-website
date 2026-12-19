@@ -7,11 +7,17 @@
 export type Project = {
   client: string;
   /**
+   * URL-safe id, used for the project's own page at /projects/<slug>.
+   * Derived from the client name, and fixed here rather than generated so
+   * that renaming a client does not silently break a published link.
+   */
+  slug: string;
+  /**
    * The client's logo, for the card front. White artwork, because the cards
    * are dark. Without one the card shows the client's name set in type.
    */
   logo?: string;
-  /** Where the card goes. Without one the card is not a link. */
+  /** The client's own live site, if there is one. Opens in a new tab. */
   href?: string;
   /**
    * What the work was — "Website", "Branding", "Social Media". Optional
@@ -23,6 +29,14 @@ export type Project = {
   summary?: string;
   /** Cover photo. Drop the file in /public and reference it here. */
   photo?: string;
+  /**
+   * The case study, paragraph per entry, shown on the project's own page.
+   * Empty until the real write-up lands: the page says the study is being
+   * written rather than filling the space with something nobody said.
+   */
+  story?: string[];
+  /** What was actually delivered. Shown as a list beside the story. */
+  delivered?: string[];
 };
 
 /*
@@ -34,15 +48,21 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     client: "Purus Clean",
+    slug: "purus-clean",
     logo: "/projects/purus-clean.png",
     photo: "/projects/purus-clean-cover.webp",
     href: "https://getpurusclean.com/",
   },
-  { client: "URprint" },
-  { client: "Jatt Life" },
-  { client: "Affitto Properties" },
-  { client: "BBC Asian Network" },
+  { client: "URprint", slug: "urprint" },
+  { client: "Jatt Life", slug: "jatt-life" },
+  { client: "Affitto Properties", slug: "affitto-properties" },
+  { client: "BBC Asian Network", slug: "bbc-asian-network" },
 ];
+
+/** A project by its slug, for the per-project page. */
+export function projectBySlug(slug: string): Project | undefined {
+  return PROJECTS.find((project) => project.slug === slug);
+}
 
 
 

@@ -116,17 +116,31 @@ export function Navbar() {
               link.
             */}
             <div className="flex min-w-0 items-center gap-7 md:gap-8">
+              {/*
+                The wordmark from md up. On a phone the CTA takes this spot
+                instead: the bar has room for exactly one thing beside the
+                menu button, and "Get Started" is the one a visitor is more
+                likely to want than a link to the page they are already on.
+                Home moves into the sheet so it is still reachable.
+              */}
               <Link
                 href="/"
-                className="shrink-0 text-2xl text-white md:text-xl"
+                className="hidden shrink-0 text-2xl text-white md:block md:text-xl"
               >
                 <Wordmark
                   onDark
                   alt="Clickworks home"
                   priority
-                  sizes="(max-width: 768px) 140px, 130px"
+                  sizes="130px"
                 />
               </Link>
+
+              <a
+                href={ENQUIRY_HREF}
+                className="shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong md:hidden"
+              >
+                Get Started
+              </a>
 
               <ul className="hidden items-center gap-7 md:flex">
                 {NAV_LINKS.map((link) => (
@@ -222,25 +236,15 @@ export function Navbar() {
             : "invisible pointer-events-none -translate-y-full opacity-0",
         )}
       >
-        <Container className="pb-12 pt-[4.5rem]">
-          <a
-            href={ENQUIRY_HREF}
-            onClick={() => setOpen(false)}
-            tabIndex={open ? undefined : -1}
-            style={{ transitionDelay: open ? "200ms" : "0ms" }}
-            className={clsx(
-              "mb-6 flex w-full items-center justify-center rounded-full bg-white",
-              "px-5 py-3.5 text-base font-semibold text-ink shadow-soft",
-              "transition-[opacity,translate,background-color] duration-300 ease-(--ease-out-soft)",
-              "motion-reduce:transition-none hover:bg-white/90",
-              open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
-            )}
-          >
-            Get Started
-          </a>
-
+        <Container className="pb-12 pt-20">
+          {/*
+            No CTA in here any more — it is in the bar on a phone, and the
+            same button twice on one screen is just the second one being
+            ignored. Home leads the list because the wordmark that used to
+            do that job is hidden at this width.
+          */}
           <ul className="flex flex-col">
-            {NAV_LINKS.map((link) => (
+            {[{ label: "Home", href: "/" }, ...NAV_LINKS].map((link) => (
               <li
                 key={link.label}
                 style={{

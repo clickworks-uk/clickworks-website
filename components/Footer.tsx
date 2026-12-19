@@ -31,7 +31,13 @@ const COLUMNS: {
       links: [
         { label: "About Us", href: "/about" },
         { label: "Projects", href: "/projects" },
-        { label: "Community", href: "/community" },
+        { label: "Resources", href: "/resources" },
+        /*
+          The register entry itself, not just the number in the small print
+          below. Anyone deciding whether to hand us their business can check
+          the company exists without hunting for it.
+        */
+        { label: "Companies House", href: COMPANY.companiesHouseUrl },
       ],
       groups: [
         {

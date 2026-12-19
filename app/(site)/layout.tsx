@@ -1,7 +1,8 @@
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CookieConsent } from "@/components/CookieConsent";
 import { StructuredData } from "@/components/StructuredData";
-import { ChatWidget } from "@/components/ChatWidget";
+import { Felix } from "@/components/Felix";
+import { voiceAgentId } from "@/lib/felix";
 import { TRACKING_ENABLED } from "@/lib/company";
 
 /*
@@ -26,7 +27,12 @@ export default function SiteLayout({
         Flipping TRACKING_ENABLED brings it back with the scripts it is for.
       */}
       {TRACKING_ENABLED && <CookieConsent />}
-      <ChatWidget />
+      {/*
+        Felix. The agent id is read on the server and handed down, so the
+        component stays a plain client component and the page does not have
+        to know whether voice is connected.
+      */}
+      <Felix voiceAgentId={voiceAgentId()} />
     </>
   );
 }
