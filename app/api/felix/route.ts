@@ -98,7 +98,13 @@ export async function POST(request: Request) {
               ),
             );
           }
-        } catch {
+        } catch (error) {
+          /*
+            Logged so a failure here is diagnosable from the runtime logs
+            rather than from a visitor saying "it did not work". Only the
+            shape of the error: never the key, never the conversation.
+          */
+          console.error("[felix] model call failed:", describe(error));
           controller.enqueue(
             encoder.encode(
               "\n\nSomething went wrong at my end. Try again, or use the enquiry form.",
@@ -120,12 +126,34 @@ export async function POST(request: Request) {
         "cache-control": "no-store",
       },
     });
-  } catch {
+  } catch (error) {
+    console.error("[felix] request failed before streaming:", describe(error));
     return Response.json(
       { error: "Felix could not be reached just now." },
       { status: 502 },
     );
   }
+}
+
+/**
+ * An error, reduced to what is safe to write to a log.
+ *
+ * The status and the API's own error type are what say whether this is a
+ * billing problem, a bad key or a model this account cannot reach. The
+ * message is included because Anthropic's are specific and useful; the
+ * request body and the key never are.
+ */
+function describe(error: unknown): string {
+  if (error instanceof Anthropic.APIError) {
+    const type =
+      (error.error as { error?: { type?: string } } | undefined)?.error?.type ??
+      "unknown";
+    return `${error.constructor.name} status=${error.status} type=${type} message=${error.message}`;
+  }
+  if (error instanceof Error) {
+    return `${error.constructor.name}: ${error.message}`;
+  }
+  return "non-error thrown";
 }
 
 /**
