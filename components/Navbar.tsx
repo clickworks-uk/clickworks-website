@@ -117,27 +117,42 @@ export function Navbar() {
             */}
             <div className="flex min-w-0 items-center gap-7 md:gap-8">
               {/*
-                The wordmark from md up. On a phone the CTA takes this spot
-                instead: the bar has room for exactly one thing beside the
-                menu button, and "Get Started" is the one a visitor is more
-                likely to want than a link to the page they are already on.
-                Home moves into the sheet so it is still reachable.
+                On a phone these two trade places. The wordmark is there as
+                normal; open the menu and "Get Started" takes its spot,
+                because the sheet already carries Home and a logo linking to
+                the page behind the menu is the least useful thing the bar
+                could be showing at that moment.
+
+                Both are always rendered and one is hidden, rather than
+                swapped in and out, so the bar's height cannot jump as the
+                sheet opens. From md up the wordmark simply stays.
               */}
               <Link
                 href="/"
-                className="hidden shrink-0 text-2xl text-white md:block md:text-xl"
+                aria-hidden={open ? true : undefined}
+                tabIndex={open ? -1 : undefined}
+                className={clsx(
+                  "shrink-0 text-2xl text-white md:block md:text-xl",
+                  open ? "hidden" : "block",
+                )}
               >
                 <Wordmark
                   onDark
                   alt="Clickworks home"
                   priority
-                  sizes="130px"
+                  sizes="(max-width: 768px) 140px, 130px"
                 />
               </Link>
 
               <a
                 href={ENQUIRY_HREF}
-                className="shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong md:hidden"
+                onClick={() => setOpen(false)}
+                aria-hidden={open ? undefined : true}
+                tabIndex={open ? undefined : -1}
+                className={clsx(
+                  "shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent-strong md:hidden",
+                  open ? "inline-flex" : "hidden",
+                )}
               >
                 Get Started
               </a>
@@ -238,10 +253,11 @@ export function Navbar() {
       >
         <Container className="pb-12 pt-20">
           {/*
-            No CTA in here any more — it is in the bar on a phone, and the
-            same button twice on one screen is just the second one being
-            ignored. Home leads the list because the wordmark that used to
-            do that job is hidden at this width.
+            No CTA in here: while this sheet is open the bar above is
+            showing one, and the same button twice on one screen is just
+            the second one being ignored. Home leads the list because the
+            wordmark it would replace is the thing the CTA is standing in
+            for.
           */}
           <ul className="flex flex-col">
             {[{ label: "Home", href: "/" }, ...NAV_LINKS].map((link) => (

@@ -30,7 +30,14 @@ type Turn = { role: "user" | "assistant"; content: string };
 const TEASE_AFTER_MS = 6000;
 const TEASE_KEY = "clickworks-felix-teased";
 
-export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
+export function Felix({
+  voiceAgentId,
+  configured,
+}: {
+  voiceAgentId: string;
+  /** False until there is a key for the model to answer with. */
+  configured: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [teasing, setTeasing] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -51,11 +58,11 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
     } catch {
       // Private window or blocked storage. Teasing once is no hardship.
     }
-    if (dismissed) return;
+    if (dismissed || !configured) return;
 
     const id = setTimeout(() => setTeasing(true), TEASE_AFTER_MS);
     return () => clearTimeout(id);
-  }, []);
+  }, [configured]);
 
   const stopTeasing = useCallback(() => {
     setTeasing(false);
@@ -231,7 +238,9 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
             {FELIX_NAME}
           </p>
           <p className="mt-1 text-[11px] text-ink-muted">
-            Clickworks&rsquo; assistant · not a human
+            {configured
+              ? "Clickworks\u2019 assistant · not a human"
+              : "Clickworks\u2019 assistant · not switched on yet"}
           </p>
         </div>
 
@@ -245,10 +254,41 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         {/* ---- the conversation ---- */}
         <div ref={logRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
           <Bubble from="felix">
-            {FELIX_GREETING}. I know what Clickworks does and how we work. For
-            anything about pricing or your own project, I will point you at the
-            right place.
+            {configured ? (
+              <>
+                {FELIX_GREETING}. I know what Clickworks does and how we work.
+                For anything about pricing or your own project, I will point
+                you at the right place.
+              </>
+            ) : (
+              <>
+                I am not answering just yet — Clickworks is still setting me
+                up. Send what you need and a person will come back to you.
+              </>
+            )}
           </Bubble>
+
+          {/*
+            Rather than a chat box that takes a question and then fails on
+            it. A visitor who types into something that cannot reply has
+            been wasted, and it reflects on the business, not on me.
+          */}
+          {!configured ? (
+            <div className="flex flex-col gap-2 pt-1">
+              <a
+                href="/enquiry"
+                className="inline-flex items-center justify-center rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
+              >
+                Start an enquiry
+              </a>
+              <a
+                href={`mailto:${COMPANY.contactEmail}`}
+                className="inline-flex items-center justify-center rounded-full border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
+              >
+                Email {COMPANY.contactEmail}
+              </a>
+            </div>
+          ) : null}
 
           {turns.map((turn, index) => (
             <Bubble
@@ -274,6 +314,7 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         </div>
 
         {/* ---- what you type ---- */}
+        {configured ? (
         <form
           onSubmit={send}
           className="shrink-0 border-t border-line bg-paper px-3 py-3"
@@ -312,6 +353,7 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
             </button>
           </div>
         </form>
+        ) : null}
       </div>
 
       {/* ---- the button he lives behind ---- */}
