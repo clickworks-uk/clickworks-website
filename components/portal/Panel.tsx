@@ -36,7 +36,17 @@ export function Panel({
             <p className="mt-0.5 text-[13px] text-ink-muted">{description}</p>
           ) : null}
         </div>
-        {action}
+        {/*
+          Action links are small text by design. On a touch screen that is
+          a target a thumb misses, so they get a 44px box here rather than
+          at each of the dozen call sites — and only on a coarse pointer,
+          so the desktop panel header is unchanged.
+        */}
+        {action ? (
+          <div className="pointer-coarse:[&_a]:inline-flex pointer-coarse:[&_a]:min-h-11 pointer-coarse:[&_a]:items-center pointer-coarse:[&_button]:inline-flex pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&_button]:items-center">
+            {action}
+          </div>
+        ) : null}
       </header>
       {children}
     </section>

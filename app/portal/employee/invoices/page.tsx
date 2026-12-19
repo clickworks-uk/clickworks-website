@@ -52,7 +52,7 @@ export default async function AllInvoicesPage() {
                   <p className="mt-0.5 text-[12px] text-ink-muted">
                     <Link
                       href={`/portal/employee/clients/${invoice.clientId}`}
-                      className="hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:py-4"
                     >
                       {invoice.clientName}
                     </Link>
@@ -70,7 +70,7 @@ export default async function AllInvoicesPage() {
                     <input type="hidden" name="invoiceId" value={invoice.id} />
                     <button
                       type="submit"
-                      className="rounded-full border border-line px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="rounded-full border border-line px-3.5 py-1.5 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center pointer-coarse:justify-center text-[13px] font-medium text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       Mark paid
                     </button>

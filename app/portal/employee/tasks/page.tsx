@@ -63,7 +63,7 @@ function TaskList({ rows }: { rows: Row[] }) {
               <p className="mt-0.5 text-[12px] text-ink-muted">
                 <Link
                   href={`/portal/employee/clients/${task.clientId}`}
-                  className="hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:py-4"
                 >
                   {task.clientName}
                 </Link>
@@ -87,7 +87,7 @@ function TaskList({ rows }: { rows: Row[] }) {
                 id={`status-${task.id}`}
                 name="status"
                 defaultValue={task.status}
-                className="rounded-lg border border-line bg-paper px-2.5 py-1.5 text-[13px] text-ink"
+                className="pointer-coarse:min-h-11 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-[13px] text-ink"
               >
                 {Object.entries(TASK_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -97,7 +97,7 @@ function TaskList({ rows }: { rows: Row[] }) {
               </select>
               <button
                 type="submit"
-                className="rounded-full border border-line px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="rounded-full border border-line px-3.5 py-1.5 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center pointer-coarse:justify-center text-[13px] font-medium text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Save
               </button>

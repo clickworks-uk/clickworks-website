@@ -11,7 +11,7 @@ export default async function AccountPage() {
       <header>
         <Link
           href="/portal"
-          className="text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex items-center text-[13px] text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:min-h-11"
         >
           ← Portal
         </Link>

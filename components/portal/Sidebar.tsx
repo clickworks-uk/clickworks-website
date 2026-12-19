@@ -116,14 +116,14 @@ export function Sidebar({
           onClick={() => setOpen(true)}
           aria-label="Open menu"
           aria-expanded={open}
-          className="rounded-lg p-2 text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="grid place-items-center rounded-lg p-2 text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:size-11"
         >
           <Menu className="size-5" />
         </button>
         <Link
           href="/portal"
           aria-label={`Clickworks ${workspace} portal`}
-          className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:min-h-11"
         >
           <span className="text-[24px] leading-none">
             <Wordmark alt="" />
@@ -162,7 +162,7 @@ export function Sidebar({
           <Link
             href="/portal"
             aria-label={`Clickworks ${workspace} portal`}
-            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:min-h-11"
           >
             {collapsed ? (
               <Mark className="h-[22px]" />
@@ -187,7 +187,7 @@ export function Sidebar({
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close menu"
-            className="ml-auto rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-paper-soft lg:hidden"
+            className="ml-auto grid place-items-center rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-paper-soft lg:hidden pointer-coarse:size-11"
           >
             <X className="size-5" />
           </button>
@@ -218,6 +218,8 @@ export function Sidebar({
                         title={collapsed ? item.label : undefined}
                         className={clsx(
                           "flex items-center rounded-lg text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                          // A rail link is the main way around the portal on a phone.
+                          "pointer-coarse:min-h-11",
                           collapsed ? "justify-center p-2.5" : "gap-2.5 px-2.5 py-2",
                           current
                             ? "bg-ink text-white"
@@ -245,6 +247,7 @@ export function Sidebar({
             href="/portal/account"
             className={clsx(
               "flex items-center rounded-lg transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              "pointer-coarse:min-h-11",
               collapsed ? "justify-center p-2" : "gap-2.5 p-2",
             )}
             title={collapsed ? email : undefined}
@@ -267,6 +270,7 @@ export function Sidebar({
                 title="Sign out"
                 className={clsx(
                   "flex w-full items-center rounded-lg text-[13px] text-ink-muted transition-colors hover:bg-paper-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                  "pointer-coarse:min-h-11",
                   collapsed ? "justify-center p-2" : "gap-2.5 px-2.5 py-2",
                 )}
               >

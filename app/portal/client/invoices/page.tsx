@@ -53,14 +53,14 @@ export default async function ClientInvoicesPage() {
                   PAYMENTS_LIVE ? (
                     <a
                       href={`/portal/client/invoices/${invoice.id}/pay`}
-                      className="rounded-full bg-accent px-4 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="rounded-full bg-accent px-4 py-1.5 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center pointer-coarse:justify-center text-[13px] font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       Pay
                     </a>
                   ) : (
                     <a
                       href={`mailto:${COMPANY.contactEmail}?subject=${encodeURIComponent(`Invoice ${invoice.reference}`)}`}
-                      className="rounded-full border border-line px-4 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="rounded-full border border-line px-4 py-1.5 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center pointer-coarse:justify-center text-[13px] font-medium text-ink transition-colors hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       Ask about this invoice
                     </a>

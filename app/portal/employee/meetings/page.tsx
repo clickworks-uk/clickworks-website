@@ -56,7 +56,7 @@ function BookingList({ rows }: { rows: Row[] }) {
             <p className="mt-0.5 text-[12px] text-ink-muted">
               <Link
                 href={`/portal/employee/clients/${booking.clientId}`}
-                className="hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:py-4"
               >
                 {booking.clientName}
               </Link>

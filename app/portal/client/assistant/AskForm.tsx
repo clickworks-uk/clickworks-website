@@ -65,7 +65,7 @@ export function AskForm({ disabled }: { disabled: boolean }) {
                     field.focus();
                   }
                 }}
-                className="rounded-full border border-line px-3 py-1 text-left text-[12px] text-ink-muted transition hover:border-ink hover:text-ink"
+                className="rounded-full border border-line px-3 py-1 text-left pointer-coarse:min-h-11 text-[12px] text-ink-muted transition hover:border-ink hover:text-ink"
               >
                 {example}
               </button>
@@ -84,7 +84,7 @@ function Submit({ disabled }: { disabled: boolean }) {
     <button
       type="submit"
       disabled={disabled || pending}
-      className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-[14px] font-medium text-paper transition hover:opacity-90 disabled:opacity-50"
+      className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 pointer-coarse:min-h-11 text-[14px] font-medium text-paper transition hover:opacity-90 disabled:opacity-50"
     >
       <Sparkles className="h-4 w-4" aria-hidden="true" />
       {pending ? "Working on it…" : "Get it done"}

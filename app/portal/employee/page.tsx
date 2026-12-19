@@ -97,10 +97,18 @@ export default async function TeamDashboard() {
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[14px] text-ink">{task.title}</p>
+                    {/*
+                      The client link sits inside a sentence — "Client · due
+                      3 Jan" — so it cannot be given a 44px box without
+                      breaking the line. Vertical padding on an inline
+                      element does not affect line height but is part of
+                      what a thumb can hit, so the target grows and the
+                      typography does not move. Touch screens only.
+                    */}
                     <p className="mt-0.5 text-[12px] text-ink-muted">
                       <Link
                         href={`/portal/employee/clients/${task.clientId}`}
-                        className="hover:text-ink hover:underline"
+                        className="hover:text-ink hover:underline pointer-coarse:py-4"
                       >
                         {task.clientName}
                       </Link>
