@@ -8,6 +8,7 @@ import {
   ARTICLES,
   articleBySlug,
   articleDate,
+  relatedTo,
   type Block,
 } from "@/lib/resources";
 
@@ -38,6 +39,8 @@ export default async function ArticlePage({
   const { slug } = await params;
   const article = articleBySlug(slug);
   if (!article) notFound();
+
+  const related = relatedTo(article);
 
   /*
     Article markup, so the structure of the piece is stated rather than
@@ -95,6 +98,34 @@ export default async function ArticlePage({
             <Piece key={index} block={block} />
           ))}
         </div>
+
+        {/*
+          Others in the same cluster. Internal links between related pieces
+          are how a reader finds the second thing and how a crawler works
+          out that the site has depth on a subject rather than one page.
+        */}
+        {related.length > 0 ? (
+          <aside className="mt-14 border-t border-line pt-8">
+            <h2 className="font-retro text-sm tracking-tight text-ink">
+              More on {article.topic.toLowerCase()}
+            </h2>
+            <ul className="mt-4 space-y-3">
+              {related.map((other) => (
+                <li key={other.slug}>
+                  <Link
+                    href={`/resources/${other.slug}`}
+                    className="group flex items-baseline gap-3 text-ink-muted transition-colors hover:text-ink"
+                  >
+                    <span className="text-base font-medium">{other.title}</span>
+                    <span className="shrink-0 text-xs">
+                      {other.minutes} min
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        ) : null}
       </article>
     </Container>
   );
