@@ -7,7 +7,7 @@ import { ENQUIRY_HREF } from "@/lib/links";
 export const metadata: Metadata = {
   title: "Services - Clickworks",
   description:
-    "AI automation, AI integration, CRM and systems, web development, branding, social media, SEO and GEO, and automation audits.",
+    "AI automation and integration, AI receptionist, booking systems, lead generation, invoice handling, CRM, web development, branding, social media, SEO and GEO, and automation audits.",
 };
 
 /*

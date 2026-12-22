@@ -56,17 +56,21 @@ void main() {
                    noise(p + vec2(5.2 - t * 0.8, 1.3 + t)));
   vec2 q = p + 1.6 * warp;
 
-  vec3 col = vec3(0.024, 0.039, 0.082);                        // night
-  col = mix(col, vec3(0.118, 0.235, 0.627),                    // deep blue
-            smoothstep(0.25, 0.75, noise(q + vec2(t * 1.3, 0.0))));
-  col = mix(col, vec3(0.360, 0.270, 0.720),                    // violet
-            smoothstep(0.42, 0.82, noise(q * 1.1 + vec2(3.1, -t * 1.5))));
-  col = mix(col, vec3(0.660, 0.118, 0.408),                    // magenta
-            smoothstep(0.45, 0.85, noise(q * 0.9 + vec2(-t * 1.2, 7.4 + t))));
-  col = mix(col, vec3(0.420, 0.565, 0.973),                    // bright blue
-            smoothstep(0.55, 0.92, noise(q * 1.2 + vec2(9.7 + t, t * 0.9))));
-  col = mix(col, vec3(0.827, 0.522, 0.647),                    // lilac pink
-            smoothstep(0.60, 0.95, noise(q * 1.3 + vec2(t * 0.6, 12.8 - t * 1.4))));
+  // Night, dark blue and pink only: the colours of the original header.
+  vec3 night = vec3(0.024, 0.039, 0.082);
+  vec3 blue = vec3(0.118, 0.235, 0.627);
+  vec3 pink = vec3(0.660, 0.118, 0.408);
+  vec3 softPink = vec3(0.827, 0.522, 0.647);
+
+  vec3 col = night;
+  col = mix(col, blue,
+            smoothstep(0.22, 0.72, noise(q + vec2(t * 1.3, 0.0))));
+  col = mix(col, pink,
+            smoothstep(0.45, 0.82, noise(q * 0.9 + vec2(-t * 1.2, 7.4 + t))));
+  col = mix(col, blue,
+            smoothstep(0.55, 0.90, noise(q * 1.2 + vec2(9.7 + t, t * 0.9))));
+  col = mix(col, softPink,
+            smoothstep(0.66, 0.96, noise(q * 1.3 + vec2(t * 0.6, 12.8 - t * 1.4))));
 
   // Dimmer behind the lockup and buttons, so white text stays readable
   // whatever colour is passing.

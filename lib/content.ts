@@ -97,6 +97,30 @@ export const SERVICE_SLIDES: ServiceSlide[] = [
       "AI built into the tools you already run, not bolted on beside them.",
   },
   {
+    label: "AI Receptionist",
+    slug: "ai-receptionist",
+    description:
+      "Answers enquiries, takes messages and books people in, day or night.",
+  },
+  {
+    label: "Booking Systems",
+    slug: "booking-systems",
+    description:
+      "Online booking with confirmations and reminders, tied to your diary.",
+  },
+  {
+    label: "Lead Generation",
+    slug: "lead-generation",
+    description:
+      "Finding likely customers and turning their interest into real enquiries.",
+  },
+  {
+    label: "Invoice Handler",
+    slug: "invoice-handler",
+    description:
+      "Invoices raised, sent and chased without anyone having to remember.",
+  },
+  {
     label: "CRM & Systems",
     slug: "crm-systems",
     description:

@@ -26,9 +26,9 @@ import { FELIX_GREETING, FELIX_NAME, MAX_MESSAGE } from "@/lib/felix";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
-/** Pops out this long after mount, once per browser session. */
-const TEASE_AFTER_MS = 6000;
-const TEASE_KEY = "clickworks-felix-teased";
+/** Leans out this long after the page loads, stays, then tucks back in. */
+const TEASE_AFTER_MS = 3000;
+const TEASE_FOR_MS = 8000;
 
 export function Felix({
   voiceAgentId,
@@ -40,6 +40,7 @@ export function Felix({
 }) {
   const [open, setOpen] = useState(false);
   const [teasing, setTeasing] = useState(false);
+  const [held, setHeld] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -59,28 +60,21 @@ export function Felix({
   const logRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  // The lean-out, once per session and never over an open panel.
+  // The lean-out, once per page load.
   useEffect(() => {
-    let dismissed = false;
-    try {
-      dismissed = window.sessionStorage.getItem(TEASE_KEY) === "1";
-    } catch {
-      // Private window or blocked storage. Teasing once is no hardship.
-    }
-    if (dismissed || !answering) return;
-
     const id = setTimeout(() => setTeasing(true), TEASE_AFTER_MS);
     return () => clearTimeout(id);
-  }, [answering]);
-
-  const stopTeasing = useCallback(() => {
-    setTeasing(false);
-    try {
-      window.sessionStorage.setItem(TEASE_KEY, "1");
-    } catch {
-      // Nothing to do: he simply leans out again next page load.
-    }
   }, []);
+
+  // And back in again. Held while the pointer or the keyboard is on it, so
+  // it cannot slide away from under somebody who is about to press it.
+  useEffect(() => {
+    if (!teasing || held) return;
+    const id = setTimeout(() => setTeasing(false), TEASE_FOR_MS);
+    return () => clearTimeout(id);
+  }, [teasing, held]);
+
+  const stopTeasing = useCallback(() => setTeasing(false), []);
 
   useEffect(() => {
     if (!open) return;
@@ -174,41 +168,41 @@ export function Felix({
       {/* ---- the lean-out ---- */}
       <div
         aria-hidden={!teasing || open}
+        onPointerEnter={() => setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={() => setHeld(false)}
         className={clsx(
-          "fixed bottom-24 right-4 z-40 max-w-[min(20rem,calc(100vw-2rem))] sm:right-6",
-          "transition-[opacity,translate,visibility] duration-500 ease-(--ease-out-soft)",
+          "fixed bottom-[5.5rem] right-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-1 sm:right-6",
+          "rounded-full border border-line bg-paper py-1.5 pl-1.5 pr-1.5 shadow-soft",
+          "origin-bottom-right transition-[opacity,translate,scale,visibility] duration-500 ease-(--ease-out-soft)",
           "motion-reduce:transition-none",
           teasing && !open
-            ? "visible translate-x-0 opacity-100"
-            : "invisible pointer-events-none translate-x-6 opacity-0",
+            ? "visible translate-y-0 scale-100 opacity-100"
+            : "invisible pointer-events-none translate-y-6 scale-50 opacity-0",
         )}
       >
-        <div className="flex items-start gap-2 rounded-2xl border border-line bg-paper p-3 pr-2 shadow-soft">
-          <Avatar className="size-8 shrink-0" />
-          <p className="pt-1 text-sm leading-snug text-ink">
-            {FELIX_GREETING}
-          </p>
-          <button
-            type="button"
-            onClick={stopTeasing}
-            tabIndex={teasing && !open ? undefined : -1}
-            aria-label={`Put ${FELIX_NAME} away`}
-            className="-mt-0.5 shrink-0 rounded-full p-1.5 text-ink-muted transition-colors hover:bg-paper-soft hover:text-ink"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
-
         <button
           type="button"
           onClick={() => {
             stopTeasing();
             setOpen(true);
           }}
-          tabIndex={teasing && !open ? undefined : -1}
-          className="mt-2 w-full rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper shadow-soft transition-opacity hover:opacity-90"
+          className="flex min-h-11 items-center gap-2.5 rounded-full pr-2 text-left"
         >
-          Ask {FELIX_NAME}
+          <Avatar className="size-9 shrink-0" />
+          <span className="text-sm leading-snug text-ink">
+            Wanna see how we work?{" "}
+            <span className="font-semibold">Talk to {FELIX_NAME}</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={stopTeasing}
+          aria-label={`Put ${FELIX_NAME} away`}
+          className="shrink-0 rounded-full p-2 text-ink-muted transition-colors hover:bg-paper-soft hover:text-ink"
+        >
+          <X className="size-4" />
         </button>
       </div>
 

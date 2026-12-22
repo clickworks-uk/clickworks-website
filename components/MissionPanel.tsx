@@ -36,7 +36,7 @@ type RingCard = {
   across twenty cards puts six places between any repeat.
 
   The imagery is deliberately generic: stock-photo office meetings, flat lays,
-  gym shots. The panel's argument is that artificial marketing is broken, and
+  gym shots. The panel's argument is that marketing alone is not enough, and
   the ring is that marketing — the wall of interchangeable content the
   headline is about. Anything distinctive here would undercut the point.
 
@@ -165,7 +165,7 @@ export function MissionPanel() {
 
           <div className="relative flex h-full flex-col items-center justify-center px-6 text-center sm:px-10">
             <h2 className="max-w-[16ch] text-balance font-retro text-2xl leading-[1.15] tracking-tight text-white sm:text-3xl lg:text-4xl">
-              Artificial marketing is broken &amp; failing us
+              Marketing alone is not enough anymore
             </h2>
             <p className="mt-4 max-w-[42ch] text-balance text-sm font-medium leading-snug text-white/55 sm:mt-6 sm:text-base">
               We&rsquo;re rebuilding trust with you by making growth
