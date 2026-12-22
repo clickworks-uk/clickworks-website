@@ -1,15 +1,13 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { getVercelOidcToken } from "@vercel/oidc";
 import { takeAttempt } from "@/lib/auth/rate-limit";
 import {
-  FELIX_GATEWAY_MODEL,
   FELIX_MODEL,
   MAX_MESSAGE,
   MAX_TURNS,
-  felixConfigured,
   felixSystemPrompt,
   type FelixTurn,
 } from "@/lib/felix";
+import { answerFromSite } from "@/lib/felix-answers";
 
 /*
   Felix's replies, streamed as plain text.
@@ -29,13 +27,6 @@ import {
 const LIMIT = 40;
 
 export async function POST(request: Request) {
-  if (!felixConfigured()) {
-    return Response.json(
-      { error: "Felix is not switched on yet." },
-      { status: 503 },
-    );
-  }
-
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     request.headers.get("x-real-ip") ||
@@ -66,21 +57,16 @@ export async function POST(request: Request) {
     return Response.json({ error: "Ask something first." }, { status: 400 });
   }
 
-  let client: Anthropic;
-  let model: string;
-  try {
-    ({ client, model } = await connect());
-  } catch (error) {
-    console.error("[felix] no way to reach a model:", describe(error));
-    return Response.json(
-      { error: "Felix is not answering just now.", offline: true },
-      { status: 503 },
-    );
-  }
+  const question = turns[turns.length - 1].content;
+
+  // No key, no model, no bill: answer from what the site publishes.
+  if (!process.env.ANTHROPIC_API_KEY) return reply(answerFromSite(question));
+
+  const client = new Anthropic();
 
   try {
     const stream = client.messages.stream({
-      model,
+      model: FELIX_MODEL,
       max_tokens: 1024,
       // Low: these are short factual answers about a small business, and a
       // visitor waiting on a chat bubble notices every extra second.
@@ -98,7 +84,7 @@ export async function POST(request: Request) {
       own voice. Nearly every failure that matters — a rejected key, no
       credit on the account, a model this account cannot reach — happens
       before the first token, so holding the response until then turns all
-      of them into a clean "he is not answering" instead.
+      of them into an answer from the site instead.
     */
     const events = stream[Symbol.asyncIterator]();
     let opening = "";
@@ -118,18 +104,7 @@ export async function POST(request: Request) {
     } catch (error) {
       console.error("[felix] model call failed:", describe(error));
       stream.abort();
-      return Response.json(
-        {
-          error: "Felix is not answering just now.",
-          /*
-            Tells the panel to stop offering a chat box and show the enquiry
-            form instead. These are the failures a visitor cannot do
-            anything about and that will not fix themselves on a retry.
-          */
-          offline: isPersistent(error),
-        },
-        { status: 503 },
-      );
+      return reply(answerFromSite(question));
     }
 
     const encoder = new TextEncoder();
@@ -183,11 +158,17 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("[felix] request failed before streaming:", describe(error));
-    return Response.json(
-      { error: "Felix could not be reached just now." },
-      { status: 502 },
-    );
+    return reply(answerFromSite(question));
   }
+}
+
+function reply(text: string): Response {
+  return new Response(text, {
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+    },
+  });
 }
 
 /**
@@ -198,19 +179,6 @@ export async function POST(request: Request) {
  * message is included because Anthropic's are specific and useful; the
  * request body and the key never are.
  */
-function isPersistent(error: unknown): boolean {
-  if (!(error instanceof Anthropic.APIError)) return false;
-  // 401 a rejected key, 403 a forbidden one, 400 most often no credit,
-  // 404 a model this account cannot reach. None of these come good on a
-  // second try, and none of them are the visitor's problem to solve.
-  return (
-    error.status === 400 ||
-    error.status === 401 ||
-    error.status === 403 ||
-    error.status === 404
-  );
-}
-
 function describe(error: unknown): string {
   if (error instanceof Anthropic.APIError) {
     const type =
@@ -222,27 +190,6 @@ function describe(error: unknown): string {
     return `${error.constructor.name}: ${error.message}`;
   }
   return "non-error thrown";
-}
-
-/**
- * Where his answers come from.
- *
- * An Anthropic key, if one is set, goes straight to Anthropic. Otherwise the
- * request goes through Vercel's AI Gateway with the token Vercel issues to
- * this function, so there is no secret to store. The token rotates, which is
- * why it is asked for on every request.
- */
-async function connect(): Promise<{ client: Anthropic; model: string }> {
-  if (process.env.ANTHROPIC_API_KEY) {
-    return { client: new Anthropic(), model: FELIX_MODEL };
-  }
-  return {
-    client: new Anthropic({
-      apiKey: await getVercelOidcToken(),
-      baseURL: "https://ai-gateway.vercel.sh",
-    }),
-    model: FELIX_GATEWAY_MODEL,
-  };
 }
 
 /**

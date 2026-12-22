@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 /*
   Written against what this site actually does today: an enquiry form, a
-  newsletter signup, an AI chat assistant, no analytics, no cookies
+  newsletter signup, a chat assistant, no analytics, no cookies
   set by us. If that changes — a pixel, an embedded
   player, a newsletter — the "What we collect" and "Cookies" sections must be
   updated in the same change, and TRACKING_ENABLED flipped in lib/company.ts.
@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   This is a working draft, not legal advice. Have a solicitor review it before
   relying on it.
 */
+/* Felix only sends messages to an AI model when a key has been set. */
+const AI_CHAT = Boolean(process.env.ANTHROPIC_API_KEY);
+
 export default function PrivacyPage() {
   return (
     <LegalPage
@@ -47,10 +50,12 @@ export default function PrivacyPage() {
           give us, and nothing else.
         </p>
         <p>
-          If you use Felix, our chat assistant, what you type is sent to an AI
-          model to write the reply. Felix is not a person. We do not save the
-          conversation, and we ask you not to put sensitive information into
-          it.
+          If you use Felix, our chat assistant, what you type is{" "}
+          {AI_CHAT
+            ? "sent to an AI model to write the reply"
+            : "sent to our website only to choose a reply"}
+          . Felix is not a person. We do not save the conversation, and we ask
+          you not to put sensitive information into it.
         </p>
         <p>
           Our hosting provider records standard server logs for every request —
@@ -94,7 +99,7 @@ export default function PrivacyPage() {
           Data is processed by our hosting provider purely to deliver the site,
           enquiries are passed through Resend, our email provider, purely to
           deliver them to our inbox, and chat messages are processed by our
-          hosting provider, Vercel, and by Anthropic, who make the AI model,
+          hosting provider{AI_CHAT ? " and by Anthropic, who make the AI model," : ""}{" "}
           to produce Felix&rsquo;s replies.
         </p>
       </LegalSection>
@@ -141,8 +146,8 @@ export default function PrivacyPage() {
         <p>
           The site is served from a global content network, so a request may be
           handled by a server outside the UK or EEA. Transfers are covered by
-          the hosting provider&rsquo;s standard contractual clauses. Chat
-          messages may also be processed outside the UK by the AI provider.
+          the hosting provider&rsquo;s standard contractual clauses.
+          {AI_CHAT ? " Chat messages may also be processed outside the UK by the AI provider." : ""}
         </p>
       </LegalSection>
 

@@ -16,9 +16,9 @@ import { FELIX_GREETING, FELIX_NAME, MAX_MESSAGE } from "@/lib/felix";
   advert, not an offer of help. Open, he is a panel you can type into, and
   call if voice is connected.
 
-  He is honest about what he is: the panel says "Clickworks' assistant", he
-  is told never to claim to be a person, and when he is not configured the
-  panel says so rather than sitting there failing silently.
+  He is honest about what he is: the panel says "Clickworks' assistant · not
+  a human". Without an API key his answers come from lib/felix-answers.ts,
+  which costs nothing to run.
 
   Nothing he says is typed by a human at the other end, so nothing in here
   is dressed up as one — no "someone is typing", no fake queue position.
@@ -30,14 +30,9 @@ type Turn = { role: "user" | "assistant"; content: string };
 const TEASE_AFTER_MS = 3000;
 const TEASE_FOR_MS = 8000;
 
-export function Felix({
-  voiceAgentId,
-  configured,
-}: {
-  voiceAgentId: string;
-  /** False until there is a key for the model to answer with. */
-  configured: boolean;
-}) {
+const STARTERS = ["How do you work?", "What can you do for me?", "What does it cost?"];
+
+export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
   const [open, setOpen] = useState(false);
   const [teasing, setTeasing] = useState(false);
   const [held, setHeld] = useState(false);
@@ -46,16 +41,6 @@ export function Felix({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [calling, setCalling] = useState(false);
-  /*
-    Set when the server says the failure is not going to fix itself — a
-    rejected key, no credit, a model it cannot reach. The panel then stops
-    offering a chat box, because the next question would fail the same way.
-  */
-  const [offline, setOffline] = useState(false);
-
-  /* He can take a question only if he is set up and has not just failed. */
-  const answering = configured && !offline;
-
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -101,7 +86,11 @@ export function Felix({
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
-    const text = draft.trim();
+    await ask(draft);
+  }
+
+  async function ask(question: string) {
+    const text = question.trim();
     if (!text || busy) return;
 
     setError("");
@@ -123,14 +112,8 @@ export function Felix({
 
       if (!response.ok || !response.body) {
         const payload = (await response.json().catch(() => null)) as
-          | { error?: string; offline?: boolean }
+          | { error?: string }
           | null;
-        if (payload?.offline) {
-          setOffline(true);
-          setTurns(turns);
-          setDraft(text);
-          return;
-        }
         throw new Error(payload?.error ?? "Felix could not answer just then.");
       }
 
@@ -246,9 +229,7 @@ export function Felix({
             {FELIX_NAME}
           </p>
           <p className="mt-1 text-[11px] text-ink-muted">
-            {answering
-              ? "Clickworks\u2019 assistant · not a human"
-              : "Clickworks\u2019 assistant · not switched on yet"}
+            Clickworks&rsquo; assistant · not a human
           </p>
         </div>
 
@@ -262,39 +243,24 @@ export function Felix({
         {/* ---- the conversation ---- */}
         <div ref={logRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
           <Bubble from="felix">
-            {answering ? (
-              <>
-                {FELIX_GREETING}. I know what Clickworks does and how we work.
-                For anything about pricing or your own project, I will point
-                you at the right place.
-              </>
-            ) : (
-              <>
-                I am not answering just yet — Clickworks is still setting me
-                up. Send what you need and a person will come back to you.
-              </>
-            )}
+            {FELIX_GREETING}. I know what Clickworks does and how we work. For
+            anything about pricing or your own project, I will point you at the
+            right place.
           </Bubble>
 
-          {/*
-            Rather than a chat box that takes a question and then fails on
-            it. A visitor who types into something that cannot reply has
-            been wasted, and it reflects on the business, not on me.
-          */}
-          {!answering ? (
-            <div className="flex flex-col gap-2 pt-1">
-              <a
-                href="/enquiry"
-                className="inline-flex items-center justify-center rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
-              >
-                Start an enquiry
-              </a>
-              <a
-                href={`mailto:${COMPANY.contactEmail}`}
-                className="inline-flex items-center justify-center rounded-full border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink"
-              >
-                Email {COMPANY.contactEmail}
-              </a>
+          {turns.length === 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {STARTERS.map((starter) => (
+                <button
+                  key={starter}
+                  type="button"
+                  tabIndex={open ? undefined : -1}
+                  onClick={() => void ask(starter)}
+                  className="min-h-11 rounded-full border border-line px-3.5 text-sm text-ink transition-colors hover:border-ink"
+                >
+                  {starter}
+                </button>
+              ))}
             </div>
           ) : null}
 
@@ -306,7 +272,7 @@ export function Felix({
                 turn.role === "assistant" && turn.content === "" && busy
               }
             >
-              {turn.content}
+              {turn.role === "assistant" ? linked(turn.content) : turn.content}
             </Bubble>
           ))}
 
@@ -322,7 +288,6 @@ export function Felix({
         </div>
 
         {/* ---- what you type ---- */}
-        {answering ? (
         <form
           onSubmit={send}
           className="shrink-0 border-t border-line bg-paper px-3 py-3"
@@ -361,7 +326,6 @@ export function Felix({
             </button>
           </div>
         </form>
-        ) : null}
       </div>
 
       {/* ---- the button he lives behind ---- */}
@@ -401,6 +365,27 @@ function Avatar({
     >
       <FelixBear className="size-[76%]" resting={resting} />
     </span>
+  );
+}
+
+/** Page paths and the email address in an answer, made clickable. */
+function linked(text: string): React.ReactNode[] {
+  const pattern = new RegExp(
+    `((?<![\\w/])/(?:enquiry|resources|projects|services|privacy|about)[\\w/?=-]*|${COMPANY.contactEmail.replace(/\./g, "\\.")})`,
+    "g",
+  );
+  return text.split(pattern).map((part, index) =>
+    index % 2 === 0 ? (
+      part
+    ) : (
+      <a
+        key={index}
+        href={part.startsWith("/") ? part : `mailto:${part}`}
+        className="font-semibold underline underline-offset-2"
+      >
+        {part}
+      </a>
+    ),
   );
 }
 

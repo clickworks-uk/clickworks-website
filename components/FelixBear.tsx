@@ -11,6 +11,9 @@
   blinks at you while a language model is failing behind it is a worse
   experience than one that simply sits there.
 */
+/* The face is drawn in the ink colour, on a head drawn in the current one. */
+const FEATURE = "var(--color-ink)";
+
 export function FelixBear({
   className,
   /** Shuts the eyes. Used while he is thinking. */
@@ -31,8 +34,8 @@ export function FelixBear({
       {/* ears, outer then inner */}
       <circle cx="16" cy="15" r="9" fill="currentColor" />
       <circle cx="48" cy="15" r="9" fill="currentColor" />
-      <circle cx="16" cy="15" r="4.2" className="text-paper" fill="currentColor" opacity="0.35" />
-      <circle cx="48" cy="15" r="4.2" className="text-paper" fill="currentColor" opacity="0.35" />
+      <circle cx="16" cy="15" r="4.2" fill={FEATURE} opacity="0.25" />
+      <circle cx="48" cy="15" r="4.2" fill={FEATURE} opacity="0.25" />
 
       {/* head */}
       <path
@@ -41,28 +44,28 @@ export function FelixBear({
       />
 
       {/* muzzle */}
-      <ellipse cx="32" cy="40" rx="13" ry="10" fill="#fff" opacity="0.92" />
+      <ellipse cx="32" cy="40" rx="13" ry="10" fill={FEATURE} opacity="0.12" />
 
       {/* eyes */}
       {resting ? (
         <>
-          <path d="M20 28.5c1.8 1.8 4.6 1.8 6.4 0" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M37.6 28.5c1.8 1.8 4.6 1.8 6.4 0" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M20 28.5c1.8 1.8 4.6 1.8 6.4 0" stroke={FEATURE} strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M37.6 28.5c1.8 1.8 4.6 1.8 6.4 0" stroke={FEATURE} strokeWidth="2.4" strokeLinecap="round" />
         </>
       ) : (
         <>
-          <circle cx="23.2" cy="28.5" r="3.1" fill="#fff" />
-          <circle cx="40.8" cy="28.5" r="3.1" fill="#fff" />
-          <circle cx="24.1" cy="27.6" r="1.1" fill="currentColor" />
-          <circle cx="41.7" cy="27.6" r="1.1" fill="currentColor" />
+          <circle cx="23.2" cy="28.5" r="3.4" fill={FEATURE} />
+          <circle cx="40.8" cy="28.5" r="3.4" fill={FEATURE} />
+          <circle cx="24.3" cy="27.4" r="1.1" fill="currentColor" />
+          <circle cx="41.9" cy="27.4" r="1.1" fill="currentColor" />
         </>
       )}
 
       {/* nose and mouth */}
-      <ellipse cx="32" cy="35.4" rx="3.6" ry="2.7" fill="currentColor" />
+      <ellipse cx="32" cy="35.4" rx="3.6" ry="2.7" fill={FEATURE} />
       <path
         d="M32 38.1v2.4M32 40.5c0 2-1.7 3.4-3.6 3.4M32 40.5c0 2 1.7 3.4 3.6 3.4"
-        stroke="currentColor"
+        stroke={FEATURE}
         strokeWidth="1.9"
         strokeLinecap="round"
       />
