@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { Wordmark } from "@/components/Wordmark";
+import { HeroGradient } from "@/components/HeroGradient";
 import { ENQUIRY_HREF } from "@/lib/links";
 
 export function Hero() {
@@ -12,6 +13,7 @@ export function Hero() {
         keeps mobile browser chrome from cropping it.
       */}
       <div className="hero-sky">
+        <HeroGradient />
         <Container className="flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center py-20 text-center sm:py-24">
           <p className="font-retro text-5xl leading-none tracking-tight text-white sm:text-7xl">
             Introducing

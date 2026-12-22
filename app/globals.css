@@ -227,6 +227,12 @@
     }
   }
 
+  /* The canvas in HeroGradient has taken over; stop painting underneath it. */
+  .hero-sky[data-live]::before,
+  .hero-sky[data-live]::after {
+    display: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-sky::before,
     .hero-sky::after {
