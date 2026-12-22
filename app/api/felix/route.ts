@@ -1,6 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { takeAttempt } from "@/lib/auth/rate-limit";
 import {
+  FELIX_GATEWAY_MODEL,
   FELIX_MODEL,
   MAX_MESSAGE,
   MAX_TURNS,
@@ -64,11 +66,21 @@ export async function POST(request: Request) {
     return Response.json({ error: "Ask something first." }, { status: 400 });
   }
 
-  const client = new Anthropic();
+  let client: Anthropic;
+  let model: string;
+  try {
+    ({ client, model } = await connect());
+  } catch (error) {
+    console.error("[felix] no way to reach a model:", describe(error));
+    return Response.json(
+      { error: "Felix is not answering just now.", offline: true },
+      { status: 503 },
+    );
+  }
 
   try {
     const stream = client.messages.stream({
-      model: FELIX_MODEL,
+      model,
       max_tokens: 1024,
       // Low: these are short factual answers about a small business, and a
       // visitor waiting on a chat bubble notices every extra second.
@@ -210,6 +222,27 @@ function describe(error: unknown): string {
     return `${error.constructor.name}: ${error.message}`;
   }
   return "non-error thrown";
+}
+
+/**
+ * Where his answers come from.
+ *
+ * An Anthropic key, if one is set, goes straight to Anthropic. Otherwise the
+ * request goes through Vercel's AI Gateway with the token Vercel issues to
+ * this function, so there is no secret to store. The token rotates, which is
+ * why it is asked for on every request.
+ */
+async function connect(): Promise<{ client: Anthropic; model: string }> {
+  if (process.env.ANTHROPIC_API_KEY) {
+    return { client: new Anthropic(), model: FELIX_MODEL };
+  }
+  return {
+    client: new Anthropic({
+      apiKey: await getVercelOidcToken(),
+      baseURL: "https://ai-gateway.vercel.sh",
+    }),
+    model: FELIX_GATEWAY_MODEL,
+  };
 }
 
 /**

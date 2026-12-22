@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 /*
   Written against what this site actually does today: an enquiry form, a
-  newsletter signup, a chat widget that emails, no analytics, no cookies
+  newsletter signup, an AI chat assistant, no analytics, no cookies
   set by us. If that changes — a pixel, an embedded
   player, a newsletter — the "What we collect" and "Cookies" sections must be
   updated in the same change, and TRACKING_ENABLED flipped in lib/company.ts.
@@ -47,8 +47,10 @@ export default function PrivacyPage() {
           give us, and nothing else.
         </p>
         <p>
-          If you send a message through the chat widget, we collect that
-          message and the email address you give us so that we can reply.
+          If you use Felix, our chat assistant, what you type is sent to an AI
+          model to write the reply. Felix is not a person. We do not save the
+          conversation, and we ask you not to put sensitive information into
+          it.
         </p>
         <p>
           Our hosting provider records standard server logs for every request —
@@ -91,7 +93,9 @@ export default function PrivacyPage() {
           We do not sell personal data, and we do not share it for advertising.
           Data is processed by our hosting provider purely to deliver the site,
           enquiries are passed through Resend, our email provider, purely to
-          deliver them to our inbox, and chat messages go the same way.
+          deliver them to our inbox, and chat messages are processed by our
+          hosting provider, Vercel, and by Anthropic, who make the AI model,
+          to produce Felix&rsquo;s replies.
         </p>
       </LegalSection>
 
@@ -137,7 +141,8 @@ export default function PrivacyPage() {
         <p>
           The site is served from a global content network, so a request may be
           handled by a server outside the UK or EEA. Transfers are covered by
-          the hosting provider&rsquo;s standard contractual clauses.
+          the hosting provider&rsquo;s standard contractual clauses. Chat
+          messages may also be processed outside the UK by the AI provider.
         </p>
       </LegalSection>
 

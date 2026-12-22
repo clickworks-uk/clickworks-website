@@ -24,8 +24,16 @@ export const FELIX_GREETING =
 /** The model behind him. */
 export const FELIX_MODEL = "claude-opus-5-5";
 
+/** The same model, as Vercel's AI Gateway names it. */
+export const FELIX_GATEWAY_MODEL = "anthropic/claude-opus-5.5";
+
+/*
+  He can answer with an Anthropic key, or without one when the site is
+  running on Vercel, which hands each request a short-lived token for its
+  AI Gateway.
+*/
 export function felixConfigured(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.VERCEL);
 }
 
 /** Whether voice calling is wired up to an ElevenLabs agent. */
