@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { X, ArrowUp, Phone, PhoneOff } from "lucide-react";
 import { clsx } from "@/lib/clsx";
 import { FelixBear } from "@/components/FelixBear";
+import { FelixCall } from "@/components/FelixCall";
 import { COMPANY } from "@/lib/company";
 import { FELIX_GREETING, FELIX_NAME, MAX_MESSAGE } from "@/lib/felix";
 
@@ -81,6 +82,11 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [turns, busy]);
 
+  // Closing the panel hangs up, which turns the microphone off.
+  useEffect(() => {
+    if (!open) setCalling(false);
+  }, [open]);
+
   // Abandon an answer in flight if the panel goes away.
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -89,9 +95,9 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
     await ask(draft);
   }
 
-  async function ask(question: string) {
+  async function ask(question: string): Promise<string | null> {
     const text = question.trim();
-    if (!text || busy) return;
+    if (!text || busy) return null;
 
     setError("");
     setDraft("");
@@ -131,15 +137,18 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
       if (!answer.trim()) {
         setTurns(next);
         setError("Felix had nothing to say to that. Try asking another way.");
+        return null;
       }
+      return answer;
     } catch (caught) {
-      if ((caught as Error)?.name === "AbortError") return;
+      if ((caught as Error)?.name === "AbortError") return null;
       setTurns(next);
       setError(
         caught instanceof Error
           ? caught.message
           : "Felix could not answer just then.",
       );
+      return null;
     } finally {
       setBusy(false);
       abortRef.current = null;
@@ -209,7 +218,7 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         <div className="relative flex shrink-0 flex-col items-center border-b border-line px-4 pb-4 pt-5">
           <div className="absolute right-3 top-3 flex items-center gap-1">
             <CallButton
-              agentId={voiceAgentId}
+              open={open}
               calling={calling}
               onToggle={() => setCalling((value) => !value)}
             />
@@ -234,9 +243,13 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         </div>
 
         {/* ---- the call, when one is running ---- */}
-        {calling && voiceAgentId ? (
+        {calling ? (
           <div className="shrink-0 border-b border-line bg-paper-soft px-4 py-3">
-            <VoiceCall agentId={voiceAgentId} />
+            {voiceAgentId ? (
+              <VoiceCall agentId={voiceAgentId} />
+            ) : (
+              <FelixCall onAsk={ask} />
+            )}
           </div>
         ) : null}
 
@@ -434,33 +447,22 @@ function Dot({ delay }: { delay: string }) {
 }
 
 function CallButton({
-  agentId,
+  open,
   calling,
   onToggle,
 }: {
-  agentId: string;
+  open: boolean;
   calling: boolean;
   onToggle: () => void;
 }) {
-  if (!agentId) {
-    return (
-      <span
-        title="Voice calling is not connected yet"
-        className="flex size-8 cursor-not-allowed items-center justify-center rounded-full text-ink-muted/40"
-        aria-hidden="true"
-      >
-        <Phone className="size-4" />
-      </span>
-    );
-  }
-
   return (
     <button
       type="button"
       onClick={onToggle}
+      tabIndex={open ? undefined : -1}
       aria-label={calling ? "End the call" : `Call ${FELIX_NAME}`}
       className={clsx(
-        "flex size-8 items-center justify-center rounded-full transition-colors",
+        "flex size-8 items-center justify-center rounded-full transition-colors pointer-coarse:size-11",
         calling
           ? "bg-red-600 text-white hover:bg-red-700"
           : "text-ink-muted hover:bg-paper-soft hover:text-ink",

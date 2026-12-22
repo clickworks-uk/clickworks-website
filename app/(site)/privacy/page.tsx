@@ -58,6 +58,13 @@ export default function PrivacyPage() {
           you not to put sensitive information into it.
         </p>
         <p>
+          If you use Felix&rsquo;s call button, your browser asks to use your
+          microphone and turns what you say into text. Some browsers send the
+          audio to their maker, such as Google or Apple, to do this. We do not
+          receive or store the recording; the text is treated like a typed
+          message.
+        </p>
+        <p>
           Our hosting provider records standard server logs for every request —
           IP address, timestamp, the page requested, and browser user agent.
           These are kept for a short period for security and to diagnose
