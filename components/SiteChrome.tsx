@@ -33,7 +33,7 @@ export function SiteFooter() {
   return isBare(usePathname()) ? null : <Footer />;
 }
 
-/** The form above the footer, except where the page is already that form. */
+/** The form above the footer, except on the page that already is the form. */
 export function SiteEnquiry() {
   const pathname = usePathname();
   return isBare(pathname) || pathname === "/enquiry" ? null : <EnquirySection />;

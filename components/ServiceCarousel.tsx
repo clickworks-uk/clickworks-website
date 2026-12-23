@@ -1,4 +1,5 @@
 import { clsx } from "@/lib/clsx";
+import { ServiceIcon } from "@/components/ServiceIcon";
 import { SERVICE_SLIDES, type ServiceSlide } from "@/lib/content";
 
 /**
@@ -69,7 +70,12 @@ function Cell({ slide, clone = false }: { slide: ServiceSlide; clone?: boolean }
         tabIndex={clone ? -1 : undefined}
         className="block transition-colors hover:bg-paper-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
-        <h3 className="text-balance px-5 py-10 text-base font-normal tracking-tight text-ink sm:text-lg">
+        <ServiceIcon
+          src={slide.image}
+          className="h-[clamp(120px,30vw,170px)] px-5"
+        />
+        {/* Light weight, so the dotted icon stays the loudest thing here. */}
+        <h3 className="text-balance px-5 pb-8 pt-2 text-base font-normal tracking-tight text-ink sm:text-lg">
           {slide.label}
         </h3>
       </a>

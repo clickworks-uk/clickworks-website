@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { clsx } from "@/lib/clsx";
 import { COMPANY, FORM_ENDPOINT } from "@/lib/company";
 import { SERVICE_SLIDES } from "@/lib/content";
 
@@ -14,12 +13,7 @@ const LABEL = "block text-sm font-medium text-ink";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function EnquiryForm({
-  className = "mt-10",
-}: {
-  /** Space around it. The foot-of-page panel passes none. */
-  className?: string;
-}) {
+export function EnquiryForm() {
   const [service, setService] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -84,7 +78,7 @@ export function EnquiryForm({
     return (
       <div
         role="status"
-        className={clsx("border border-line bg-paper-soft p-8 sm:p-10", className)}
+        className="mt-10 border border-line bg-paper-soft p-8 sm:p-10"
       >
         <h2 className="text-2xl font-semibold text-ink">Thanks — that is in.</h2>
         <p className="mt-3 text-base leading-relaxed text-ink-muted">
@@ -122,7 +116,7 @@ export function EnquiryForm({
       action={FORM_ENDPOINT}
       method="post"
       onSubmit={handleSubmit}
-      className={clsx("flex flex-col gap-6", className)}
+      className="mt-10 flex flex-col gap-6"
     >
       <div>
         <label className={LABEL} htmlFor="service">
