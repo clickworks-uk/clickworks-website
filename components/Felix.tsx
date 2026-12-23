@@ -187,7 +187,7 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
           <Avatar className="size-9 shrink-0" />
           <span className="text-sm leading-snug text-ink">
             Wanna see how we work?{" "}
-            <span className="font-semibold">Talk to {FELIX_NAME}</span>
+            <span className="block">Talk to {FELIX_NAME}</span>
           </span>
         </button>
         <button
