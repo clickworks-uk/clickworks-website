@@ -65,6 +65,11 @@ export default function PrivacyPage() {
           message.
         </p>
         <p>
+          If you message us on WhatsApp, we receive your number, the name on
+          your WhatsApp profile and what you send, and use them to reply.
+          WhatsApp carries the message under its own privacy policy.
+        </p>
+        <p>
           Our hosting provider records standard server logs for every request —
           IP address, timestamp, the page requested, and browser user agent.
           These are kept for a short period for security and to diagnose

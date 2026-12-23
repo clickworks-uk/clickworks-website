@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { X, ArrowUp, Phone, PhoneOff } from "lucide-react";
 import { clsx } from "@/lib/clsx";
-import { FelixBear } from "@/components/FelixBear";
+import { FelixOrb } from "@/components/FelixOrb";
 import { FelixCall, unlockAudio } from "@/components/FelixCall";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, WHATSAPP_HREF } from "@/lib/company";
 import { FELIX_GREETING, FELIX_NAME, MAX_MESSAGE } from "@/lib/felix";
 
 /*
@@ -360,12 +360,12 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         }}
         aria-expanded={open}
         aria-label={open ? `Close ${FELIX_NAME}` : `Ask ${FELIX_NAME}`}
-        className="fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full bg-ink text-paper shadow-soft transition-transform hover:scale-105 sm:right-6"
+        className="fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center overflow-hidden rounded-full bg-black text-paper shadow-soft transition-transform hover:scale-105 sm:right-6"
       >
         {open ? (
           <X className="size-6" />
         ) : (
-          <FelixBear className="size-9" />
+          <FelixOrb className="size-full" />
         )}
       </button>
     </>
@@ -382,19 +382,19 @@ function Avatar({
   return (
     <span
       className={clsx(
-        "relative flex items-center justify-center overflow-hidden rounded-full bg-ink text-paper",
+        "relative flex items-center justify-center overflow-hidden rounded-full bg-black",
         className,
       )}
     >
-      <FelixBear className="size-[76%]" resting={resting} />
+      <FelixOrb className={clsx("size-full", resting && "animate-pulse motion-reduce:animate-none")} />
     </span>
   );
 }
 
-/** Page paths and the email address in an answer, made clickable. */
+/** Page paths, the email address and the WhatsApp number, made clickable. */
 function linked(text: string): React.ReactNode[] {
   const pattern = new RegExp(
-    `((?<![\\w/])/(?:enquiry|resources|projects|services|privacy|about)[\\w/?=-]*|${COMPANY.contactEmail.replace(/\./g, "\\.")})`,
+    `((?<![\\w/])/(?:enquiry|resources|projects|services|privacy|about)[\\w/?=-]*|${COMPANY.contactEmail.replace(/\./g, "\\.")}|${COMPANY.whatsapp.replace("+", "\\+")})`,
     "g",
   );
   return text.split(pattern).map((part, index) =>
@@ -403,7 +403,9 @@ function linked(text: string): React.ReactNode[] {
     ) : (
       <a
         key={index}
-        href={part.startsWith("/") ? part : `mailto:${part}`}
+        {...(part === COMPANY.whatsapp
+          ? { href: WHATSAPP_HREF, target: "_blank", rel: "noopener noreferrer" }
+          : { href: part.startsWith("/") ? part : `mailto:${part}` })}
         className="font-semibold underline underline-offset-2"
       >
         {part}

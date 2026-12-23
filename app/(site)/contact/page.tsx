@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { PageIntro } from "@/components/PageIntro";
-import { COMPANY, SOCIALS, TRADING_NAME } from "@/lib/company";
+import { COMPANY, SOCIALS, TRADING_NAME, WHATSAPP_HREF } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Contact - Clickworks",
@@ -35,6 +35,20 @@ export default function ContactPage() {
           <p className="text-lg text-ink">
             Our contact address is being set up and will be published here
             shortly.
+          </p>
+        )}
+
+        {COMPANY.whatsapp && (
+          <p className="mt-4 text-lg text-ink">
+            Or message us on WhatsApp:{" "}
+            <a
+              href={WHATSAPP_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-4 hover:text-ink-muted"
+            >
+              {COMPANY.whatsapp}
+            </a>
           </p>
         )}
 

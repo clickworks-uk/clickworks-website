@@ -14,6 +14,7 @@ export function spoken(text: string): string {
     .replace(/\/projects\b/g, "the projects page")
     .replace(/\/privacy\b/g, "the privacy page")
     .replace(COMPANY.contactEmail, "info at get clickworks dot com")
+    .replace(`at ${COMPANY.whatsapp}`, "on the number in the chat")
     .replace(/"/g, "")
     .replace(/([.?!])\./g, "$1");
 }

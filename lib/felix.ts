@@ -47,6 +47,7 @@ export function felixSystemPrompt(): string {
     `Registered name: ${COMPANY.legalName}, company number ${COMPANY.registrationNumber}.`,
     `Registered office: ${COMPANY.registeredAddress}.`,
     `Email: ${COMPANY.contactEmail}.`,
+    `WhatsApp: ${COMPANY.whatsapp}.`,
     "",
     "How to answer:",
     "- British English. Short. Two or three sentences unless more is genuinely needed.",

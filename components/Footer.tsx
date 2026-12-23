@@ -1,7 +1,7 @@
 import { Instagram, Linkedin, Youtube } from "lucide-react";
 import { Container } from "@/components/Container";
 import { TikTokIcon, XIcon } from "@/components/BrandIcons";
-import { COMPANY, SOCIALS, SOCIAL_HANDLE, TRADING_NAME } from "@/lib/company";
+import { COMPANY, SOCIALS, SOCIAL_HANDLE, TRADING_NAME, WHATSAPP_HREF } from "@/lib/company";
 import { SERVICE_SLIDES } from "@/lib/content";
 
 type Link = { label: string; href: string };
@@ -56,6 +56,7 @@ const COLUMNS: {
       links: [
         { label: "Start an enquiry", href: "/enquiry" },
         { label: "Contact", href: "/contact" },
+        { label: "WhatsApp", href: WHATSAPP_HREF },
       ],
     },
   ];

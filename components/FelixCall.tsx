@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff, PhoneOff } from "lucide-react";
 import { clsx } from "@/lib/clsx";
-import { FelixBear } from "@/components/FelixBear";
+import { FelixOrb } from "@/components/FelixOrb";
 import { FELIX_NAME } from "@/lib/felix";
 import { CALL_LINES } from "@/lib/felix-call-lines";
 import { sentences } from "@/lib/felix-speech";
@@ -78,7 +78,7 @@ export function FelixCall({
   const [phase, setPhase] = useState<Phase>("speaking");
   const [caption, setCaption] = useState("");
   const [heard, setHeard] = useState("");
-  const [mouth, setMouth] = useState(0);
+  const [level, setLevel] = useState(0);
   const [muted, setMuted] = useState(false);
   const [notice, setNotice] = useState("");
   const [seconds, setSeconds] = useState(0);
@@ -124,7 +124,7 @@ export function FelixCall({
       step++;
       clearTimeout(timer);
       cancelAnimationFrame(frame);
-      setMouth(0);
+      setLevel(0);
       audio.onended = audio.onerror = null;
       // The silent clip is left to finish: it is what unlocks sound on phones.
       if (!audio.src.startsWith("data:")) audio.pause();
@@ -144,7 +144,7 @@ export function FelixCall({
       const line = (index: number) => {
         if (over || mine !== step) return;
         if (index >= lines.length) {
-          setMouth(0);
+          setLevel(0);
           return then();
         }
         const words = lines[index];
@@ -163,7 +163,7 @@ export function FelixCall({
           const [file, loudness] = recording;
           const move = () => {
             if (mine !== step) return;
-            setMouth(Number(loudness[Math.floor(audio.currentTime * 20)] ?? 0) / 9);
+            setLevel(Number(loudness[Math.floor(audio.currentTime * 20)] ?? 0) / 9);
             frame = requestAnimationFrame(move);
           };
           // Only this file finishing counts: the clip before it can report
@@ -185,7 +185,7 @@ export function FelixCall({
           utterance.onerror = next;
           const flap = (at: number) => {
             if (mine !== step) return;
-            setMouth(Math.abs(Math.sin(at / 90)) * 0.7);
+            setLevel(Math.abs(Math.sin(at / 90)) * 0.7);
             frame = requestAnimationFrame(flap);
           };
           frame = requestAnimationFrame(flap);
@@ -334,16 +334,18 @@ export function FelixCall({
           aria-label={phase === "speaking" ? "Cut in and speak" : phase === "tap" ? `Hear ${FELIX_NAME}` : "Speak"}
           className="relative flex size-[min(15rem,34svh)] shrink-0 items-center justify-center rounded-full"
         >
+          {/*
+            Screen blending drops the picture's black, leaving only the light
+            on the call's own background. It swells with his voice.
+          */}
           <span
-            aria-hidden="true"
             className={clsx(
-              "absolute inset-0 rounded-full bg-white/10 transition-transform duration-100 motion-reduce:transition-none",
-              phase === "listening" && "animate-pulse motion-reduce:animate-none",
+              "flex size-full mix-blend-screen transition-transform duration-100 motion-reduce:transition-none",
+              (phase === "listening" || phase === "thinking") && "animate-pulse motion-reduce:animate-none",
             )}
-            style={{ transform: `scale(${1.12 + mouth * 0.22})` }}
-          />
-          <span className="relative flex size-full items-center justify-center rounded-full bg-ink text-paper shadow-soft">
-            <FelixBear className="size-[78%]" resting={phase === "thinking"} mouth={mouth} />
+            style={{ transform: `scale(${1.15 + level * 0.3})` }}
+          >
+            <FelixOrb className="size-full" />
           </span>
         </button>
 

@@ -65,8 +65,8 @@ const REPLY = {
   notHuman: `I am not a person. I am Felix, Clickworks' assistant, and I answer from what is on this site. For a person, email ${EMAIL}.`,
   price: (service?: Service) =>
     `We do not publish prices, because it depends on what the work involves. Tell us what you need and we will come back to you. ${ENQUIRE}${service ? `?service=${service.slug}` : ""}`,
-  noPhone: `We do not list a phone number. Email ${EMAIL} or use /enquiry, and say if you would like a call.`,
-  person: `The quickest way to a person is /enquiry, or email ${EMAIL}. Say when suits you and what you would like to talk about.`,
+  whatsapp: `You can message us on WhatsApp at ${COMPANY.whatsapp}. Or email ${EMAIL}.`,
+  person: `To reach a person, message us on WhatsApp at ${COMPANY.whatsapp}, use /enquiry, or email ${EMAIL}. Say when suits you and what you would like to talk about.`,
   howWeWork: `We start by looking at what actually happens in your business now, then pick one job worth handing to software. We automate that with a person still checking the output before it goes out, and move on to the next once it is right. ${ENQUIRE}`,
   whatWeDo: `We are a business automation and AI integration company. We do: ${SERVICE_SLIDES.map((s) => s.label).join(", ")}. Which one are you interested in?`,
   work: `Our projects page is coming soon. In the meantime, have a look at /services.`,
@@ -74,7 +74,7 @@ const REPLY = {
     `We have written about this: "${article.title}" at /resources/${article.slug}`,
   service: (service: Service) =>
     `${service.label}: ${service.description} Want to talk it through? ${ENQUIRE}?service=${service.slug}`,
-  contact: `Email ${EMAIL}, or use the form at /enquiry.`,
+  contact: `Email ${EMAIL}, message us on WhatsApp at ${COMPANY.whatsapp}, or use the form at /enquiry.`,
   address: `Our registered office is ${COMPANY.registeredAddress}.`,
   company: `${COMPANY.legalName}, company number ${COMPANY.registrationNumber}.`,
   portal: "Existing clients can sign in from the Client portal link at the bottom of the page.",
@@ -104,8 +104,8 @@ export function answerFromSite(asked: string): string {
   if (/\b(price|prices|pricing|cost|costs|how much|quote|fees?|charges?|rates?|expensive|cheap|budget)\b/.test(q)) {
     return REPLY.price(service);
   }
-  if (/phone number|telephone/.test(q)) {
-    return REPLY.noPhone;
+  if (/whats ?app|phone number|telephone|your number/.test(q)) {
+    return REPLY.whatsapp;
   }
   if (/(book|arrange|schedule|have) (a |an )?(call|meeting|demo|chat)|(speak|talk) (to|with) (a|an|some|you|the team)|\b(human|real person|someone)\b|call (you|me)/.test(q)) {
     return REPLY.person;

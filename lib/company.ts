@@ -20,6 +20,8 @@ export const COMPANY = {
   vatNumber: "",
   /** General enquiries. Also the address for privacy requests below. */
   contactEmail: "info@getclickworks.com",
+  /** WhatsApp number, as shown. Empty removes every WhatsApp link's number. */
+  whatsapp: "+44 7346 822917",
   /** Where GDPR/CCPA requests should go, if different from contactEmail. */
   privacyEmail: "",
   /**
@@ -39,6 +41,9 @@ export const COMPANY = {
  * set on the domain. Changing this changes all of them together.
  */
 export const SITE_URL = "https://www.getclickworks.com";
+
+/** Opens a WhatsApp chat with us, with a first line already typed. */
+export const WHATSAPP_HREF = `https://wa.me/${COMPANY.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hi Clickworks, I would like to chat.")}`;
 
 /** Trading name, shown in the UI. Safe to display before the rest is filled. */
 export const TRADING_NAME = "Clickworks";
