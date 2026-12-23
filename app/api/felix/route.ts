@@ -58,9 +58,10 @@ export async function POST(request: Request) {
   }
 
   const question = turns[turns.length - 1].content;
+  const earlier = turns.slice(0, -1).filter((turn) => turn.role === "user").map((turn) => turn.content);
 
   // No key, no model, no bill: answer from what the site publishes.
-  if (!process.env.ANTHROPIC_API_KEY) return reply(answerFromSite(question));
+  if (!process.env.ANTHROPIC_API_KEY) return reply(answerFromSite(question, earlier));
 
   const client = new Anthropic();
 
@@ -104,7 +105,7 @@ export async function POST(request: Request) {
     } catch (error) {
       console.error("[felix] model call failed:", describe(error));
       stream.abort();
-      return reply(answerFromSite(question));
+      return reply(answerFromSite(question, earlier));
     }
 
     const encoder = new TextEncoder();
@@ -158,7 +159,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("[felix] request failed before streaming:", describe(error));
-    return reply(answerFromSite(question));
+    return reply(answerFromSite(question, earlier));
   }
 }
 

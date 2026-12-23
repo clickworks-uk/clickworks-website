@@ -11,6 +11,7 @@ export function spoken(text: string): string {
   return text
     .replace(/\s*at \/resources\/[\w-]+/g, ". I have put the link in the chat.")
     .replace(/\/enquiry(\?[\w=-]+)?/g, "the enquiry page")
+    .replace(/, at \/about\b/g, "")
     .replace(/\/projects\b/g, "the projects page")
     .replace(/\/privacy\b/g, "the privacy page")
     .replace(COMPANY.contactEmail, "info at get clickworks dot com")
