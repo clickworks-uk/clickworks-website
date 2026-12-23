@@ -1,23 +1,37 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mic } from "lucide-react";
+import { Mic, MicOff, PhoneOff } from "lucide-react";
+import { clsx } from "@/lib/clsx";
+import { FelixBear } from "@/components/FelixBear";
 import { FELIX_NAME } from "@/lib/felix";
-import { COMPANY } from "@/lib/company";
+import { CALL_LINES } from "@/lib/felix-call-lines";
+import { sentences } from "@/lib/felix-speech";
 
 /*
-  Calling Felix, for free.
+  Calling Felix: a full screen with him on it, talking.
 
-  No telephone and no paid voice service: the visitor's own browser turns
-  their speech into text, the question goes to the same place a typed one
-  would, and the browser reads the answer back. Chrome, Edge and Safari can
-  do this; Firefox cannot listen, and is told so.
+  His voice is recorded audio (public/voice, made by scripts/voice.py), so it
+  sounds the same on every device and does not depend on the device having a
+  voice of its own. A sentence with no recording falls back to that voice.
 
-  Listening and speaking take turns, never both at once, or he would hear
-  himself and answer his own voice.
+  Listening is the browser's own speech recognition. It takes turns with his
+  speaking, or he would hear and answer himself. Tap him to cut in. Where a
+  browser cannot listen, the questions on screen can be tapped instead and he
+  still answers out loud.
 */
 
-const GREETING = `Hi, I'm ${FELIX_NAME}. What can I help you with?`;
+const STARTERS = ["How do you work?", "What can you do for me?", "What does it cost?"];
+
+/** A moment of silence, played on the tap that starts the call so that later
+    audio is allowed to play without another one. */
+const SILENCE = "data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+
+export function unlockAudio(): HTMLAudioElement {
+  const audio = new Audio(SILENCE);
+  void audio.play().catch(() => {});
+  return audio;
+}
 
 /** The parts of the browser's speech recognition used here. */
 type Recognition = {
@@ -32,7 +46,6 @@ type Recognition = {
 };
 
 function recogniser(): (new () => Recognition) | null {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
   const w = window as unknown as {
     SpeechRecognition?: new () => Recognition;
     webkitSpeechRecognition?: new () => Recognition;
@@ -40,164 +53,351 @@ function recogniser(): (new () => Recognition) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-/** An answer as it should be said out loud, not as it is written. */
-export function spoken(text: string): string {
-  return text
-    .replace(/\s*at \/resources\/[\w-]+/g, ". I have put the link in the chat")
-    .replace(/\/enquiry(\?[\w=-]+)?/g, "the enquiry page")
-    .replace(/\/projects\b/g, "the projects page")
-    .replace(/\/privacy\b/g, "the privacy page")
-    .replace(COMPANY.contactEmail, "info at get clickworks dot com");
-}
-
-type Phase = "speaking" | "listening" | "thinking" | "paused";
+type Recordings = Record<string, [file: string, loudness: string]>;
+type Phase = "speaking" | "listening" | "thinking" | "paused" | "tap";
 
 const WORDS: Record<Phase, string> = {
-  speaking: `${FELIX_NAME} is speaking…`,
+  speaking: "Speaking… tap him to cut in",
   listening: "Listening… go ahead",
   thinking: "Thinking…",
-  paused: "Tap the microphone when you want to speak",
+  paused: "Tap him when you want to speak",
+  tap: `Tap ${FELIX_NAME} to hear him`,
 };
 
 export function FelixCall({
+  audio,
   onAsk,
+  onEnd,
 }: {
+  /** Already unlocked by the tap that started the call. */
+  audio: HTMLAudioElement;
   /** Puts the question in the chat and resolves with Felix's answer. */
   onAsk: (question: string) => Promise<string | null>;
+  onEnd: () => void;
 }) {
   const [phase, setPhase] = useState<Phase>("speaking");
-  const [problem, setProblem] = useState("");
+  const [caption, setCaption] = useState("");
+  const [heard, setHeard] = useState("");
+  const [mouth, setMouth] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [seconds, setSeconds] = useState(0);
+  const endRef = useRef<HTMLButtonElement>(null);
 
-  // The latest onAsk, so a long call never asks with an old conversation.
+  // The latest callbacks, so a long call never works from old ones.
   const askRef = useRef(onAsk);
   askRef.current = onAsk;
+  const endCallRef = useRef(onEnd);
+  endCallRef.current = onEnd;
 
-  const listenRef = useRef<() => void>(() => {});
+  const actions = useRef({
+    tap: () => {},
+    mute: () => {},
+    ask: (_question: string) => {},
+  });
 
   useEffect(() => {
     const Speech = recogniser();
-    if (!Speech) {
-      setProblem("This browser cannot take voice calls. Try Chrome, Edge or Safari, or type below.");
-      return;
-    }
-
+    const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
     let over = false;
+    let micOff = false;
     let current: Recognition | null = null;
+    let now: Phase = "speaking";
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const synth = window.speechSynthesis;
-    // Moves on whenever he starts to speak or listen, so that being cut off
-    // does not also count as having finished.
+    let frame = 0;
+    let silences = 0;
+    let resume = () => {};
+    // Moves on whenever something new starts, so that whatever was
+    // interrupted does not carry on.
     let step = 0;
 
-    const say = (text: string, then: () => void) => {
-      if (over) return;
-      setPhase("speaking");
-      synth.cancel();
-      // Sentence by sentence: some browsers cut a long utterance off.
-      const parts = spoken(text).match(/[^.!?]+[.!?]*/g) ?? [text];
-      const voice = synth.getVoices().find((v) => v.lang === "en-GB");
-      const mine = ++step;
-      const done = () => {
-        if (mine !== step || over) return;
-        step++;
-        clearTimeout(timer);
-        then();
-      };
-      parts.forEach((part, index) => {
-        const utterance = new SpeechSynthesisUtterance(part.trim());
-        utterance.lang = "en-GB";
-        if (voice) utterance.voice = voice;
-        if (index === parts.length - 1) {
-          utterance.onend = done;
-          utterance.onerror = done;
+    const set = (next: Phase) => {
+      now = next;
+      setPhase(next);
+    };
+
+    const recordings: Promise<Recordings> = fetch("/voice/index.json")
+      .then((response) => (response.ok ? response.json() : {}))
+      .catch(() => ({}));
+
+    const quiet = () => {
+      step++;
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      setMouth(0);
+      audio.onended = audio.onerror = null;
+      // The silent clip is left to finish: it is what unlocks sound on phones.
+      if (!audio.src.startsWith("data:")) audio.pause();
+      synth?.cancel();
+      const was = current;
+      current = null;
+      was?.abort();
+    };
+
+    const say = async (text: string, then: () => void) => {
+      quiet();
+      const mine = step;
+      set("speaking");
+      const known = await recordings;
+      const lines = sentences(text);
+
+      const line = (index: number) => {
+        if (over || mine !== step) return;
+        if (index >= lines.length) {
+          setMouth(0);
+          return then();
         }
-        synth.speak(utterance);
-      });
-      // In case the browser never says it has finished.
-      timer = setTimeout(done, 4000 + text.length * 90);
+        const words = lines[index];
+        setCaption(words);
+        let finished = false;
+        const next = () => {
+          if (finished || mine !== step) return;
+          finished = true;
+          clearTimeout(timer);
+          cancelAnimationFrame(frame);
+          line(index + 1);
+        };
+        const recording = known[words];
+
+        if (recording) {
+          const [file, loudness] = recording;
+          const move = () => {
+            if (mine !== step) return;
+            setMouth(Number(loudness[Math.floor(audio.currentTime * 20)] ?? 0) / 9);
+            frame = requestAnimationFrame(move);
+          };
+          // Only this file finishing counts: the clip before it can report
+          // its end late.
+          audio.onended = audio.onerror = () => {
+            if (audio.src.endsWith(file) && (audio.ended || audio.error)) next();
+          };
+          audio.src = `/voice/${file}`;
+          audio.play().then(move, (error: Error) => {
+            if (error.name !== "NotAllowedError" || mine !== step) return next();
+            // The browser wants one more tap before it will play.
+            resume = () => void say(text, then);
+            set("tap");
+          });
+        } else if (synth) {
+          const utterance = new SpeechSynthesisUtterance(words);
+          utterance.lang = "en-GB";
+          utterance.onend = next;
+          utterance.onerror = next;
+          const flap = (at: number) => {
+            if (mine !== step) return;
+            setMouth(Math.abs(Math.sin(at / 90)) * 0.7);
+            frame = requestAnimationFrame(flap);
+          };
+          frame = requestAnimationFrame(flap);
+          synth.speak(utterance);
+          timer = setTimeout(next, 3000 + words.length * 90);
+        } else {
+          // Nothing to speak with: leave the words on screen long enough to read.
+          timer = setTimeout(next, 1000 + words.length * 60);
+        }
+      };
+      line(0);
     };
 
     const listen = () => {
       if (over) return;
-      step++;
-      current?.abort();
-      clearTimeout(timer);
-      synth.cancel();
+      quiet();
+      if (!Speech || micOff) return set("paused");
 
       const recognition = new Speech();
       current = recognition;
       recognition.lang = "en-GB";
       recognition.interimResults = false;
       recognition.continuous = false;
-      let heard = "";
+      let words = "";
       let blocked = false;
 
       recognition.onresult = (event) => {
-        heard = event.results[0]?.[0]?.transcript?.trim() ?? "";
+        words = event.results[0]?.[0]?.transcript?.trim() ?? "";
       };
       recognition.onerror = (event) => {
         if (event.error === "not-allowed" || event.error === "service-not-allowed") {
           blocked = true;
-          setProblem("The microphone is blocked. Allow it for this site, then call again.");
+          setNotice("Your microphone is blocked for this site. Tap a question below and I will answer out loud.");
         } else if (event.error === "network" || event.error === "audio-capture") {
           blocked = true;
-          setProblem("I cannot hear you on this device. Please type your question below.");
+          setNotice("I cannot hear you on this device. Tap a question below and I will answer out loud.");
         }
       };
-      recognition.onend = async () => {
-        if (over || blocked || current !== recognition) return;
-        // Silence: stop and wait, rather than listening forever.
-        if (!heard) return setPhase("paused");
-        setPhase("thinking");
-        const answer = await askRef.current(heard);
-        if (over) return;
-        if (!answer) return say("Sorry, I did not get that. Could you say it again?", listen);
-        say(answer, listen);
+      recognition.onend = () => {
+        if (over || current !== recognition) return;
+        current = null;
+        if (blocked) return set("paused");
+        if (words) {
+          silences = 0;
+          return void ask(words);
+        }
+        // Keep the line open through a few quiet spells, then wait for a tap.
+        if (++silences < 3) timer = setTimeout(listen, 250);
+        else set("paused");
       };
 
       try {
         recognition.start();
-        setPhase("listening");
+        set("listening");
       } catch {
-        // Some phones only allow listening straight after a tap.
-        setPhase("paused");
+        set("paused");
       }
     };
 
-    listenRef.current = listen;
-    say(GREETING, listen);
+    const ask = async (question: string) => {
+      quiet();
+      const mine = step;
+      setHeard(question);
+      setCaption("");
+      set("thinking");
+      const answer = await askRef.current(question);
+      if (over || mine !== step) return;
+      void say(answer ?? CALL_LINES.again, listen);
+    };
 
-    // Hanging up, or closing the panel, turns the microphone off.
+    actions.current = {
+      tap: () => {
+        silences = 0;
+        if (now === "tap") {
+          unlock();
+          resume();
+        } else if (now !== "thinking") listen();
+      },
+      mute: () => {
+        micOff = !micOff;
+        setMuted(micOff);
+        if (micOff && now === "listening") {
+          quiet();
+          set("paused");
+        } else if (!micOff && now === "paused") {
+          silences = 0;
+          listen();
+        }
+      },
+      ask: (question) => {
+        silences = 0;
+        void ask(question);
+      },
+    };
+    const unlock = () => void audio.play().catch(() => {});
+
+    if (!Speech) {
+      setNotice("This browser cannot hear you. Tap a question below and I will answer out loud.");
+    }
+    void say(CALL_LINES.greeting, listen);
+
+    // Escape hangs up, and leaves the chat open underneath.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      endCallRef.current();
+    };
+    window.addEventListener("keydown", onKey, true);
+    const scroll = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const clock = setInterval(() => setSeconds((value) => value + 1), 1000);
+    endRef.current?.focus();
+
+    // Hanging up turns everything off.
     return () => {
       over = true;
-      clearTimeout(timer);
-      current?.abort();
-      synth.cancel();
+      quiet();
+      clearInterval(clock);
+      window.removeEventListener("keydown", onKey, true);
+      document.body.style.overflow = scroll;
     };
-  }, []);
+  }, [audio]);
 
-  if (problem) {
-    return (
-      <p role="alert" className="text-center text-xs text-ink-muted">
-        {problem}
-      </p>
-    );
-  }
+  const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
   return (
-    <div className="flex items-center justify-center gap-3">
-      <button
-        type="button"
-        onClick={() => listenRef.current()}
-        disabled={phase === "thinking"}
-        aria-label={phase === "speaking" ? "Stop him and speak" : "Speak"}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-opacity hover:opacity-90 disabled:opacity-30"
-      >
-        <Mic className={phase === "listening" ? "size-5 animate-pulse motion-reduce:animate-none" : "size-5"} />
-      </button>
-      <p role="status" className="text-sm text-ink">
-        {WORDS[phase]}
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Call with ${FELIX_NAME}`}
+      className="fixed inset-0 z-[80] flex flex-col items-center overflow-y-auto px-5 pb-8 pt-6 text-center text-white"
+      style={{
+        background:
+          "radial-gradient(90% 55% at 100% 0%, rgba(30,60,160,0.85), transparent 70%), radial-gradient(90% 55% at 0% 100%, rgba(168,30,104,0.8), transparent 70%), #060a15",
+      }}
+    >
+      <p className="font-retro text-2xl tracking-tight">{FELIX_NAME}</p>
+      <p className="mt-1 text-xs text-white/70">
+        {time} · Clickworks&rsquo; assistant · not a human
       </p>
+
+      <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6 py-4">
+        <button
+          type="button"
+          onClick={() => actions.current.tap()}
+          aria-label={phase === "speaking" ? "Cut in and speak" : phase === "tap" ? `Hear ${FELIX_NAME}` : "Speak"}
+          className="relative flex size-[min(15rem,34svh)] shrink-0 items-center justify-center rounded-full"
+        >
+          <span
+            aria-hidden="true"
+            className={clsx(
+              "absolute inset-0 rounded-full bg-white/10 transition-transform duration-100 motion-reduce:transition-none",
+              phase === "listening" && "animate-pulse motion-reduce:animate-none",
+            )}
+            style={{ transform: `scale(${1.12 + mouth * 0.22})` }}
+          />
+          <span className="relative flex size-full items-center justify-center rounded-full bg-ink text-paper shadow-soft">
+            <FelixBear className="size-[78%]" resting={phase === "thinking"} mouth={mouth} />
+          </span>
+        </button>
+
+        <div className="min-h-[7rem] max-w-md">
+          <p role="status" className="text-sm font-medium text-white/70">
+            {WORDS[phase]}
+          </p>
+          {heard ? <p className="mt-2 text-sm text-white/60">You: {heard}</p> : null}
+          <p className="mt-2 text-balance text-lg leading-snug">{caption}</p>
+        </div>
+      </div>
+
+      {notice ? (
+        <p role="alert" className="mb-3 max-w-md text-sm text-white/85">
+          {notice}
+        </p>
+      ) : null}
+
+      <div className="flex flex-wrap justify-center gap-2">
+        {STARTERS.map((starter) => (
+          <button
+            key={starter}
+            type="button"
+            onClick={() => actions.current.ask(starter)}
+            className="min-h-11 rounded-full border border-white/35 px-4 text-sm transition-colors hover:bg-white/10"
+          >
+            {starter}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-5 flex items-center gap-6">
+        <button
+          type="button"
+          onClick={() => actions.current.mute()}
+          aria-pressed={muted}
+          aria-label={muted ? "Turn microphone on" : "Mute microphone"}
+          className={clsx(
+            "flex size-14 items-center justify-center rounded-full transition-colors",
+            muted ? "bg-white text-ink" : "bg-white/15 hover:bg-white/25",
+          )}
+        >
+          {muted ? <MicOff className="size-6" /> : <Mic className="size-6" />}
+        </button>
+        <button
+          ref={endRef}
+          type="button"
+          onClick={onEnd}
+          aria-label="End the call"
+          className="flex size-16 items-center justify-center rounded-full bg-red-600 transition-colors hover:bg-red-700"
+        >
+          <PhoneOff className="size-7" />
+        </button>
+      </div>
     </div>
   );
 }

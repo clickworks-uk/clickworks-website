@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { X, ArrowUp, Phone, PhoneOff } from "lucide-react";
 import { clsx } from "@/lib/clsx";
 import { FelixBear } from "@/components/FelixBear";
-import { FelixCall } from "@/components/FelixCall";
+import { FelixCall, unlockAudio } from "@/components/FelixCall";
 import { COMPANY } from "@/lib/company";
 import { FELIX_GREETING, FELIX_NAME, MAX_MESSAGE } from "@/lib/felix";
 
@@ -44,6 +44,7 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
   const [calling, setCalling] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   // The lean-out, once per page load.
@@ -220,7 +221,11 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
             <CallButton
               open={open}
               calling={calling}
-              onToggle={() => setCalling((value) => !value)}
+              onToggle={() => {
+                // Sound has to be started by the tap itself.
+                if (!calling && !voiceAgentId) audioRef.current = unlockAudio();
+                setCalling((value) => !value);
+              }}
             />
             <button
               type="button"
@@ -242,14 +247,10 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
           </p>
         </div>
 
-        {/* ---- the call, when one is running ---- */}
-        {calling ? (
+        {/* ---- the voice service's own call, if one is connected ---- */}
+        {calling && voiceAgentId ? (
           <div className="shrink-0 border-b border-line bg-paper-soft px-4 py-3">
-            {voiceAgentId ? (
-              <VoiceCall agentId={voiceAgentId} />
-            ) : (
-              <FelixCall onAsk={ask} />
-            )}
+            <VoiceCall agentId={voiceAgentId} />
           </div>
         ) : null}
 
@@ -340,6 +341,15 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
           </div>
         </form>
       </div>
+
+      {/* ---- the call, over the whole screen ---- */}
+      {calling && !voiceAgentId && audioRef.current ? (
+        <FelixCall
+          audio={audioRef.current}
+          onAsk={ask}
+          onEnd={() => setCalling(false)}
+        />
+      ) : null}
 
       {/* ---- the button he lives behind ---- */}
       <button

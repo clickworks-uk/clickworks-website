@@ -7,9 +7,7 @@
   and the paper behind it — so it sits on the dark circle the same way the
   wordmark does.
 
-  The eyes follow nothing and the mouth does not animate. A mascot that
-  blinks at you while a language model is failing behind it is a worse
-  experience than one that simply sits there.
+  His mouth moves only on a call, in time with the recording being played.
 */
 /* The face is drawn in the ink colour, on a head drawn in the current one. */
 const FEATURE = "var(--color-ink)";
@@ -18,9 +16,12 @@ export function FelixBear({
   className,
   /** Shuts the eyes. Used while he is thinking. */
   resting = false,
+  mouth = 0,
 }: {
   className?: string;
   resting?: boolean;
+  /** How far open, 0 to 1. Used while he is talking on a call. */
+  mouth?: number;
 }) {
   return (
     <svg
@@ -69,6 +70,9 @@ export function FelixBear({
         strokeWidth="1.9"
         strokeLinecap="round"
       />
+      {mouth > 0.08 ? (
+        <ellipse cx="32" cy={44 + mouth * 1.6} rx={2.4 + mouth * 1.6} ry={0.8 + mouth * 3} fill={FEATURE} />
+      ) : null}
     </svg>
   );
 }

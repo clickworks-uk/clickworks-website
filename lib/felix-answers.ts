@@ -58,62 +58,98 @@ function articleFor(question: string) {
   return best;
 }
 
+/* Everything he can say. The voice recordings are made from this list. */
+type Service = (typeof SERVICE_SLIDES)[number];
+
+const REPLY = {
+  notHuman: `I am not a person. I am Felix, Clickworks' assistant, and I answer from what is on this site. For a person, email ${EMAIL}.`,
+  price: (service?: Service) =>
+    `We do not publish prices, because it depends on what the work involves. Tell us what you need and we will come back to you. ${ENQUIRE}${service ? `?service=${service.slug}` : ""}`,
+  noPhone: `We do not list a phone number. Email ${EMAIL} or use /enquiry, and say if you would like a call.`,
+  person: `The quickest way to a person is /enquiry, or email ${EMAIL}. Say when suits you and what you would like to talk about.`,
+  howWeWork: `We start by looking at what actually happens in your business now, then pick one job worth handing to software. We automate that with a person still checking the output before it goes out, and move on to the next once it is right. ${ENQUIRE}`,
+  whatWeDo: `We are a business automation and AI integration company. We do: ${SERVICE_SLIDES.map((s) => s.label).join(", ")}. Which one are you interested in?`,
+  work: `Work shown on the site includes ${PROJECTS.map((p) => p.client).join(", ")}. Have a look at /projects.`,
+  article: (article: { title: string; slug: string }) =>
+    `We have written about this: "${article.title}" at /resources/${article.slug}`,
+  service: (service: Service) =>
+    `${service.label}: ${service.description} Want to talk it through? ${ENQUIRE}?service=${service.slug}`,
+  contact: `Email ${EMAIL}, or use the form at /enquiry.`,
+  address: `Our registered office is ${COMPANY.registeredAddress}.`,
+  company: `${COMPANY.legalName}, company number ${COMPANY.registrationNumber}.`,
+  portal: "Existing clients can sign in from the Client portal link at the bottom of the page.",
+  privacy: "What we collect and why is set out at /privacy.",
+  hello: "Hello. Ask me what we do, how we work, or how to get in touch.",
+  thanks: `You are welcome. ${ENQUIRE} whenever you are ready.`,
+  unknown: `I do not have an answer to that one. ${ENQUIRE} or email ${EMAIL} and a person will reply.`,
+};
+
+export function everyAnswer(): string[] {
+  const fixed = Object.values(REPLY).filter((r): r is string => typeof r === "string");
+  return [
+    ...fixed,
+    REPLY.price(),
+    ...SERVICE_SLIDES.map((service) => REPLY.service(service)),
+    ...ARTICLES.map((article) => REPLY.article(article)),
+  ];
+}
+
 export function answerFromSite(asked: string): string {
   const q = asked.toLowerCase().replace(/[’']/g, "");
   const service = serviceIn(q);
 
   if (/are you (a |an )?(real|human|bot|ai|person|robot)|who am i (talking|speaking)/.test(q)) {
-    return "I am not a person. I am Felix, Clickworks' assistant, and I answer from what is on this site. For a person, email " + EMAIL + ".";
+    return REPLY.notHuman;
   }
   if (/\b(price|prices|pricing|cost|costs|how much|quote|fees?|charges?|rates?|expensive|cheap|budget)\b/.test(q)) {
-    return `We do not publish prices, because it depends on what the work involves. Tell us what you need and we will come back to you. ${ENQUIRE}${service ? `?service=${service.slug}` : ""}`;
+    return REPLY.price(service);
   }
   if (/phone number|telephone/.test(q)) {
-    return `We do not list a phone number. Email ${EMAIL} or use /enquiry, and say if you would like a call.`;
+    return REPLY.noPhone;
   }
   if (/(book|arrange|schedule|have) (a |an )?(call|meeting|demo|chat)|(speak|talk) (to|with) (a|an|some|you|the team)|\b(human|real person|someone)\b|call (you|me)/.test(q)) {
-    return `The quickest way to a person is /enquiry, or email ${EMAIL}. Say when suits you and what you would like to talk about.`;
+    return REPLY.person;
   }
   if (/how (do|does|would) (you|it|we) work|how you work|see how|your (process|approach)|how (do|would|can) (i|we) (start|get started)|get started/.test(q)) {
-    return "We start by looking at what actually happens in your business now, then pick one job worth handing to software. We automate that with a person still checking the output before it goes out, and move on to the next once it is right. " + ENQUIRE;
+    return REPLY.howWeWork;
   }
   if (/what (do|can) (you|clickworks) (do|offer)|services|what you do|help (me|us|my)\b(?!.*(with|to) )/.test(q)) {
-    return `We are a business automation and AI integration company. We do: ${SERVICE_SLIDES.map((s) => s.label).join(", ")}. Which one are you interested in?`;
+    return REPLY.whatWeDo;
   }
   if (/\byour (projects|clients|work)\b|^\W*(projects|clients)\b|portfolio|examples|previous work|who (have|do) you (work|worked)/.test(q)) {
-    return `Work shown on the site includes ${PROJECTS.map((p) => p.client).join(", ")}. Have a look at /projects.`;
+    return REPLY.work;
   }
   const article = articleFor(q);
   if (article && /^\W*(what is|whats|how do|how long|why|should|when should|which)\b/.test(q)) {
-    return `We have written about this: "${article.title}" at /resources/${article.slug}`;
+    return REPLY.article(article);
   }
   if (service) {
-    return `${service.label}: ${service.description} Want to talk it through? ${ENQUIRE}?service=${service.slug}`;
+    return REPLY.service(service);
   }
   if (/e-?mail|contact|get in touch|reach you/.test(q)) {
-    return `Email ${EMAIL}, or use the form at /enquiry.`;
+    return REPLY.contact;
   }
   if (/where|address|located|location|based|office/.test(q)) {
-    return `Our registered office is ${COMPANY.registeredAddress}.`;
+    return REPLY.address;
   }
   if (/company number|registered|companies house|legal name/.test(q)) {
-    return `${COMPANY.legalName}, company number ${COMPANY.registrationNumber}.`;
+    return REPLY.company;
   }
   if (/portal|log ?in|sign ?in|password/.test(q)) {
-    return "Existing clients can sign in from the Client portal link at the bottom of the page.";
+    return REPLY.portal;
   }
   if (/privacy|gdpr|my data/.test(q)) {
-    return "What we collect and why is set out at /privacy.";
+    return REPLY.privacy;
   }
   if (/^\W*(hi|hiya|hello|hey|yo|good (morning|afternoon|evening))\b/.test(q)) {
-    return "Hello. Ask me what we do, how we work, or how to get in touch.";
+    return REPLY.hello;
   }
   if (/\b(thanks|thank you|cheers|bye|goodbye)\b/.test(q)) {
-    return "You are welcome. " + ENQUIRE + " whenever you are ready.";
+    return REPLY.thanks;
   }
 
   if (article) {
-    return `We have written about this: "${article.title}" at /resources/${article.slug}`;
+    return REPLY.article(article);
   }
-  return `I do not have an answer to that one. ${ENQUIRE} or email ${EMAIL} and a person will reply.`;
+  return REPLY.unknown;
 }
