@@ -17,7 +17,7 @@ export default function ProjectsPage() {
       <h1 className="font-retro text-sm uppercase tracking-[0.2em] text-ink-muted">
         Projects
       </h1>
-      <p className="mt-4 font-retro text-5xl leading-none tracking-tight text-ink sm:text-7xl">
+      <p className="mt-4 font-retro text-5xl uppercase leading-none tracking-tight text-ink sm:text-7xl">
         Coming soon
       </p>
     </Container>
