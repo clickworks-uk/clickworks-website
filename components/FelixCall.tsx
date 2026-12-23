@@ -6,6 +6,7 @@ import { clsx } from "@/lib/clsx";
 import { FelixOrb } from "@/components/FelixOrb";
 import { FELIX_NAME } from "@/lib/felix";
 import { CALL_LINES } from "@/lib/felix-call-lines";
+import { heardSoFar } from "@/lib/felix-hearing";
 import { sentences } from "@/lib/felix-speech";
 
 /*
@@ -16,10 +17,16 @@ import { sentences } from "@/lib/felix-speech";
   voice of its own. A sentence with no recording falls back to that voice.
 
   Listening is the browser's own speech recognition. It takes turns with his
-  speaking, or he would hear and answer himself. Tap him to cut in. Where a
+  speaking, or he would hear and answer himself. Tap him to cut in. It stays
+  open through pauses and sends only once you have gone quiet. Where a
   browser cannot listen, the questions on screen can be tapped instead and he
   still answers out loud.
 */
+
+/** Quiet for this long after some words means the question is finished. */
+const DONE_AFTER_MS = 1600;
+/** And this long with no words at all closes the microphone for a moment. */
+const NOTHING_AFTER_MS = 9000;
 
 const STARTERS = ["How do you work?", "What can you do for me?", "What does it cost?"];
 
@@ -38,10 +45,12 @@ type Recognition = {
   lang: string;
   interimResults: boolean;
   continuous: boolean;
+  maxAlternatives: number;
   onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
   onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
+  stop: () => void;
   abort: () => void;
 };
 
@@ -104,6 +113,7 @@ export function FelixCall({
     let current: Recognition | null = null;
     let now: Phase = "speaking";
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let pause: ReturnType<typeof setTimeout> | undefined;
     let frame = 0;
     let silences = 0;
     let resume = () => {};
@@ -123,6 +133,7 @@ export function FelixCall({
     const quiet = () => {
       step++;
       clearTimeout(timer);
+      clearTimeout(pause);
       cancelAnimationFrame(frame);
       setLevel(0);
       audio.onended = audio.onerror = null;
@@ -207,13 +218,22 @@ export function FelixCall({
       const recognition = new Speech();
       current = recognition;
       recognition.lang = "en-GB";
-      recognition.interimResults = false;
-      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.continuous = true;
+      recognition.maxAlternatives = 3;
       let words = "";
       let blocked = false;
 
+      const stopAfter = (ms: number) => {
+        clearTimeout(pause);
+        pause = setTimeout(() => recognition.stop(), ms);
+      };
       recognition.onresult = (event) => {
-        words = event.results[0]?.[0]?.transcript?.trim() ?? "";
+        words = heardSoFar(event.results);
+        if (!words) return;
+        // Shown as it arrives, so you can see you are being heard.
+        setHeard(words);
+        stopAfter(DONE_AFTER_MS);
       };
       recognition.onerror = (event) => {
         if (event.error === "not-allowed" || event.error === "service-not-allowed") {
@@ -226,6 +246,7 @@ export function FelixCall({
       };
       recognition.onend = () => {
         if (over || current !== recognition) return;
+        clearTimeout(pause);
         current = null;
         if (blocked) return set("paused");
         if (words) {
@@ -239,6 +260,7 @@ export function FelixCall({
 
       try {
         recognition.start();
+        stopAfter(NOTHING_AFTER_MS);
         set("listening");
       } catch {
         set("paused");
@@ -316,14 +338,14 @@ export function FelixCall({
       role="dialog"
       aria-modal="true"
       aria-label={`Call with ${FELIX_NAME}`}
-      className="fixed inset-0 z-[80] flex flex-col items-center overflow-y-auto px-5 pb-8 pt-6 text-center text-white"
+      className="fixed inset-0 z-[80] flex flex-col items-center overflow-y-auto px-5 pb-8 pt-6 text-center font-retro text-white [font-synthesis:none]"
       style={{
         background:
           "radial-gradient(90% 55% at 100% 0%, rgba(30,60,160,0.85), transparent 70%), radial-gradient(90% 55% at 0% 100%, rgba(168,30,104,0.8), transparent 70%), #060a15",
       }}
     >
-      <p className="font-retro text-2xl tracking-tight">{FELIX_NAME}</p>
-      <p className="mt-2 font-retro text-xs uppercase tracking-[0.35em] text-white/75">
+      <p className="text-2xl uppercase tracking-[0.12em]">{FELIX_NAME}</p>
+      <p className="mt-2 text-xs uppercase tracking-[0.35em] text-white/75">
         AI Assistant
       </p>
       <p className="mt-2 text-xs tabular-nums text-white/60">{time}</p>

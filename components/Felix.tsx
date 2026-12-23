@@ -168,6 +168,7 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         className={clsx(
           "fixed bottom-[5.5rem] right-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-1 sm:right-6",
           "rounded-full border border-line bg-paper py-1.5 pl-1.5 pr-1.5 shadow-soft",
+          "font-retro [font-synthesis:none]",
           "origin-bottom-right transition-[opacity,translate,scale,visibility] duration-500 ease-(--ease-out-soft)",
           "motion-reduce:transition-none",
           teasing && !open
@@ -208,6 +209,7 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         className={clsx(
           "fixed bottom-20 right-4 z-50 flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden sm:right-6",
           "h-[min(34rem,calc(100svh-7rem))] rounded-3xl border border-line bg-paper shadow-soft",
+          "font-retro [font-synthesis:none]",
           "transition-[opacity,translate,visibility] duration-300 ease-(--ease-out-soft)",
           "motion-reduce:transition-none",
           open
@@ -239,11 +241,11 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
           </div>
 
           <Avatar className="size-14" resting={busy} />
-          <p className="mt-2 font-retro text-xl leading-none tracking-tight text-ink">
+          <p className="mt-2 text-xl uppercase leading-none tracking-[0.12em] text-ink">
             {FELIX_NAME}
           </p>
           {/* Says plainly that there is no person on the other end. */}
-          <p className="mt-2 font-retro text-[11px] uppercase leading-none tracking-[0.35em] text-ink-muted">
+          <p className="mt-2 text-[11px] uppercase leading-none tracking-[0.35em] text-ink-muted">
             AI Assistant
           </p>
         </div>

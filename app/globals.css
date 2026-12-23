@@ -50,7 +50,7 @@
    * here, on the element, resolves it where it is actually set, and falls
    * back to Inter everywhere else.
    *
-   * Headings only. The file holds 67 glyphs — A-Z, a-z, 0-9, comma, full
+   * Headings, and Felix's chat. The file holds 67 glyphs — A-Z, a-z, 0-9, comma, full
    * stop, space — and nothing else, so a £, an @ or a hyphen drops to Inter
    * mid-word. In a heading there are none; in body text there are plenty.
    */
