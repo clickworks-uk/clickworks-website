@@ -25,7 +25,7 @@ from kokoro_onnx import Kokoro
 
 # Spelt out for the voice only; what is shown on screen is unchanged.
 SAY = [
-    (r"\bSEO\b", "S E O"), (r"\bGEO\b", "G E O"), (r"\bCRM\b", "C R M"), (r"&", "and"),
+    (r"\bSEO\b", "S E O"), (r"\bGEO\b", "G E O"), (r"\bCRM\b", "C R M"), (r"\bAPI\b", "A P I"), (r"\bROI\b", "R O I"), (r"&", "and"),
     (r"CLICKWORKS LTD", "Clickworks Limited"), (r"URprint", "U R print"),
     (r"86-90", "86 to 90"), (r"EC2A 4NE", "E C 2 A, 4 N E"), (r"17597304", "1 7 5 9 7 3 0 4"),
 ]
@@ -46,7 +46,7 @@ for line in lines:
     pcm = (np.clip(samples, -1, 1) * 32767).astype(np.int16)
 
     encoder = lameenc.Encoder()
-    encoder.set_bit_rate(48)
+    encoder.set_bit_rate(32)
     encoder.set_in_sample_rate(rate)
     encoder.set_channels(1)
     encoder.set_quality(2)

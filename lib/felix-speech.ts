@@ -22,6 +22,7 @@ export function spoken(text: string): string {
 
 export function sentences(text: string): string[] {
   return (spoken(text).match(/[^.!?]+[.!?]*/g) ?? [])
-    .map((part) => part.trim())
+    // A closing quote belongs to the sentence before it, not the next one.
+    .map((part) => part.replace(/^[”’")\]\s]+/, "").trim())
     .filter((part) => /[a-z]/i.test(part));
 }

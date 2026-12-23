@@ -1,6 +1,7 @@
 import { COMPANY } from "@/lib/company";
 import { SERVICE_SLIDES } from "@/lib/content";
-import { ARTICLES } from "@/lib/resources";
+import { everyQuote, fromArticles } from "@/lib/felix-knowledge";
+import { MARKETING_NOTES } from "@/lib/felix-marketing";
 
 /*
   Felix without an AI model.
@@ -36,27 +37,15 @@ function serviceIn(question: string) {
   return hit && SERVICE_SLIDES.find((service) => service.slug === hit[1]);
 }
 
-const COMMON = new Set(
-  "the and for are can how why you our its not get who was has one all any out new what when where which with your have does that this about from they them will would could should there their into more than just like need want some much many make been being clickworks business".split(" "),
-);
-
-/** The article whose title and summary share the most words with the question. */
-function articleFor(question: string) {
-  const words = question.match(/[a-z]{3,}/g)?.filter((w) => !COMMON.has(w)) ?? [];
-  let best: { score: number; slug: string; title: string } | null = null;
-  for (const article of ARTICLES) {
-    const title = article.title.toLowerCase();
-    const excerpt = article.excerpt.toLowerCase();
-    const score = words.reduce(
-      (sum, w) => sum + (title.includes(w) ? 2 : excerpt.includes(w) ? 1 : 0),
-      0,
-    );
-    if (score >= 3 && score > (best?.score ?? 0)) {
-      best = { score, slug: article.slug, title: article.title };
-    }
-  }
-  return best;
+/** A question looking for advice or an explanation, not asking us to do something. */
+function wantsAdvice(q: string): boolean {
+  return (
+    /^\W*(so |and |ok |but )?(what|whats|why|how|when|should|which|does|is|are|do (i|we)|can (i|we)|any|tips|advice|explain|tell me)\b/.test(q) ||
+    /\b(tips|advice|how to)\b/.test(q)
+  ) && !/\b(can|could|do|will|would|are) you\b|\b(do|does|is) (your|clickworks)\b|\babout (you|your|yourselves|clickworks)\b|(happens to|do with) my (data|information|details)\W*$/.test(q);
 }
+
+const noteFor = (q: string) => MARKETING_NOTES.find((note) => note.about.test(q))?.answer;
 
 /* Everything he can say. The voice recordings are made from this list. */
 type Service = (typeof SERVICE_SLIDES)[number];
@@ -83,8 +72,6 @@ const REPLY = {
   software: `Tell us what you need it to do and we will tell you whether we are the right fit. ${ENQUIRE}`,
   founder: "You can read why Clickworks exists on our about page, at /about.",
   fit: `Tell us what your business does and what is taking your time, and we will tell you whether we are the right fit. ${ENQUIRE}`,
-  article: (article: { title: string; slug: string }) =>
-    `We have written about this: "${article.title}" at /resources/${article.slug}`,
   service: (service: Service) =>
     `${service.label}: ${service.description} Want to talk it through? ${ENQUIRE}?service=${service.slug}`,
   contact: `Email ${EMAIL}, message us on WhatsApp at ${COMPANY.whatsapp}, or use the form at /enquiry.`,
@@ -106,7 +93,8 @@ export function everyAnswer(): string[] {
     REPLY.timeline(),
     ...SERVICE_SLIDES.map((service) => REPLY.service(service)),
     ...SERVICE_SLIDES.map((service) => REPLY.explain(service)),
-    ...ARTICLES.map((article) => REPLY.article(article)),
+    ...MARKETING_NOTES.map((note) => note.answer),
+    ...everyQuote(),
   ];
 }
 
@@ -143,10 +131,12 @@ export function answerFromSite(asked: string, earlier: string[] = []): string {
   if (/^\W*(yes|yeah|yep|yea|sure|ok|okay|go on|go ahead|(that )?sounds (good|great)|tell me more)( (please|then|thanks))*\W*$/.test(q)) {
     return before || !q.includes("more") ? REPLY.go(before) : REPLY.whatWeDo;
   }
-  if (!/have you been/.test(q) && /how long|how quick|how soon|how fast|turn ?around|time ?scale|time ?frame|how much time|when (can|could) you/.test(q)) {
+  // A request for advice, which what he has read may answer.
+  const advice = wantsAdvice(q) && !/how (do|does|would) (you|it|we|this|that)( all)? work|how you work|(start|get started)\W*$|what happens (next|first)/.test(q);
+  if (!/have you been/.test(q) && !(advice && fromArticles(q)) && /how long|how quick|how soon|how fast|turn ?around|time ?scale|time ?frame|how much time|when (can|could) you/.test(q)) {
     return REPLY.timeline(topic);
   }
-  if (/\b(price|prices|pricing|cost|costs|how much|quote|fees?|charges?|rates?|expensive|cheap|budget)\b|\b(is (it|this|that)|for) free\b|do you charge|(do|would|will) (i|we) (have to )?pay/.test(q)) {
+  if (/\b(price|prices|pricing|cost|costs|how much|fees?|charges?|your rates?|(get|have|give me|want|need) (a |an )?(free )?quote|your quote|free quote|quote (me|us|for)|(day|hourly) rates?|expensive|cheap|budget)\b|\b(is (it|this|that)|for) free\b|do you charge|(do|would|will) (i|we) (have to )?pay/.test(q)) {
     return REPLY.price(topic);
   }
   if (/whats ?app|phone number|telephone|(your|the|that) number\b|number again/.test(q)) {
@@ -158,7 +148,7 @@ export function answerFromSite(asked: string, earlier: string[] = []): string {
   if (/your e-?mail|e-?mail (address|you)\b|contact|get in touch|reach you|^\W*e-?mail\W*$/.test(q)) {
     return REPLY.contact;
   }
-  if (/privacy|gdpr|my (data|information|details)\b|recording (me|this)/.test(q) && !/contact details/.test(q)) {
+  if (/privacy|gdpr|my (data|information|details)\b|recording (me|this)/.test(q) && !/contact details|\bai\b|chatgpt|supplier/.test(q)) {
     return REPLY.privacy;
   }
   if (/who (runs|owns|founded|started|is behind)\b/.test(q)) {
@@ -177,15 +167,13 @@ export function answerFromSite(asked: string, earlier: string[] = []): string {
   if (/\byour (projects|clients|work)\b|^\W*(projects|clients)\b|portfolio|examples|previous work|who (have|do) you (work|worked)/.test(q)) {
     return REPLY.work;
   }
-  const article = articleFor(q);
-  if (article && /^\W*(what is|whats|how do|why|should|when should|which)\b/.test(q)) {
-    return REPLY.article(article);
-  }
-  // "What is GEO?": one term, so one match in a title is enough.
-  const term = q.match(/^\W*(?:what is|whats|what does) (?:a |an )?([a-z]{3,})(?: mean)?\W*$/)?.[1];
-  const defines = term && ARTICLES.find((a) => new RegExp(`\\b${term}\\b`, "i").test(a.title));
-  if (defines) {
-    return REPLY.article(defines);
+  // Questions about us are dealt with above; this is everything he has read.
+  if (advice) {
+    const note = noteFor(q);
+    // Something an article covers properly beats the short note on it.
+    const read = fromArticles(q);
+    const money = /\b(price|prices|pricing|cost|costs|how much|fees?|charges?)\b|(get|have|give me|want|need) (a |an )?(free )?quote|your quote|free quote|quote (me|us|for)/.test(q);
+    if (!money && (note || read)) return (read?.strong ? read.answer : (note ?? read?.answer)) as string;
   }
   if (service) {
     return REPLY.service(service);
@@ -215,8 +203,6 @@ export function answerFromSite(asked: string, earlier: string[] = []): string {
     return REPLY.thanks;
   }
 
-  if (article) {
-    return REPLY.article(article);
-  }
-  return REPLY.unknown;
+  // Anything else the articles or the notes can speak to.
+  return fromArticles(q)?.answer ?? noteFor(q) ?? REPLY.unknown;
 }
