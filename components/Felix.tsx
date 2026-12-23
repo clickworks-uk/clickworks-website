@@ -360,12 +360,17 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         }}
         aria-expanded={open}
         aria-label={open ? `Close ${FELIX_NAME}` : `Ask ${FELIX_NAME}`}
-        className="fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center overflow-hidden rounded-full bg-black text-paper shadow-soft transition-transform hover:scale-105 sm:right-6"
+        // Closed he is just the orb, with nothing behind it. Open, the
+        // button needs a face of its own for the cross to sit on.
+        className={clsx(
+          "fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full transition-transform hover:scale-105 sm:right-6",
+          open && "border border-line bg-paper text-ink shadow-soft",
+        )}
       >
         {open ? (
           <X className="size-6" />
         ) : (
-          <FelixOrb className="size-full" />
+          <FelixOrb className="size-16 max-w-none" />
         )}
       </button>
     </>
@@ -382,7 +387,7 @@ function Avatar({
   return (
     <span
       className={clsx(
-        "relative flex items-center justify-center overflow-hidden rounded-full bg-black",
+        "relative flex items-center justify-center",
         className,
       )}
     >
