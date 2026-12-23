@@ -323,9 +323,10 @@ export function FelixCall({
       }}
     >
       <p className="font-retro text-2xl tracking-tight">{FELIX_NAME}</p>
-      <p className="mt-1 text-xs text-white/70">
-        {time} · Clickworks&rsquo; assistant · not a human
+      <p className="mt-2 font-retro text-xs uppercase tracking-[0.35em] text-white/75">
+        AI Assistant
       </p>
+      <p className="mt-2 text-xs tabular-nums text-white/60">{time}</p>
 
       <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6 py-4">
         <button

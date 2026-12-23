@@ -17,8 +17,8 @@ import { FELIX_GREETING, FELIX_NAME, MAX_MESSAGE } from "@/lib/felix";
   advert, not an offer of help. Open, he is a panel you can type into, and
   call if voice is connected.
 
-  He is honest about what he is: the panel says "Clickworks' assistant · not
-  a human". Without an API key his answers come from lib/felix-answers.ts,
+  He is honest about what he is: the panel says "AI Assistant" under his
+  name. Without an API key his answers come from lib/felix-answers.ts,
   which costs nothing to run.
 
   Nothing he says is typed by a human at the other end, so nothing in here
@@ -239,11 +239,12 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
           </div>
 
           <Avatar className="size-14" resting={busy} />
-          <p className="mt-2 rounded-full bg-paper-soft px-3 py-1 text-sm font-medium text-ink">
+          <p className="mt-2 font-retro text-xl leading-none tracking-tight text-ink">
             {FELIX_NAME}
           </p>
-          <p className="mt-1 text-[11px] text-ink-muted">
-            Clickworks&rsquo; assistant · not a human
+          {/* Says plainly that there is no person on the other end. */}
+          <p className="mt-2 font-retro text-[11px] uppercase leading-none tracking-[0.35em] text-ink-muted">
+            AI Assistant
           </p>
         </div>
 
