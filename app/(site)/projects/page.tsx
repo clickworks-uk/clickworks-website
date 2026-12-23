@@ -1,35 +1,25 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { Container } from "@/components/Container";
 
 export const metadata: Metadata = {
   title: "Projects - Clickworks",
-  description: "Selected work from Clickworks.",
+  description: "Our projects are coming soon.",
 };
 
 /*
-  One banner per project, edge to edge. The artwork carries the client's
-  name, so there is no heading on screen; the one here is for screen
-  readers and search.
+  Holding the projects back for now. The banner artwork, the project data
+  and the per-project page are all still in the repository; the redirect in
+  next.config.mjs keeps the latter out of sight until they return.
 */
 export default function ProjectsPage() {
   return (
-    <>
-      <h1 className="sr-only">Projects</h1>
-      <Link
-        href="/projects/purus-clean"
-        className="block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-accent"
-      >
-        <Image
-          src="/projects/purus-clean-banner.webp"
-          alt="Purus Clean cleaning solutions: view the project"
-          width={1366}
-          height={712}
-          sizes="100vw"
-          priority
-          className="h-auto w-full"
-        />
-      </Link>
-    </>
+    <Container className="flex min-h-[55svh] flex-col items-center justify-center py-20 text-center">
+      <h1 className="font-retro text-sm uppercase tracking-[0.2em] text-ink-muted">
+        Projects
+      </h1>
+      <p className="mt-4 font-retro text-5xl leading-none tracking-tight text-ink sm:text-7xl">
+        Coming soon
+      </p>
+    </Container>
   );
 }

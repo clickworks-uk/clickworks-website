@@ -1,6 +1,5 @@
 import { COMPANY, TRADING_NAME } from "@/lib/company";
 import { SERVICE_SLIDES } from "@/lib/content";
-import { PROJECTS } from "@/lib/content";
 
 /*
   Felix: the assistant on the public site.
@@ -34,8 +33,6 @@ export function felixSystemPrompt(): string {
     (service) => `- ${service.label}: ${service.description}`,
   ).join("\n");
 
-  const clients = PROJECTS.map((project) => project.client).join(", ");
-
   return [
     `You are ${FELIX_NAME}, the assistant on ${TRADING_NAME}' website.`,
     `${TRADING_NAME} is a UK business automation and AI integration company.`,
@@ -45,7 +42,7 @@ export function felixSystemPrompt(): string {
     "Services:",
     services,
     "",
-    `Clients whose work is shown on the site: ${clients}.`,
+    "The projects page says coming soon. Do not describe past projects.",
     "",
     `Registered name: ${COMPANY.legalName}, company number ${COMPANY.registrationNumber}.`,
     `Registered office: ${COMPANY.registeredAddress}.`,

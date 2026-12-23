@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/company";
-import { PROJECTS } from "@/lib/content";
 import { ARTICLES } from "@/lib/resources";
 
 /*
@@ -38,17 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   /*
-    The two listings that grow. Written out from the same data the pages
-    render from, so a project or an article cannot be published and then
-    quietly left out of search results because somebody forgot this file.
+    The listing that grows. Written out from the same data the pages render
+    from, so an article cannot be published and then quietly left out of
+    search results because somebody forgot this file.
   */
-  const projects = PROJECTS.map((project) => ({
-    url: `${SITE_URL}/projects/${project.slug}`,
-    lastModified,
-    changeFrequency: "yearly" as const,
-    priority: 0.6,
-  }));
-
   const articles = ARTICLES.map((article) => ({
     url: `${SITE_URL}/resources/${article.slug}`,
     // The article's own date, not today's: an unchanged article that
@@ -58,5 +50,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...fixed, ...projects, ...articles];
+  return [...fixed, ...articles];
 }

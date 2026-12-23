@@ -1,5 +1,5 @@
 import { COMPANY } from "@/lib/company";
-import { PROJECTS, SERVICE_SLIDES } from "@/lib/content";
+import { SERVICE_SLIDES } from "@/lib/content";
 import { ARTICLES } from "@/lib/resources";
 
 /*
@@ -69,7 +69,7 @@ const REPLY = {
   person: `The quickest way to a person is /enquiry, or email ${EMAIL}. Say when suits you and what you would like to talk about.`,
   howWeWork: `We start by looking at what actually happens in your business now, then pick one job worth handing to software. We automate that with a person still checking the output before it goes out, and move on to the next once it is right. ${ENQUIRE}`,
   whatWeDo: `We are a business automation and AI integration company. We do: ${SERVICE_SLIDES.map((s) => s.label).join(", ")}. Which one are you interested in?`,
-  work: `Work shown on the site includes ${PROJECTS.map((p) => p.client).join(", ")}. Have a look at /projects.`,
+  work: `Our projects page is coming soon. In the meantime, have a look at /services.`,
   article: (article: { title: string; slug: string }) =>
     `We have written about this: "${article.title}" at /resources/${article.slug}`,
   service: (service: Service) =>
