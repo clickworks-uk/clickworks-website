@@ -81,9 +81,6 @@ export default function AboutPage() {
         </div>
       </Container>
 
-      <div className="pb-16 sm:pb-24">
-        <VideoPanel label="How we work" />
-      </div>
     </>
   );
 }

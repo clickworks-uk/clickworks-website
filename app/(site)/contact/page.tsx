@@ -8,12 +8,7 @@ export const metadata: Metadata = {
   description: "How to get in touch with the Clickworks team.",
 };
 
-/*
-  Deliberately no form. A form would collect personal data, which would in
-  turn require a lawful basis, a retention period and a consent flow. Until
-  there is somewhere for submissions to go, a plain address is both honest
-  and less to comply with.
-*/
+/* The enquiry form under this page comes from the site layout. */
 export default function ContactPage() {
   const profiles = SOCIALS.filter((s) => s.href);
 

@@ -1,4 +1,4 @@
-import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
+import { SiteHeader, SiteFooter, SiteEnquiry } from "@/components/SiteChrome";
 import { CookieConsent } from "@/components/CookieConsent";
 import { StructuredData } from "@/components/StructuredData";
 import { Felix } from "@/components/Felix";
@@ -18,7 +18,10 @@ export default function SiteLayout({
     <>
       <StructuredData />
       <SiteHeader />
-      <main id="main">{children}</main>
+      <main id="main">
+        {children}
+        <SiteEnquiry />
+      </main>
       <SiteFooter />
       {/*
         Only when something is set that needs consent. A cookie notice on a

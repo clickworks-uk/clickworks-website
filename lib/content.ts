@@ -53,10 +53,6 @@ export const PROJECTS: Project[] = [
     photo: "/projects/purus-clean-cover.webp",
     href: "https://getpurusclean.com/",
   },
-  { client: "URprint", slug: "urprint" },
-  { client: "Jatt Life", slug: "jatt-life" },
-  { client: "Affitto Properties", slug: "affitto-properties" },
-  { client: "BBC Asian Network", slug: "bbc-asian-network" },
 ];
 
 /** A project by its slug, for the per-project page. */

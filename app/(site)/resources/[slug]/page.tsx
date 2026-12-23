@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -92,6 +93,17 @@ export default async function ArticlePage({
         <p className="mt-4 text-sm text-ink-muted">
           {article.author} · <time dateTime={article.publishedOn}>{articleDate(article.publishedOn)}</time> · {article.minutes} min read
         </p>
+
+        <div className="relative mt-8 aspect-16/10 overflow-hidden bg-paper-soft">
+          <Image
+            src={`/article-images/${article.slug}.webp`}
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 768px) 92vw, 680px"
+            className="object-cover"
+          />
+        </div>
 
         <div className="mt-10 space-y-5 text-base leading-relaxed text-ink-muted sm:text-lg">
           {article.body.map((block, index) => (

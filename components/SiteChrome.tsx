@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { EnquirySection } from "@/components/EnquirySection";
 
 /**
  * The site's nav and footer, except on the holding page.
@@ -30,4 +31,10 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return isBare(usePathname()) ? null : <Footer />;
+}
+
+/** The form above the footer, except where the page is already that form. */
+export function SiteEnquiry() {
+  const pathname = usePathname();
+  return isBare(pathname) || pathname === "/enquiry" ? null : <EnquirySection />;
 }
