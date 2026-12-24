@@ -8,6 +8,8 @@ import { COMPANY, SOCIALS, SOCIAL_HANDLE, TRADING_NAME } from "@/lib/company";
 export const metadata: Metadata = {
   title: "Coming soon - Clickworks",
   description: "Clickworks is on its way.",
+  // The old holding page: kept, but not wanted in search results.
+  robots: { index: false, follow: false },
 };
 
 const SOCIAL_ICONS = {

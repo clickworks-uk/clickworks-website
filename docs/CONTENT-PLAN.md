@@ -17,10 +17,10 @@ What ranks, and what assistants quote, is a steady library of pieces that
 actually answer something. So this file holds the questions; the articles
 get written against it over time.
 
-**Target cadence: one or two a week.** That is roughly 75 a year, every one
-worth reading. A site publishing steadily for a year beats one that
-published a hundred in a fortnight and then stopped — and the second
-pattern is the one that triggers the spam classifiers.
+**Cadence: three a day**, the owner's choice (December 2026), against the
+risk above. The defence is that each one answers a real question properly:
+see `docs/DAILY-ARTICLES.md`. If a day's three cannot all meet that bar,
+publish fewer.
 
 ## How to use it
 
@@ -90,16 +90,16 @@ actually knows should be deleted from this list, not written badly.
 - [x] Why your enquiries go cold
 - [x] Writing content an AI assistant will actually quote
 - [ ] How do you find the questions your customers are actually asking?
-- [ ] What makes a service page rank?
+- [x] What makes a service page rank?
 - [ ] Do you need a blog?
 - [ ] How often should you publish?
 - [ ] What is a content cluster and why does it beat one long page?
 - [ ] How do you write a case study when the client will not share numbers?
 - [ ] What should go on a pricing page if you do not publish prices?
-- [ ] Local SEO for a business that serves a region rather than a postcode
+- [x] Local SEO for a business that serves a region rather than a postcode
 - [ ] How do you get found when you are new and nobody links to you?
 - [ ] What does a good enquiry form look like?
-- [ ] How fast should you reply to an enquiry?
+- [x] How fast should you reply to an enquiry?
 - [ ] Email lists: what is worth doing and what is a waste
 - [ ] Is social media worth it for a B2B service business?
 - [ ] What to do when an AI assistant says something wrong about your business

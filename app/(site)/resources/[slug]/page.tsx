@@ -29,6 +29,16 @@ export async function generateMetadata({
   return {
     title: `${article.title} - Clickworks`,
     description: article.excerpt,
+    openGraph: {
+      type: "article",
+      siteName: "Clickworks",
+      locale: "en_GB",
+      url: `/resources/${article.slug}`,
+      title: article.title,
+      description: article.excerpt,
+      publishedTime: article.publishedOn,
+      images: [`/article-images/${article.slug}.webp`],
+    },
   };
 }
 
@@ -56,6 +66,7 @@ export default async function ArticlePage({
     datePublished: article.publishedOn,
     dateModified: article.publishedOn,
     inLanguage: "en-GB",
+    image: `${SITE_URL}/article-images/${article.slug}.webp`,
     author: { "@type": "Organization", name: article.author },
     publisher: {
       "@type": "Organization",

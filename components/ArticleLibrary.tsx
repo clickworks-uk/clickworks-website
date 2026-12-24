@@ -20,6 +20,9 @@ export type ArticleCard = {
   left; on a phone they sit above. Press the plus to open them, tick any
   number of topics, and the list narrows as you tick.
 */
+/** How many cards show before "Show more". The rest are there but hidden. */
+const PAGE = 24;
+
 export function ArticleLibrary({
   articles,
   topics,
@@ -29,6 +32,7 @@ export function ArticleLibrary({
 }) {
   const [open, setOpen] = useState(false);
   const [chosen, setChosen] = useState<string[]>([]);
+  const [limit, setLimit] = useState(PAGE);
 
   // A link such as /resources?topic=ai arrives with that box already ticked.
   useEffect(() => {
@@ -92,8 +96,8 @@ export function ArticleLibrary({
           {shown.length} articles shown
         </p>
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {shown.map((article) => (
-            <li key={article.slug} className="min-w-0">
+          {shown.map((article, index) => (
+            <li key={article.slug} className="min-w-0" hidden={index >= limit}>
               <Link
                 href={`/resources/${article.slug}`}
                 className="group flex h-full flex-col border border-line bg-paper transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
@@ -125,6 +129,15 @@ export function ArticleLibrary({
             </li>
           ))}
         </ul>
+        {shown.length > limit ? (
+          <button
+            type="button"
+            onClick={() => setLimit((n) => n + PAGE)}
+            className="mx-auto mt-8 flex min-h-11 items-center rounded-full border border-line px-6 text-sm font-semibold text-ink transition-colors hover:border-ink"
+          >
+            Show more
+          </button>
+        ) : null}
       </div>
     </div>
   );

@@ -45,11 +45,14 @@ export const metadata: Metadata = {
   title: "Clickworks \u2014 Business Automation & AI Integration",
   description:
     "Clickworks automates and integrates UK businesses with AI, adding our own spice of design along the way.",
+  // Each page names itself as the one true address, so ?service= links and
+  // the vercel.app copy of the site do not compete with it in search.
+  alternates: { canonical: "./" },
   openGraph: {
-    title: "Clickworks \u2014 Business Automation & AI Integration",
-    description:
-      "Business automation and AI integration, with our own spice of design along the way.",
     type: "website",
+    siteName: "Clickworks",
+    locale: "en_GB",
+    url: "./",
   },
 };
 

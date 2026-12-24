@@ -150,7 +150,10 @@ export function FelixCall({
       const mine = step;
       set("speaking");
       const known = await recordings;
-      const lines = sentences(text);
+      let lines = sentences(text);
+      // A new article may not be recorded yet: point at the chat rather than
+      // have a different voice read it.
+      if (Object.keys(known).length && lines.some((l) => !known[l])) lines = sentences(CALL_LINES.inChat);
 
       const line = (index: number) => {
         if (over || mine !== step) return;

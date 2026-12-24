@@ -92,7 +92,7 @@ const CASES: Case[] = [
   ["what should i measure in marketing", "article:what-to-measure-in-marketing"],
   ["are social media followers worth tracking", "article:what-to-measure-in-marketing"],
   ["why do my enquiries go cold", "article:why-your-enquiries-go-cold"],
-  ["how quickly should i respond to a new enquiry", "article:why-your-enquiries-go-cold"],
+  ["how quickly should i respond to a new enquiry", "article:how-fast-should-you-reply-to-an-enquiry"],
   ["how do i get chatgpt to quote my website", "article:content-that-ai-assistants-quote"],
   // the other articles
   ["which task should i automate first", "article:which-task-to-automate-first"],

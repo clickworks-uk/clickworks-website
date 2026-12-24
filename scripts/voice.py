@@ -37,8 +37,16 @@ out = pathlib.Path("public/voice")
 out.mkdir(parents=True, exist_ok=True)
 
 kokoro = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
+try:
+    done = json.loads((out / "index.json").read_text())
+except FileNotFoundError:
+    done = {}
 index = {}
 for line in lines:
+    named = hashlib.sha1(f"{voice}:{line}".encode()).hexdigest()[:12] + ".mp3"
+    if line in done and done[line][0] == named and (out / named).exists():
+        index[line] = done[line]
+        continue
     text = line
     for pattern, replacement in SAY:
         text = re.sub(pattern, replacement, text)
