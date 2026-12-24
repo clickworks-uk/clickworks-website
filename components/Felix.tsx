@@ -160,13 +160,14 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
     <>
       {/* ---- the lean-out ---- */}
       <div
+        data-felix-teaser
         aria-hidden={!teasing || open}
         onPointerEnter={() => setHeld(true)}
         onPointerLeave={() => setHeld(false)}
         onFocus={() => setHeld(true)}
         onBlur={() => setHeld(false)}
         className={clsx(
-          "fixed bottom-[5.5rem] right-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-1 sm:right-6",
+          "fixed bottom-[calc(5.5rem+var(--banner-h,0px))] right-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-1 sm:right-6",
           "rounded-full border border-line bg-paper py-1.5 pl-1.5 pr-1.5 shadow-soft",
           "origin-bottom-right transition-[opacity,translate,scale,visibility] duration-500 ease-(--ease-out-soft)",
           "motion-reduce:transition-none",
@@ -206,8 +207,8 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         aria-label={`Chat with ${FELIX_NAME}, Clickworks' assistant`}
         aria-hidden={!open}
         className={clsx(
-          "fixed bottom-20 right-4 z-50 flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden sm:right-6",
-          "h-[min(34rem,calc(100svh-7rem))] rounded-3xl border border-line bg-paper shadow-soft",
+          "fixed bottom-[calc(5rem+var(--banner-h,0px))] right-4 z-50 flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden sm:right-6",
+          "h-[min(34rem,calc(100svh-7rem-var(--banner-h,0px)))] rounded-3xl border border-line bg-paper shadow-soft",
           "transition-[opacity,translate,visibility] duration-300 ease-(--ease-out-soft)",
           "motion-reduce:transition-none",
           open
@@ -364,7 +365,7 @@ export function Felix({ voiceAgentId }: { voiceAgentId: string }) {
         // Closed he is just the orb, with nothing behind it. Open, the
         // button needs a face of its own for the cross to sit on.
         className={clsx(
-          "fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full transition-transform hover:scale-105 sm:right-6",
+          "fixed bottom-[calc(1rem+var(--banner-h,0px))] right-4 z-50 flex size-14 items-center justify-center rounded-full transition-transform hover:scale-105 sm:right-6",
           open && "border border-line bg-paper text-ink shadow-soft",
         )}
       >

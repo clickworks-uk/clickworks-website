@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { clsx } from "@/lib/clsx";
 
 const STORAGE_KEY = "cw-cookie-consent";
@@ -37,11 +37,12 @@ export function resetConsent() {
  * The choice is kept in localStorage, so the banner stays away once someone
  * has answered, on this and later visits.
  *
- * The copy is deliberately forward-looking — "we would like to set" rather
- * than "we use" — because the site currently sets no cookies. That keeps the
- * banner truthful today and still correct once analytics are added. Gate any
- * such script on `getConsent() === "accepted"` so nothing is ever set before
- * the visitor has agreed.
+ * The copy says "would like to" about optional cookies because there are none
+ * yet. Gate any analytics script on `getConsent() === "accepted"` so nothing
+ * is set before the visitor has agreed.
+ *
+ * While it shows, its height is published as --banner-h, so the floating
+ * buttons and the end of the page sit above it rather than underneath.
  */
 export function CookieConsent() {
   const [choice, setChoice] = useState<ConsentChoice | null>(null);
@@ -71,12 +72,32 @@ export function CookieConsent() {
     window.dispatchEvent(new Event(CHANGE_EVENT));
   };
 
+  const banner = useRef<HTMLDivElement>(null);
+  const showing = ready && !choice;
+
+  useEffect(() => {
+    const el = banner.current;
+    if (!showing || !el) return;
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty("--banner-h", `${el.offsetHeight}px`);
+    publish();
+    root.dataset.banner = "";
+    const watch = new ResizeObserver(publish);
+    watch.observe(el);
+    return () => {
+      watch.disconnect();
+      root.style.removeProperty("--banner-h");
+      delete root.dataset.banner;
+    };
+  }, [showing]);
+
   // Render nothing until the stored choice is known, so the banner never
   // flashes up for someone who already answered.
-  if (!ready || choice) return null;
+  if (!showing) return null;
 
   return (
     <div
+      ref={banner}
       role="region"
       aria-label="Cookie Consent"
       className={clsx(
@@ -86,8 +107,9 @@ export function CookieConsent() {
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8">
         <p className="text-sm leading-relaxed text-white/75">
-          We would like to set optional cookies to understand how this site is
-          used. Nothing is set unless you accept. See our{" "}
+          We use essential cookies for client sign-in, and would like your
+          permission for optional ones to understand how this site is used.
+          None of those are set unless you accept. See our{" "}
           <a
             href="/privacy"
             className="rounded-sm font-medium text-white underline underline-offset-4 transition-colors hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

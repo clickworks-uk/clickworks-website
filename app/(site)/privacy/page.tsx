@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 /*
   Written against what this site actually does today: an enquiry form, a
-  newsletter signup, a chat assistant, no analytics, no cookies
-  set by us. If that changes — a pixel, an embedded
+  newsletter signup, a chat assistant, no analytics, and no cookies
+  beyond the portal's sign-in ones. If that changes — a pixel, an embedded
   player, a newsletter — the "What we collect" and "Cookies" sections must be
   updated in the same change, and TRACKING_ENABLED flipped in lib/company.ts.
 
@@ -35,9 +35,9 @@ export default function PrivacyPage() {
     >
       <LegalSection heading="What we collect">
         <p>
-          This website sets no analytics and places no cookies of its own. If
-          you simply read these pages, we do not collect personal data from
-          you.
+          This website runs no analytics, and reading these pages sets no
+          cookies. We do not ask who you are unless you contact us, sign up or
+          sign in.
         </p>
         <p>
           If you send an enquiry, we collect what you type into the form: your
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
         <p>
           {TRACKING_ENABLED
             ? "We use cookies as described in our Cookie Policy, and ask for your consent before any that are not strictly necessary are set."
-            : "We do not set cookies. If that changes, a consent banner will appear before any non-essential cookie is placed, and the Cookie Policy will list each one."}
+            : "We use essential cookies to sign you in to the client portal. We set no optional cookies, and would only do so if you accepted them. The Cookie Policy lists each one."}
         </p>
       </LegalSection>
 

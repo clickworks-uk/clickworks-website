@@ -12,7 +12,7 @@ export default function CookiesPage() {
   return (
     <LegalPage
       title="Cookie Policy"
-      intro="This page lists every cookie this site places, and how you control them."
+      intro="This page lists the cookies this site places, and how you control them."
     >
       <LegalSection heading="What we set today">
         {TRACKING_ENABLED ? (
@@ -21,23 +21,40 @@ export default function CookiesPage() {
             beyond what is strictly necessary is placed until you accept.
           </p>
         ) : (
-          <>
-            <p>
-              <strong className="font-semibold text-ink">
-                This site currently sets no cookies at all.
-              </strong>{" "}
-              There is no analytics, no advertising pixel and no embedded media
-              that stores anything on your device.
-            </p>
-            <p>
-              We still ask for your preference up front, so that if optional
-              analytics are introduced later your answer is already on record
-              and respected from the first page view. Your choice is kept in
-              your browser&rsquo;s local storage, not in a cookie, and never
-              leaves your device.
-            </p>
-          </>
+          <p>
+            <strong className="font-semibold text-ink">
+              Reading this site sets no cookies.
+            </strong>{" "}
+            There are no optional cookies today: no analytics, no advertising
+            pixel and no embedded media that stores anything on your device.
+          </p>
         )}
+      </LegalSection>
+
+      <LegalSection heading="Essential cookies">
+        <p>
+          These are only set when you sign in to the client portal, and it does
+          not work without them.
+        </p>
+        <p>
+          authjs.session-token keeps you signed in, for up to 8 hours.
+          authjs.csrf-token protects the sign-in form, and
+          authjs.callback-url remembers where to send you afterwards; both go
+          when you close your browser. Their names may carry a __Secure- or
+          __Host- prefix.
+        </p>
+        <p>
+          Our own team also gets sc_pending or meta_pending for 10 minutes
+          while linking a Google Search Console or Meta account.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="Other things kept on your device">
+        <p>
+          Your answer to the cookie banner and your display preferences, such
+          as text size, are kept in your browser&rsquo;s local storage. They
+          are not cookies and are not sent to us.
+        </p>
       </LegalSection>
 
       <LegalSection heading="Your choice">

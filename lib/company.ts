@@ -72,11 +72,15 @@ export const SOCIAL_HANDLE = "@getclickworks";
 /**
  * Flip to true only once something is actually set that needs consent —
  * analytics, embedded media that sets cookies, a pixel. While it is false the
- * site sets no cookies and stores nothing, so the consent banner stays out of
- * the way: showing a cookie notice on a site that sets no cookies is itself a
- * misleading statement.
+ * only cookies are the essential ones used to sign in to the client portal.
  */
 export const TRACKING_ENABLED = false;
+
+/**
+ * Whether the public site asks about cookies. It asks ahead of any optional
+ * ones, so an answer is on record before there is anything to switch on.
+ */
+export const COOKIE_BANNER = true;
 
 /**
  * True once any field that must be shown publicly has been supplied. The

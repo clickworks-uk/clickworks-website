@@ -67,6 +67,8 @@
   }
 
   body {
+    /* Room for the cookie banner while it shows, so the footer is reachable. */
+    padding-bottom: var(--banner-h, 0px);
     background-color: var(--color-paper);
     color: var(--color-ink);
     /*
@@ -442,5 +444,12 @@
   .svg-fx {
     transform-box: fill-box;
     transform-origin: center;
+  }
+}
+
+/* A phone has no room for the cookie banner and Felix's greeting at once. */
+@media (max-width: 40rem) {
+  html[data-banner] [data-felix-teaser] {
+    display: none;
   }
 }

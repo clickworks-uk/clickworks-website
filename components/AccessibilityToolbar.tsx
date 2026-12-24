@@ -93,7 +93,7 @@ export function AccessibilityToolbar() {
     */
     <div
       className={clsx(
-        "fixed bottom-4 z-[55] print:hidden",
+        "fixed bottom-[calc(1rem+var(--banner-h,0px))] z-[55] print:hidden",
         inPortal ? "right-4" : "left-4",
       )}
     >
