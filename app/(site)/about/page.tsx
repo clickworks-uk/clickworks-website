@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/Container";
-import { VideoPanel } from "@/components/VideoPanel";
 import { Signature } from "@/components/Signature";
 
 export const metadata: Metadata = {
@@ -11,17 +10,13 @@ export const metadata: Metadata = {
 };
 
 /*
-  No page title by design. The video opens it, the photo and the argument
-  carry it, and a heading reading "About Us" above a video would only be
-  telling the visitor something the nav already told them.
+  No page title by design. The photo and the argument carry it, and a heading
+  reading "About Us" would only be telling the visitor something the nav
+  already told them.
 */
 export default function AboutPage() {
   return (
     <>
-      <div className="pt-12 sm:pt-16">
-        <VideoPanel label="Who we are" />
-      </div>
-
       <Container className="py-16 sm:py-24">
         {/*
           Photo and argument side by side from lg, stacked below it. The
