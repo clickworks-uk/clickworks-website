@@ -70,12 +70,21 @@ export function StructuredData() {
     })),
   };
 
+  // The name Google prints above a result. Without this it shows the domain.
+  const site = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: TRADING_NAME,
+    alternateName: ["getclickworks.com"],
+    url: `${SITE_URL}/`,
+  };
+
   return (
     <script
       type="application/ld+json"
       // The content is built here from our own data, not from anything a
       // visitor can influence, so there is nothing to inject.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([site, data]) }}
     />
   );
 }

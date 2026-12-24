@@ -6,7 +6,7 @@ import { SERVICE_SLIDES } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Services - Clickworks",
   description:
-    "AI automation and integration, AI receptionist, booking systems, lead generation, invoice handling, CRM, web development, branding, social media, SEO and GEO, and automation audits.",
+    "AI automation, AI receptionist, booking systems, lead generation, invoice handling, CRM, web development, branding, social media and SEO.",
 };
 
 /*

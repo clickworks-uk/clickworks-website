@@ -7,7 +7,7 @@ import { articleDate, articlesNewestFirst, topicsInUse } from "@/lib/resources";
 export const metadata: Metadata = {
   title: "Resources - Clickworks",
   description:
-    "Writing on business automation, AI integration, marketing and the systems underneath them.",
+    "Plain answers on AI, automation, marketing and the systems behind them, written for UK businesses.",
 };
 
 export default function ResourcesPage() {

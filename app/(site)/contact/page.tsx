@@ -5,7 +5,7 @@ import { COMPANY, SOCIALS, TRADING_NAME, WHATSAPP_HREF } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Contact - Clickworks",
-  description: "How to get in touch with the Clickworks team.",
+  description: "Talk to Clickworks about automating your business. Email us, message us on WhatsApp or send an enquiry.",
 };
 
 /* The enquiry form under this page comes from the site layout. */

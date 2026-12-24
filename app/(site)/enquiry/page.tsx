@@ -5,7 +5,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
   title: "Enquiry - Clickworks",
-  description: "Tell us what is eating your team\u2019s time.",
+  description: "Tell us what is eating your team\u2019s time. Send Clickworks a short enquiry about automation, bookings, leads or your website.",
 };
 
 export default function EnquiryPage() {

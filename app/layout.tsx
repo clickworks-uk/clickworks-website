@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     The inner pages keep a plain hyphen — "Page - Clickworks" — so they and
     the holding page still read as one brand in a results list.
   */
-  title: "Clickworks \u2014 Business Automation & AI Integration",
+  title: "Clickworks \u2014 AI Automation for UK Businesses",
   description:
-    "Clickworks automates and integrates UK businesses with AI, adding our own spice of design along the way.",
+    "Clickworks automates the admin that eats your week, with AI receptionists, booking systems, lead generation, invoice handling, CRM and websites.",
   // Each page names itself as the one true address, so ?service= links and
   // the vercel.app copy of the site do not compete with it in search.
   alternates: { canonical: "./" },
