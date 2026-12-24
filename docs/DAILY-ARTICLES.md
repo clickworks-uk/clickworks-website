@@ -27,7 +27,15 @@ the whole site.
 
 ## Publish
 
-1. `python3 scripts/make-cover.py <slug> <slug> <slug>`
+1. Give each article a photograph, as the others have.
+   `python3 -I scripts/photo-cover.py --look <id> ...` downloads candidates:
+   **open each one and look at it**. Choose one that plainly suits the article,
+   with no readable personal details, then
+   `python3 -I scripts/photo-cover.py <slug> <id>`. Unsplash's search page
+   blocks automated visits, so do not try to get round it: use photo ids you
+   know or find by web search. Only if nothing suits,
+   `python3 scripts/make-cover.py <slug>` draws a cover instead; say so in the
+   final message.
 2. `npx tsx scripts/articles-check.ts` must pass.
 3. `npx tsx scripts/felix-check.ts`: Felix reads new articles. A miss that
    now lands on a newer, equally good article is fine; anything else needs a

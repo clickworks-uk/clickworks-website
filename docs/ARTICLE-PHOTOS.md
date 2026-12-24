@@ -23,3 +23,6 @@ From Unsplash, under the Unsplash License (free for commercial use).
 - why-automation-projects-stall: https://images.unsplash.com/photo-1553877522-43269d4ea984
 - why-your-enquiries-go-cold: https://images.unsplash.com/photo-1596524430615-b46475ddff6e
 - write-down-what-actually-happens: https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b
+- what-makes-a-service-page-rank: https://images.unsplash.com/photo-1467232004584-a241de8bcf5d
+- how-fast-should-you-reply-to-an-enquiry: https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c
+- local-seo-when-you-serve-a-region: https://images.unsplash.com/photo-1513635269975-59663e0ac1ad
