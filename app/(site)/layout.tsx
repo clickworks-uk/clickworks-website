@@ -1,5 +1,6 @@
 import { SiteHeader, SiteFooter, SiteEnquiry } from "@/components/SiteChrome";
 import { CookieConsent } from "@/components/CookieConsent";
+import { CookieButton } from "@/components/CookieButton";
 import { StructuredData } from "@/components/StructuredData";
 import { Felix } from "@/components/Felix";
 import { voiceAgentId } from "@/lib/felix";
@@ -24,6 +25,7 @@ export default function SiteLayout({
       </main>
       <SiteFooter />
       {COOKIE_BANNER && <CookieConsent />}
+      {COOKIE_BANNER && <CookieButton />}
       {/*
         Felix. The agent id is read on the server and handed down, so the
         component stays a plain client component and the page does not have
