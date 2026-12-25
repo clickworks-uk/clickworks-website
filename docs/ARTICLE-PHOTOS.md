@@ -26,3 +26,6 @@ From Unsplash, under the Unsplash License (free for commercial use).
 - what-makes-a-service-page-rank: https://images.unsplash.com/photo-1467232004584-a241de8bcf5d
 - how-fast-should-you-reply-to-an-enquiry: https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c
 - local-seo-when-you-serve-a-region: https://images.unsplash.com/photo-1513635269975-59663e0ac1ad
+- what-does-a-good-enquiry-form-look-like: https://images.unsplash.com/photo-1434030216411-0b793f4b4173
+- do-you-need-a-blog: https://images.unsplash.com/photo-1499750310107-5fef28a66643
+- how-to-find-the-questions-your-customers-are-asking: https://images.unsplash.com/photo-1517048676732-d65bc937f952

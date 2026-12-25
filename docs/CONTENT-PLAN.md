@@ -89,16 +89,16 @@ actually knows should be deleted from this list, not written badly.
 - [x] What should a small business actually measure?
 - [x] Why your enquiries go cold
 - [x] Writing content an AI assistant will actually quote
-- [ ] How do you find the questions your customers are actually asking?
+- [x] How do you find the questions your customers are actually asking?
 - [x] What makes a service page rank?
-- [ ] Do you need a blog?
+- [x] Do you need a blog?
 - [ ] How often should you publish?
 - [ ] What is a content cluster and why does it beat one long page?
 - [ ] How do you write a case study when the client will not share numbers?
 - [ ] What should go on a pricing page if you do not publish prices?
 - [x] Local SEO for a business that serves a region rather than a postcode
 - [ ] How do you get found when you are new and nobody links to you?
-- [ ] What does a good enquiry form look like?
+- [x] What does a good enquiry form look like?
 - [x] How fast should you reply to an enquiry?
 - [ ] Email lists: what is worth doing and what is a waste
 - [ ] Is social media worth it for a B2B service business?
