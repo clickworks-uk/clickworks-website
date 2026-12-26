@@ -29,3 +29,6 @@ From Unsplash, under the Unsplash License (free for commercial use).
 - what-does-a-good-enquiry-form-look-like: https://images.unsplash.com/photo-1434030216411-0b793f4b4173
 - do-you-need-a-blog: https://images.unsplash.com/photo-1499750310107-5fef28a66643
 - how-to-find-the-questions-your-customers-are-asking: https://images.unsplash.com/photo-1517048676732-d65bc937f952
+- how-to-get-found-when-your-business-is-new: https://images.unsplash.com/photo-1441986300917-64674bd600d8
+- what-to-put-on-a-pricing-page-without-prices: https://images.unsplash.com/photo-1556742111-a301076d9d18
+- how-to-write-a-case-study-without-numbers: https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a
