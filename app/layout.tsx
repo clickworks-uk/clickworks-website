@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     The inner pages keep a plain hyphen — "Page - Clickworks" — so they and
     the holding page still read as one brand in a results list.
   */
-  title: "Clickworks \u2014 AI Automation for UK Businesses",
+  title: "Clickworks - AI automation, Software Development & Marketing",
   description:
     "Clickworks automates the admin that eats your week, with AI receptionists, booking systems, lead generation, invoice handling, CRM and websites.",
   // Each page names itself as the one true address, so ?service= links and
