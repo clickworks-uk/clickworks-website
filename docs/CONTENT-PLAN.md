@@ -100,9 +100,9 @@ actually knows should be deleted from this list, not written badly.
 - [x] How do you get found when you are new and nobody links to you?
 - [x] What does a good enquiry form look like?
 - [x] How fast should you reply to an enquiry?
-- [ ] Email lists: what is worth doing and what is a waste
-- [ ] Is social media worth it for a B2B service business?
-- [ ] What to do when an AI assistant says something wrong about your business
+- [x] Email lists: what is worth doing and what is a waste
+- [x] Is social media worth it for a B2B service business?
+- [x] What to do when an AI assistant says something wrong about your business
 - [ ] How do you tell whether an agency is any good before you hire them?
 
 ## Systems

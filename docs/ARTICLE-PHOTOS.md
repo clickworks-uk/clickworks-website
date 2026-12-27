@@ -32,3 +32,6 @@ From Unsplash, under the Unsplash License (free for commercial use).
 - how-to-get-found-when-your-business-is-new: https://images.unsplash.com/photo-1441986300917-64674bd600d8
 - what-to-put-on-a-pricing-page-without-prices: https://images.unsplash.com/photo-1556742111-a301076d9d18
 - how-to-write-a-case-study-without-numbers: https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a
+- when-an-ai-assistant-gets-your-business-wrong: https://images.unsplash.com/photo-1531746790731-6c087fecd65a
+- is-social-media-worth-it-for-b2b-services: https://images.unsplash.com/photo-1611926653458-09294b3142bf
+- email-lists-what-is-worth-doing: https://images.unsplash.com/photo-1557200134-90327ee9fafa
