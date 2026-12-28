@@ -47,7 +47,7 @@ actually knows should be deleted from this list, not written badly.
 - [ ] What is a business process, and how do you write one down?
 - [ ] Should you automate a process or fix it first?
 - [ ] How do you automate quoting without losing the judgement in it?
-- [ ] Automating appointment reminders: what to send and when
+- [x] Automating appointment reminders: what to send and when
 - [ ] How do you automate invoice chasing without damaging the relationship?
 - [ ] What should a handover between two people look like once it is automated?
 - [ ] How do you know an automation is still working?
@@ -93,7 +93,7 @@ actually knows should be deleted from this list, not written badly.
 - [x] What makes a service page rank?
 - [x] Do you need a blog?
 - [ ] How often should you publish?
-- [ ] What is a content cluster and why does it beat one long page?
+- [x] What is a content cluster and why does it beat one long page?
 - [x] How do you write a case study when the client will not share numbers?
 - [x] What should go on a pricing page if you do not publish prices?
 - [x] Local SEO for a business that serves a region rather than a postcode
@@ -103,7 +103,7 @@ actually knows should be deleted from this list, not written badly.
 - [x] Email lists: what is worth doing and what is a waste
 - [x] Is social media worth it for a B2B service business?
 - [x] What to do when an AI assistant says something wrong about your business
-- [ ] How do you tell whether an agency is any good before you hire them?
+- [x] How do you tell whether an agency is any good before you hire them?
 
 ## Systems
 

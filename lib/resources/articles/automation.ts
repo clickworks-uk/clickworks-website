@@ -219,4 +219,39 @@ export const AUTOMATION: Draft[] = [
       "Follow-up done well reads like somebody competent keeping track. Done badly it reads like a machine with your email address, and people can tell the difference immediately.",
     ],
   },
+
+  {
+    slug: "automating-appointment-reminders",
+    title: "Automating appointment reminders: what to send and when",
+    excerpt:
+      "Send a confirmation at booking and a reminder shortly before, with the time, place and an easy way to change it. Keep offers out of it.",
+    publishedOn: "2026-12-28",
+    author: AUTHOR,
+    topic: "Automation",
+    body: [
+      "Send a confirmation as soon as the booking is made, and one reminder close enough to be remembered but early enough to rearrange. For many appointments that means the day before, with an earlier one if the customer has to prepare or if the slot was booked a long way ahead. Every message should make changing the appointment easy.",
+      { heading: "The confirmation" },
+      "This is the record the customer will look for later. Include the date and time, the place or how you will reach them, what the appointment is for, anything to do beforehand and how to change or cancel. If there is a charge for late cancellation, say so here, not for the first time on the day.",
+      { heading: "The reminder" },
+      "Keep it short. The time, the place, one line of preparation if it matters, and a way to reply. Name your business at the start so it is not mistaken for spam. Adjust the timing to the job: somebody taking a morning off work needs more warning than somebody popping in down the road.",
+      { heading: "Text or email" },
+      {
+        list: [
+          "A text suits short reminders that need to be seen quickly.",
+          "An email suits confirmations with directions, forms or attachments.",
+          "A phone call may still be right for a long or costly visit, or for someone who prefers it.",
+        ],
+      },
+      "Ask which they would like when they book, and use that.",
+      { heading: "Make replies count" },
+      "A reminder that cannot be answered just moves the problem. If a customer replies to cancel or asks a question, somebody needs to see it, and the diary needs to change. Decide who that is before switching anything on, including outside working hours.",
+      { heading: "Avoid the usual mistakes" },
+      "Check that cancelled and moved appointments stop their old reminders. Do not send in the middle of the night. Keep sensitive details out of messages that may show on a locked screen. Send one reminder where one will do, since several in a day feel like nagging.",
+      "A reminder about an appointment somebody booked is there to serve that booking. Adding offers can turn it into marketing, which has different rules, so keep the two apart.",
+      { heading: "Start with what you already have" },
+      "Many booking and diary tools can send confirmations and reminders without any extra software, so look there first. Set up the two messages, read them on your own phone, and only add more steps once the basic pair is working. If bookings live on paper or in several places, bring them into one diary before automating anything, or some people will be reminded and others forgotten.",
+      { heading: "Check that it works" },
+      "Book a test appointment yourself and follow every message through, including a cancellation. Then keep a simple note of missed appointments and why. If people still do not turn up, ask a few of them what happened. The answer may be the timing, the wording or something a message cannot fix.",
+    ],
+  },
 ];

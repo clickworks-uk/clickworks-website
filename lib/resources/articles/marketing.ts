@@ -610,4 +610,72 @@ export const MARKETING: Draft[] = [
       "Replies and bookings matter more than open rates, which privacy features in some mail apps make unreliable. After each send, note who got in touch. If several messages in a row bring nothing, send less often and only when you have something the reader would miss.",
     ],
   },
+
+  {
+    slug: "what-is-a-content-cluster",
+    title: "What is a content cluster and why does it beat one long page?",
+    excerpt:
+      "A content cluster is one overview page linked to several focused pages, each answering one question. It is easier to read, maintain and find.",
+    publishedOn: "2026-12-28",
+    author: AUTHOR,
+    topic: "Marketing",
+    body: [
+      "A content cluster is a group of pages about one subject: an overview page that introduces it, and several shorter pages that each answer one question properly, all linked to each other. It often serves readers better than one very long page, because somebody with a particular question lands on the answer to it instead of scrolling to find it.",
+      { heading: "How it fits together" },
+      "Take a roofing firm. The overview page might be about flat roof repairs: what can go wrong, what a repair involves and how to arrange a visit. Around it sit pages on particular questions, such as why water pools on a flat roof, when a repair stops being worth it, and what to do while waiting for someone to come.",
+      "Each smaller page links back to the overview, and the overview links out to each of them. Where two smaller pages are related, they link to each other too.",
+      { heading: "Why it can work better" },
+      {
+        list: [
+          "Each page has one job, so its title and opening can say exactly what it answers.",
+          "A visitor reads what they need and follows a link if they want more.",
+          "You can update one answer without reworking everything else.",
+          "The links show people and search engines how the pages relate.",
+        ],
+      },
+      "No structure guarantees a ranking. What it gives you is a clear, useful set of pages, which is the thing worth ranking.",
+      { heading: "When one long page is better" },
+      "If the questions only make sense together, keep them together. A step by step process, a short comparison or a topic with little to say about each part belongs on one page. Splitting it produces several thin pages that repeat each other, and those help nobody.",
+      "A quick test: could each smaller page stand on its own and leave the reader satisfied? If not, make it a section.",
+      { heading: "How to build one" },
+      "Start with a service you want more of. List the real questions people ask about it, taken from your inbox and phone calls, and group the ones that are the same question in different words. Write the overview first, then one smaller page at a time, adding the links as you go. Three good pages are a fine start.",
+      "Avoid writing several pages aimed at near identical phrases. They compete with each other and leave visitors unsure which to read. If two pages give the same answer, merge them and redirect the old address.",
+      { heading: "Keep it tidy" },
+      "Once or twice a year, read through the group. Check the links still work, that prices, rules and product names are still right, and that new questions have somewhere to go. A small cluster that is kept accurate is worth more than a large one nobody has opened since it was written.",
+    ],
+  },
+
+  {
+    slug: "how-to-tell-if-an-agency-is-any-good",
+    title: "How do you tell whether an agency is any good before you hire them?",
+    excerpt:
+      "Ask what they would do first, who does the work, what you will own and how you leave. Good answers are specific and admit what is uncertain.",
+    publishedOn: "2026-12-28",
+    author: AUTHOR,
+    topic: "Marketing",
+    body: [
+      "Listen to how they answer specific questions. A good agency asks about your business before proposing anything, explains what it would do first and why, says what it cannot promise, and is clear about what you will own if you part ways. Polish and confidence tell you much less.",
+      { heading: "Notice what they ask you" },
+      "In a first conversation they should want to know who your customers are, how enquiries reach you now, what you have tried and what a good result would look like. If the plan arrives before the questions, it is likely the plan everybody gets.",
+      { heading: "Ask these questions" },
+      {
+        list: [
+          "What would you do in the first month, and what do you need from us?",
+          "Who will actually do the work, and will any of it be passed to another company?",
+          "What will you report, and how often?",
+          "What do we own: the website, the domain, the advertising accounts, the content and the data?",
+          "What is the notice period, and what happens on the day we leave?",
+        ],
+      },
+      "Put the answers about ownership and leaving in writing before you sign. Accounts should be in your business's name, with the agency given access, so that nobody has to hand anything back later.",
+      { heading: "Be wary of promises" },
+      "Nobody controls where a search engine places a page, so a guarantee of first position is a warning sign. The same goes for a promised number of leads with no explanation of what counts as a lead. An honest answer usually sounds like: this is what we will do, this is how we will know whether it is working, and this is what could stop it.",
+      { heading: "Check their work" },
+      "Look at sites or campaigns they say are theirs and use them on your phone. Ask whether you can speak to a client, ideally one whose business is something like yours. A new or small firm may have little to show, which is not a fault if they say so plainly and explain how they would reduce your risk.",
+      { heading: "Start small" },
+      "Where you can, begin with a defined piece of work that has a clear end, such as an audit, one page or one automation. You will learn how they communicate, whether they meet dates and how they handle a disagreement. That tells you more than any presentation.",
+      { heading: "Trust the detail" },
+      "Read the proposal slowly. It should name what is included, what is not, the price and when it is reviewed. If you cannot tell what you would be paying for, ask. A good firm will explain it in ordinary words, and will not mind you taking a few days to decide.",
+    ],
+  },
 ];

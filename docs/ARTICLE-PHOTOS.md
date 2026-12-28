@@ -35,3 +35,6 @@ From Unsplash, under the Unsplash License (free for commercial use).
 - when-an-ai-assistant-gets-your-business-wrong: https://images.unsplash.com/photo-1531746790731-6c087fecd65a
 - is-social-media-worth-it-for-b2b-services: https://images.unsplash.com/photo-1611926653458-09294b3142bf
 - email-lists-what-is-worth-doing: https://images.unsplash.com/photo-1557200134-90327ee9fafa
+- what-is-a-content-cluster: https://images.unsplash.com/photo-1531403009284-440f080d1e12
+- how-to-tell-if-an-agency-is-any-good: https://images.unsplash.com/photo-1552664730-d307ca884978
+- automating-appointment-reminders: https://images.unsplash.com/photo-1506784365847-bbad939e9335
