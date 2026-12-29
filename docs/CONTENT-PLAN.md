@@ -48,7 +48,7 @@ actually knows should be deleted from this list, not written badly.
 - [ ] Should you automate a process or fix it first?
 - [ ] How do you automate quoting without losing the judgement in it?
 - [x] Automating appointment reminders: what to send and when
-- [ ] How do you automate invoice chasing without damaging the relationship?
+- [x] How do you automate invoice chasing without damaging the relationship?
 - [ ] What should a handover between two people look like once it is automated?
 - [ ] How do you know an automation is still working?
 - [ ] What should you do when an automation gets something wrong?
@@ -104,6 +104,8 @@ actually knows should be deleted from this list, not written badly.
 - [x] Is social media worth it for a B2B service business?
 - [x] What to do when an AI assistant says something wrong about your business
 - [x] How do you tell whether an agency is any good before you hire them?
+- [x] How do you ask customers for reviews without being awkward?
+- [x] How do you reply to a bad review?
 
 ## Systems
 

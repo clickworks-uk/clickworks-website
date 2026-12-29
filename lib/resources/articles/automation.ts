@@ -254,4 +254,40 @@ export const AUTOMATION: Draft[] = [
       "Book a test appointment yourself and follow every message through, including a cancellation. Then keep a simple note of missed appointments and why. If people still do not turn up, ask a few of them what happened. The answer may be the timing, the wording or something a message cannot fix.",
     ],
   },
+
+  {
+    slug: "automating-invoice-chasing-politely",
+    title: "How do you automate invoice chasing without damaging the relationship?",
+    excerpt:
+      "Send polite reminders on a set schedule, stop them the moment somebody pays or raises a query, and hand the awkward cases to a person.",
+    publishedOn: "2026-12-29",
+    author: AUTHOR,
+    topic: "Automation",
+    body: [
+      "Automate the routine nudges and keep the judgement with a person. Set polite reminders on a fixed schedule, stop them as soon as an invoice is paid or queried, and have somebody look at any account before the tone gets firmer. Most late payers need a reminder rather than a telling off.",
+      { heading: "Get the invoice right first" },
+      "Chasing goes wrong when the invoice was wrong. Check it shows what was done, the amount, the due date, how to pay and any reference the customer asked for. Send it to the person who actually pays, which in a larger firm is often not the person you dealt with.",
+      { heading: "A sensible sequence" },
+      {
+        list: [
+          "Shortly before the due date, a friendly note that payment is coming up.",
+          "Just after it, a short reminder with the invoice attached, assuming it has been missed.",
+          "A while later, a firmer message asking for a payment date.",
+          "After that, a phone call from a named person.",
+        ],
+      },
+      "Choose intervals that suit your terms and your customers, and write each message as you would to someone you want to work with again.",
+      { heading: "Write messages that sound like you" },
+      "Keep each reminder short. Give the invoice number, the amount, the date it was due and how to pay, then invite a reply if something is wrong. A line such as if there is a problem with this, just let us know often gets you the real reason for the delay, which might be a missing purchase order or a copy that never arrived.",
+      "Send reminders from an address that a person reads. A message from an address that cannot receive replies tells the customer you want the money but not the conversation.",
+      { heading: "Know when to stop" },
+      "Reminders must stop when money arrives, so connect them to your accounts software or update it promptly. They should also pause when a customer disputes something, asks for time or has a part payment arranged. Sending a demand to somebody who paid last week does more harm than a late invoice.",
+      { heading: "Keep people in charge" },
+      "Mark the accounts that should never be chased automatically, such as long standing customers, sensitive cases and anything with an open complaint. Review the list of overdue invoices regularly instead of assuming the messages have dealt with it. Do not let software threaten charges or legal action on its own.",
+      { heading: "Know your options" },
+      "Businesses paying other businesses late may owe statutory interest and a fixed sum towards recovery costs, depending on what the contract says. Debts owed by members of the public are treated differently. GOV.UK sets out the current rules, and it is worth reading them before you mention charges to anybody.",
+      { heading: "Check how it reads" },
+      "Send the whole sequence to yourself and read it as a customer who simply forgot. If any message would make you wince, rewrite it. Then watch how long invoices take to be paid and listen for complaints, and adjust the timing if either tells you to.",
+    ],
+  },
 ];

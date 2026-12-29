@@ -38,3 +38,6 @@ From Unsplash, under the Unsplash License (free for commercial use).
 - what-is-a-content-cluster: https://images.unsplash.com/photo-1531403009284-440f080d1e12
 - how-to-tell-if-an-agency-is-any-good: https://images.unsplash.com/photo-1552664730-d307ca884978
 - automating-appointment-reminders: https://images.unsplash.com/photo-1506784365847-bbad939e9335
+- how-to-ask-customers-for-reviews: https://images.unsplash.com/photo-1600880292203-757bb62b4baf
+- how-to-reply-to-a-bad-review: https://images.unsplash.com/photo-1556761175-b413da4baf72
+- automating-invoice-chasing-politely: https://images.unsplash.com/photo-1563013544-824ae1b704d3
