@@ -13,11 +13,14 @@ import { chooseProperty, disconnectSearchConsole } from "./actions";
 
 export default async function SearchConsolePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   await requireEmployee();
   const { id } = await params;
+  const { error } = await searchParams;
 
   const client = await getClient(id);
   if (!client) notFound();
@@ -38,6 +41,14 @@ export default async function SearchConsolePage({
           Search Console
         </h1>
       </header>
+
+      {error ? (
+        <p role="alert" className="mb-4 rounded-xl bg-[#fdeceb] px-4 py-3 text-[13px] text-[#8c1d18]">
+          {error === "cancelled"
+            ? "The connection was cancelled before it finished."
+            : "Google did not complete the connection. Check the app's ID, secret and redirect address, then try again."}
+        </p>
+      ) : null}
 
       {!searchConsoleConfigured() ? (
         <Panel title="Not set up yet">

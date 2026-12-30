@@ -18,7 +18,7 @@ import { encrypt, decrypt } from "@/lib/crypto";
   does not have one yet. The first connection is the test.
 */
 
-const VERSION = "v21.0";
+const VERSION = "v25.0";
 const GRAPH = `https://graph.facebook.com/${VERSION}`;
 const DIALOG = `https://www.facebook.com/${VERSION}/dialog/oauth`;
 
@@ -27,9 +27,13 @@ const DIALOG = `https://www.facebook.com/${VERSION}/dialog/oauth`;
   - pages_show_list      which Pages this person manages
   - pages_read_engagement / read_insights   the Page's own numbers
   - instagram_basic / instagram_manage_insights   the same for Instagram
+  - business_management   without it /me/accounts leaves out every Page that
+    belongs to a Business Suite portfolio. Meta makes it broader than reading;
+    we only use it to list the Pages.
   No publishing scopes. We are reading, not posting.
 */
 const SCOPES = [
+  "business_management",
   "pages_show_list",
   "pages_read_engagement",
   "read_insights",
@@ -205,8 +209,32 @@ export type MetaScores = {
 };
 
 type InsightsResponse = {
-  data?: { name: string; values?: { value?: number }[] }[];
+  data?: {
+    name: string;
+    values?: { value?: number }[];
+    total_value?: { value?: number };
+  }[];
 };
+
+/*
+  One metric per request. Meta retires metrics, and asking for a retired one
+  fails the whole call — so each is asked for on its own and a refusal leaves
+  that one number out instead of blanking the rest.
+*/
+async function insight(
+  id: string,
+  token: string,
+  params: Record<string, string>,
+): Promise<InsightsResponse> {
+  try {
+    return await graph<InsightsResponse>(`/${id}/insights`, {
+      access_token: token,
+      ...params,
+    });
+  } catch {
+    return {};
+  }
+}
 
 /** Sums a day-by-day insight series. Absent metrics return null, not zero. */
 function sumSeries(data: InsightsResponse, name: string): number | null {
@@ -224,6 +252,18 @@ function sumSeries(data: InsightsResponse, name: string): number | null {
   return seen ? total : null;
 }
 
+/** The newest point of a rolling series, for counts of people. */
+function latest(data: InsightsResponse, name: string): number | null {
+  const value = data.data?.find((row) => row.name === name)?.values?.at(-1)?.value;
+  return typeof value === "number" ? value : null;
+}
+
+/** Meta's own total for the window. */
+function windowTotal(data: InsightsResponse, name: string): number | null {
+  const value = data.data?.find((row) => row.name === name)?.total_value?.value;
+  return typeof value === "number" ? value : null;
+}
+
 function window(days: number) {
   const until = Math.floor(Date.now() / 1000);
   return {
@@ -232,24 +272,31 @@ function window(days: number) {
   };
 }
 
+function collect(entries: [string, number | null][]): Score[] {
+  return entries.flatMap(([label, value]) =>
+    value === null ? [] : [{ label, value, kind: "window" as const }],
+  );
+}
+
 export async function fetchPageScores(
   tokenEncrypted: string,
   pageId: string,
   days = 28,
 ): Promise<MetaScores> {
   const token = decrypt(tokenEncrypted);
+  const daily = (metric: string) =>
+    insight(pageId, token, { metric, period: "day", ...window(days) });
 
-  const [profile, insights] = await Promise.all([
+  const [profile, viewers, views, engagement, visits] = await Promise.all([
     graph<{ name?: string; followers_count?: number; fan_count?: number }>(
       `/${pageId}`,
       { access_token: token, fields: "name,followers_count,fan_count" },
     ),
-    graph<InsightsResponse>(`/${pageId}/insights`, {
-      access_token: token,
-      metric: "page_impressions_unique,page_post_engagements,page_views_total",
-      period: "day",
-      ...window(days),
-    }),
+    // People cannot be added up day by day, so this asks for Meta's rolling figure.
+    insight(pageId, token, { metric: "page_total_media_view_unique", period: "days_28" }),
+    daily("page_media_view"),
+    daily("page_post_engagements"),
+    daily("page_views_total"),
   ]);
 
   const scores: Score[] = [];
@@ -257,17 +304,14 @@ export async function fetchPageScores(
   if (typeof followers === "number") {
     scores.push({ label: "Followers", value: followers, kind: "total" });
   }
-
-  const reach = sumSeries(insights, "page_impressions_unique");
-  if (reach !== null) scores.push({ label: "Reach", value: reach, kind: "window" });
-
-  const engagement = sumSeries(insights, "page_post_engagements");
-  if (engagement !== null) {
-    scores.push({ label: "Engagements", value: engagement, kind: "window" });
-  }
-
-  const views = sumSeries(insights, "page_views_total");
-  if (views !== null) scores.push({ label: "Page views", value: views, kind: "window" });
+  scores.push(
+    ...collect([
+      ["Viewers", latest(viewers, "page_total_media_view_unique")],
+      ["Views", sumSeries(views, "page_media_view")],
+      ["Engagements", sumSeries(engagement, "page_post_engagements")],
+      ["Page visits", sumSeries(visits, "page_views_total")],
+    ]),
+  );
 
   return { account: profile.name ?? "Facebook Page", scores };
 }
@@ -278,32 +322,33 @@ export async function fetchInstagramScores(
   days = 28,
 ): Promise<MetaScores> {
   const token = decrypt(tokenEncrypted);
+  const total = (metric: string) =>
+    insight(instagramId, token, {
+      metric,
+      period: "day",
+      metric_type: "total_value",
+      ...window(days),
+    });
 
-  const [profile, insights] = await Promise.all([
+  const [profile, reach, views] = await Promise.all([
     graph<{ username?: string; followers_count?: number }>(`/${instagramId}`, {
       access_token: token,
       fields: "username,followers_count",
     }),
-    graph<InsightsResponse>(`/${instagramId}/insights`, {
-      access_token: token,
-      metric: "reach,profile_views",
-      period: "day",
-      ...window(days),
-    }),
+    total("reach"),
+    total("profile_views"),
   ]);
 
   const scores: Score[] = [];
   if (typeof profile.followers_count === "number") {
     scores.push({ label: "Followers", value: profile.followers_count, kind: "total" });
   }
-
-  const reach = sumSeries(insights, "reach");
-  if (reach !== null) scores.push({ label: "Reach", value: reach, kind: "window" });
-
-  const views = sumSeries(insights, "profile_views");
-  if (views !== null) {
-    scores.push({ label: "Profile views", value: views, kind: "window" });
-  }
+  scores.push(
+    ...collect([
+      ["Reach", windowTotal(reach, "reach")],
+      ["Profile views", windowTotal(views, "profile_views")],
+    ]),
+  );
 
   return {
     account: profile.username ? `@${profile.username}` : "Instagram",

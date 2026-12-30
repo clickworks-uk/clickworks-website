@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -20,7 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { clsx } from "@/lib/clsx";
-import { Wordmark, Mark } from "@/components/Wordmark";
+import appIcon from "@/app/icon.png";
 import { isActive, type IconName, type NavGroup } from "@/lib/portal/nav";
 
 /*
@@ -125,9 +126,7 @@ export function Sidebar({
           aria-label={`Clickworks ${workspace} portal`}
           className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:min-h-11"
         >
-          <span className="text-[24px] leading-none">
-            <Wordmark alt="" />
-          </span>
+          <AppIcon />
           <span className="rounded-full bg-paper-soft px-2.5 py-0.5 text-[12px] font-medium text-ink-muted">
             {workspace}
           </span>
@@ -164,23 +163,12 @@ export function Sidebar({
             aria-label={`Clickworks ${workspace} portal`}
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:min-h-11"
           >
-            {collapsed ? (
-              <Mark className="h-[22px]" />
-            ) : (
-              <>
-                {/*
-                  The wordmark sizes itself in `em`, so the height is set by
-                  the font size of the box it sits in rather than by a class
-                  that would fight the component's own.
-                */}
-                <span className="text-[26px] leading-none">
-                  <Wordmark alt="" />
-                </span>
-                <span className="shrink-0 rounded-full bg-paper-soft px-2 py-0.5 text-[11px] font-medium text-ink-muted">
-                  {workspace}
-                </span>
-              </>
-            )}
+            <AppIcon />
+            {!collapsed ? (
+              <span className="shrink-0 rounded-full bg-paper-soft px-2 py-0.5 text-[11px] font-medium text-ink-muted">
+                {workspace}
+              </span>
+            ) : null}
           </Link>
 
           <button
@@ -296,6 +284,11 @@ export function Sidebar({
       </nav>
     </>
   );
+}
+
+/** The same artwork as the browser tab, so the two cannot drift apart. */
+function AppIcon() {
+  return <Image src={appIcon} alt="" sizes="32px" className="size-8 shrink-0 rounded-full" />;
 }
 
 function initialsOf(value: string): string {

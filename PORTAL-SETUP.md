@@ -108,20 +108,23 @@ with a Google account that already has access to that client's property, and
 pick the property. We ask for read-only access. The refresh token is
 encrypted with `PORTAL_ENCRYPTION_KEY` before it is stored.
 
-While the app is unverified, Google shows an "unverified app" warning and
-limits it to accounts added as test users; publishing it removes that.
+On the consent screen choose **External**, then press **Publish app**. Left in
+*Testing*, Google expires the connection after seven days. Published but
+unverified, it shows an "unverified app" warning you can click through.
 
 ## 5. Facebook and Instagram (optional)
 
 Same shape as Search Console, and the same honesty: with nothing connected
 the performance panels say so rather than showing zeros.
 
-1. In the Meta developer console, create an app and add **Facebook Login**.
+1. In the Meta developer console, create an app with the use case **Manage
+   everything on your Page**.
 2. Add the redirect URI
    `https://www.getclickworks.com/api/portal/meta/callback`.
-3. Request these permissions: `pages_show_list`, `pages_read_engagement`,
-   `read_insights`, `instagram_basic`, `instagram_manage_insights`. All of
-   them are read-only — nothing here can post.
+3. Add these permissions: `business_management`, `pages_show_list`,
+   `pages_read_engagement`, `read_insights`, `instagram_basic`,
+   `instagram_manage_insights`. None of them can post. `business_management`
+   is broader than reading; it is needed to list Pages held in Business Suite.
 4. Set `META_APP_ID`, `META_APP_SECRET` and `META_REDIRECT_URI`.
 
 Then, in the team portal, open a client → **Connections** → connect the
