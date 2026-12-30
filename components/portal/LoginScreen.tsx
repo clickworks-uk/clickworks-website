@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LoginForm } from "@/app/portal/login/LoginForm";
 import { Container } from "@/components/Container";
 import { CookieButton } from "@/components/CookieButton";
@@ -33,14 +32,6 @@ export function LoginScreen({ portal }: { portal: keyof typeof PORTALS }) {
                 <br />
                 {name}
               </h1>
-              <p className="font-retro mt-5 text-2xl sm:text-4xl">
-                <Link
-                  href={other.path}
-                  className="underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                >
-                  {other.path} for {other.name}
-                </Link>
-              </p>
             </div>
 
             <div className="flex w-full max-w-md flex-col justify-center self-center rounded-[28px] bg-paper p-7 shadow-soft sm:p-10 lg:min-h-[20rem]">
