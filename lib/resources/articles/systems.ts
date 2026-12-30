@@ -188,4 +188,38 @@ export const SYSTEMS: Draft[] = [
       "That is a half-day of work, once, and it is the difference between changing supplier being an inconvenience and being a crisis.",
     ],
   },
+
+  {
+    slug: "what-is-two-factor-authentication",
+    title: "What is two-factor authentication and why insist on it?",
+    excerpt:
+      "A second proof that it is really you, on top of your password. It means a stolen password on its own is usually not enough to get into the account.",
+    publishedOn: "2026-12-30",
+    author: AUTHOR,
+    topic: "Systems",
+    body: [
+      "Two-factor authentication asks for a second proof that it is really you, on top of your password. That might be a code from an app on your phone or a tap on a security key. It matters because a stolen or guessed password on its own is then usually not enough to get in. You will also see it called two-step verification.",
+      { heading: "Why a password is not enough" },
+      "Passwords leak when a website is breached, get reused across accounts and can be typed into a convincing fake sign-in page. You may not know it has happened until somebody else is signed in. A second step puts another obstacle in the way.",
+      { heading: "The kinds you will meet" },
+      {
+        list: [
+          "A code sent by text message. Easy to set up and much better than nothing, though one of the weaker options.",
+          "A code from an authenticator app. It works without a phone signal and does not travel by text.",
+          "A prompt on your phone asking you to approve a sign-in. Never approve one you did not start.",
+          "A security key or passkey. Built to work only with the genuine website, which makes fake sign-in pages far less useful to a criminal.",
+        ],
+      },
+      "The UK's National Cyber Security Centre recommends passkeys where a service offers them, and two-step verification where it does not. Any form of second step is better than none.",
+      { heading: "Where to switch it on first" },
+      "Start with email, because password resets for your other accounts usually arrive there. Then do banking and payments, accounting software, your website and domain name, social media accounts and anywhere customer details are kept. Give administrator accounts particular attention.",
+      { heading: "Plan for a lost phone" },
+      "Most services give you backup codes when you set up a second step. Save them somewhere safe that does not depend on the phone, and check that you can find them. For important accounts, register a second method or a second key where the service allows it.",
+      "Make sure the business does not rely on one person's handset. Each member of staff should have their own sign-in, and somebody else should be able to recover access if that person is away or leaves.",
+      { heading: "It is not a complete defence" },
+      "Criminals sometimes try to talk people out of their codes, pretending to be a supplier, a bank or your own IT support. Tell your team that codes are never shared, by phone, email or message. If an unexpected code or prompt arrives, treat it as a sign that somebody may have your password, and change it.",
+      { heading: "Why insist" },
+      "One unprotected account can be the way into several others. Making the second step a condition of using work systems costs a little patience at sign-in, and it is far easier than explaining to customers why somebody else has been writing to them from your address.",
+    ],
+  },
 ];

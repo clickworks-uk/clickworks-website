@@ -41,3 +41,6 @@ From Unsplash, under the Unsplash License (free for commercial use).
 - how-to-ask-customers-for-reviews: https://images.unsplash.com/photo-1600880292203-757bb62b4baf
 - how-to-reply-to-a-bad-review: https://images.unsplash.com/photo-1556761175-b413da4baf72
 - automating-invoice-chasing-politely: https://images.unsplash.com/photo-1563013544-824ae1b704d3
+- how-often-should-you-publish: https://images.unsplash.com/photo-1435527173128-983b87201f4d
+- what-should-your-home-page-say: https://images.unsplash.com/photo-1581291518857-4e27b48ff24e
+- what-is-two-factor-authentication: https://images.unsplash.com/photo-1633265486064-086b219458ec

@@ -92,7 +92,7 @@ actually knows should be deleted from this list, not written badly.
 - [x] How do you find the questions your customers are actually asking?
 - [x] What makes a service page rank?
 - [x] Do you need a blog?
-- [ ] How often should you publish?
+- [x] How often should you publish?
 - [x] What is a content cluster and why does it beat one long page?
 - [x] How do you write a case study when the client will not share numbers?
 - [x] What should go on a pricing page if you do not publish prices?
@@ -106,6 +106,7 @@ actually knows should be deleted from this list, not written badly.
 - [x] How do you tell whether an agency is any good before you hire them?
 - [x] How do you ask customers for reviews without being awkward?
 - [x] How do you reply to a bad review?
+- [x] What should your home page say?
 
 ## Systems
 
@@ -122,7 +123,7 @@ actually knows should be deleted from this list, not written badly.
 - [ ] What does UK GDPR actually require of a small business's systems?
 - [ ] Where should your data live, and does the country matter?
 - [ ] How do you give a contractor access without giving them everything?
-- [ ] What is two-factor authentication and why insist on it?
+- [x] What is two-factor authentication and why insist on it?
 - [ ] Backups: what to keep, where, and how often to test them
 - [ ] What does Making Tax Digital mean for your systems?
 - [ ] How many tools is too many?
