@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { takeAttempt } from "@/lib/auth/rate-limit";
+import { FELIX_ENABLED } from "@/lib/company";
 import {
   FELIX_MODEL,
   MAX_MESSAGE,
@@ -27,6 +28,8 @@ import { answerFromSite } from "@/lib/felix-answers";
 const LIMIT = 40;
 
 export async function POST(request: Request) {
+  if (!FELIX_ENABLED) return new Response(null, { status: 404 });
+
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     request.headers.get("x-real-ip") ||

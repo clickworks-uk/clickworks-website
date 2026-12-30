@@ -1,7 +1,9 @@
 "use server";
 
-import { signOut } from "@/auth";
+import { auth, signOut } from "@/auth";
 
 export async function signOutAction(): Promise<void> {
-  await signOut({ redirectTo: "/portal/login" });
+  const session = await auth();
+  const door = session?.user?.role === "client" ? "/client" : "/portal/login";
+  await signOut({ redirectTo: door });
 }

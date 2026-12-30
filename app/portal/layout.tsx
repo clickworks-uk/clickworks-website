@@ -17,17 +17,10 @@ export default async function PortalLayout({
 
   /*
     Signed out — the login screen — gets no shell. A rail full of links to
-    places you cannot go is just a list of locked doors.
+    places you cannot go is just a list of locked doors. The screen brings
+    its own bar, main and footer.
   */
-  if (!session?.user) {
-    return (
-      <div className="min-h-screen bg-paper-soft">
-        <main id="main" className="mx-auto w-full max-w-6xl px-5 py-14">
-          {children}
-        </main>
-      </div>
-    );
-  }
+  if (!session?.user) return <>{children}</>;
 
   const employee = session.user.role === "employee";
 

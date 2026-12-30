@@ -4,7 +4,7 @@ import { CookieButton } from "@/components/CookieButton";
 import { StructuredData } from "@/components/StructuredData";
 import { Felix } from "@/components/Felix";
 import { voiceAgentId } from "@/lib/felix";
-import { COOKIE_BANNER } from "@/lib/company";
+import { COOKIE_BANNER, FELIX_ENABLED } from "@/lib/company";
 
 /*
   The public site's chrome. It lives here rather than in the root layout
@@ -31,7 +31,7 @@ export default function SiteLayout({
         component stays a plain client component and the page does not have
         to know whether voice is connected.
       */}
-      <Felix voiceAgentId={voiceAgentId()} />
+      {FELIX_ENABLED && <Felix voiceAgentId={voiceAgentId()} />}
     </>
   );
 }

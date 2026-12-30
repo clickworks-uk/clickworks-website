@@ -11,7 +11,12 @@ import { NAV_LINKS } from "@/lib/nav";
 import { clsx } from "@/lib/clsx";
 
 
-export function Navbar() {
+export function Navbar({
+  account,
+}: {
+  /** A person icon at the right-hand end. Only the sign-in screens have one. */
+  account?: { href: string; label: string };
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [retracted, setRetracted] = useState(false);
@@ -204,6 +209,22 @@ export function Navbar() {
                 Get Started
               </a>
             </div>
+
+            {account && (
+              <Link
+                href={account.href}
+                aria-label={account.label}
+                title={account.label}
+                className={clsx(
+                  "absolute right-11 size-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 md:right-0",
+                  open ? "hidden md:inline-flex" : "inline-flex",
+                )}
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-7">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2a7.2 7.2 0 0 1-6-3.22c.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08a7.2 7.2 0 0 1-6 3.22z" />
+                </svg>
+              </Link>
+            )}
 
             {/*
               While the sheet is open the phone bar swaps to the close control

@@ -226,6 +226,22 @@
     }
   }
 
+  /* The sign-in screens open part-way through the bloom, already in colour. */
+  .hero-sky-lit::before {
+    animation-delay: -4s;
+  }
+
+  .hero-sky-lit::after {
+    animation-delay: -5s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-sky-lit::before,
+    .hero-sky-lit::after {
+      transform: scale(1.8);
+    }
+  }
+
   /* Horizontal carousel rails: snap, no visible scrollbar */
   .no-scrollbar {
     scrollbar-width: none;

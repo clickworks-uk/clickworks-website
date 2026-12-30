@@ -18,7 +18,9 @@ export default auth((req) => {
 
   const user = req.auth?.user;
   if (!user) {
-    const url = new URL("/portal/login", req.nextUrl.origin);
+    // Each portal has its own front door.
+    const door = pathname.startsWith("/portal/client") ? "/client" : "/portal/login";
+    const url = new URL(door, req.nextUrl.origin);
     return NextResponse.redirect(url);
   }
 

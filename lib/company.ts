@@ -77,6 +77,13 @@ export const SOCIAL_HANDLE = "@getclickworks";
 export const TRACKING_ENABLED = false;
 
 /**
+ * Felix, the assistant in the corner. Switched off for now: false removes the
+ * widget, closes his API route and drops him from the privacy policy. His
+ * code stays, so true brings him back.
+ */
+export const FELIX_ENABLED: boolean = false;
+
+/**
  * Whether the public site asks about cookies. It asks ahead of any optional
  * ones, so an answer is on record before there is anything to switch on.
  */

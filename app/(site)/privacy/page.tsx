@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/LegalPage";
-import { PRIVACY_CONTACT, TRACKING_ENABLED, TRADING_NAME } from "@/lib/company";
+import { FELIX_ENABLED, PRIVACY_CONTACT, TRACKING_ENABLED, TRADING_NAME } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Privacy Policy - Clickworks",
@@ -49,21 +49,25 @@ export default function PrivacyPage() {
           If you sign up to the newsletter, we collect the email address you
           give us, and nothing else.
         </p>
-        <p>
-          If you use Felix, our chat assistant, what you type is{" "}
-          {AI_CHAT
-            ? "sent to an AI model to write the reply"
-            : "sent to our website only to choose a reply"}
-          . Felix is not a person. We do not save the conversation, and we ask
-          you not to put sensitive information into it.
-        </p>
-        <p>
-          If you use Felix&rsquo;s call button, your browser asks to use your
-          microphone and turns what you say into text. Some browsers send the
-          audio to their maker, such as Google or Apple, to do this. We do not
-          receive or store the recording; the text is treated like a typed
-          message.
-        </p>
+        {FELIX_ENABLED && (
+          <>
+            <p>
+              If you use Felix, our chat assistant, what you type is{" "}
+              {AI_CHAT
+                ? "sent to an AI model to write the reply"
+                : "sent to our website only to choose a reply"}
+              . Felix is not a person. We do not save the conversation, and we ask
+              you not to put sensitive information into it.
+            </p>
+            <p>
+              If you use Felix&rsquo;s call button, your browser asks to use your
+              microphone and turns what you say into text. Some browsers send the
+              audio to their maker, such as Google or Apple, to do this. We do not
+              receive or store the recording; the text is treated like a typed
+              message.
+            </p>
+          </>
+        )}
         <p>
           If you message us on WhatsApp, we receive your number, the name on
           your WhatsApp profile and what you send, and use them to reply.
@@ -109,10 +113,10 @@ export default function PrivacyPage() {
         <p>
           We do not sell personal data, and we do not share it for advertising.
           Data is processed by our hosting provider purely to deliver the site,
-          enquiries are passed through Resend, our email provider, purely to
-          deliver them to our inbox, and chat messages are processed by our
-          hosting provider{AI_CHAT ? " and by Anthropic, who make the AI model," : ""}{" "}
-          to produce Felix&rsquo;s replies.
+          and enquiries are passed through Resend, our email provider, purely to
+          deliver them to our inbox.
+          {FELIX_ENABLED &&
+            ` Chat messages are processed by our hosting provider${AI_CHAT ? " and by Anthropic, who make the AI model," : ""} to produce Felix’s replies.`}
         </p>
       </LegalSection>
 
