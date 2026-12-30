@@ -813,6 +813,8 @@ export const MARKETING: Draft[] = [
       { heading: "What can go elsewhere" },
       "The home page is a signpost. Give each main service a short, clear summary and a link to its own page, where the detail belongs. Company history, long lists of features and news can all live further in.",
       "Avoid openings that welcome people to the website or describe you as passionate and dedicated. Almost any business could say the same, so those words tell a visitor nothing.",
+      { heading: "Answer the doubts early" },
+      "Think about what stops somebody getting in touch: whether you cover their area, whether their job is too small or whether there is any commitment in asking. A sentence on each, placed near your button, can settle the question before they go looking elsewhere.",
       { heading: "Check it on a phone" },
       "Open the page on your own phone using mobile data. Can you read the first line without zooming? Is the button within reach of a thumb? Does a large picture or pop-up push the point off the screen? Fix those before changing colours or adding animation.",
       "Then read it once a season. Services, areas and opening times drift, and the home page is often the last place anyone thinks to update.",
