@@ -290,4 +290,40 @@ export const AUTOMATION: Draft[] = [
       "Send the whole sequence to yourself and read it as a customer who simply forgot. If any message would make you wince, rewrite it. Then watch how long invoices take to be paid and listen for complaints, and adjust the timing if either tells you to.",
     ],
   },
+
+  {
+    slug: "how-do-you-know-an-automation-is-still-working",
+    title: "How do you know an automation is still working?",
+    excerpt:
+      "Do not wait for a customer to tell you. Have it report failures, check that the expected work actually happened and give one person the job of looking.",
+    publishedOn: "2026-12-31",
+    author: AUTHOR,
+    topic: "Automation",
+    body: [
+      "You know an automation is working when something checks that the expected result happened and tells a named person when it did not. Silence is not proof. Many failures are quiet: the reminders simply stop, and nobody notices until a customer does not turn up.",
+      { heading: "Why they stop" },
+      "The automation often depends on things you do not control. A password expires, a supplier changes their system, somebody renames a column in a spreadsheet or a payment card for a subscription lapses. The automation itself may be exactly as you left it.",
+      { heading: "Alert on failure, then go further" },
+      "Most tools can send a message when a step fails. Switch that on and send it somewhere a person will read it, not to an address nobody opens.",
+      "That only covers errors the tool can see. It will not tell you that nothing ran at all, or that it ran and produced the wrong thing. So check the outcome as well.",
+      {
+        list: [
+          "Count what went in and what came out, such as enquiries received and records created.",
+          "Send a short daily or weekly summary of what was done, so that an empty one stands out.",
+          "Keep a log showing what happened to each item and when.",
+          "Put a test item through from time to time and follow it to the end.",
+        ],
+      },
+      { heading: "Know what normal looks like" },
+      "A check is only useful if somebody can tell when the answer is odd. Note roughly how many items usually pass through in a day or a week, and how long each step takes. Then a sudden drop to nothing, a sharp rise or a queue that keeps growing is obvious, even when no error has been raised.",
+      "Allow for quiet periods such as weekends and holidays, so that people do not learn to ignore the warning. An alert that cries wolf every week will be switched off or filtered away. Send fewer, clearer messages that say what failed, when and what to do about it.",
+      { heading: "Give it an owner" },
+      "Name one person who looks at the alerts and summaries, and another who covers when they are away. Write down in plain English what the automation does, which accounts it uses and how to do the job by hand if it stops.",
+      { heading: "Decide what happens when it fails" },
+      "Choose in advance whether items should wait in a queue, be passed to a person or be tried again. Trying again is not always safe: a repeated step can send the same message or raise the same invoice twice. Make sure the record shows what has already been done.",
+      { heading: "Review it now and then" },
+      "Every few months, ask whether the automation still matches how the business works. Prices, staff and services change. One that runs perfectly while sending out last year's information is still broken.",
+      "If nobody would notice for a week that it had stopped, either add a check or ask whether the job needed doing at all.",
+    ],
+  },
 ];

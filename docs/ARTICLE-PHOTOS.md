@@ -44,3 +44,6 @@ From Unsplash, under the Unsplash License (free for commercial use).
 - how-often-should-you-publish: https://images.unsplash.com/photo-1435527173128-983b87201f4d
 - what-should-your-home-page-say: https://images.unsplash.com/photo-1581291518857-4e27b48ff24e
 - what-is-two-factor-authentication: https://images.unsplash.com/photo-1633265486064-086b219458ec
+- how-to-get-repeat-work-from-past-customers: https://images.unsplash.com/photo-1521791136064-7986c2920216
+- should-a-small-business-pay-for-online-adverts: https://images.unsplash.com/photo-1557838923-2985c318be48
+- how-do-you-know-an-automation-is-still-working: https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3

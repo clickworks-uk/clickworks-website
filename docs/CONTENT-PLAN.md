@@ -50,7 +50,7 @@ actually knows should be deleted from this list, not written badly.
 - [x] Automating appointment reminders: what to send and when
 - [x] How do you automate invoice chasing without damaging the relationship?
 - [ ] What should a handover between two people look like once it is automated?
-- [ ] How do you know an automation is still working?
+- [x] How do you know an automation is still working?
 - [ ] What should you do when an automation gets something wrong?
 - [ ] Automation for a business with no software to speak of
 - [ ] When is a person cheaper than an automation?
@@ -107,6 +107,8 @@ actually knows should be deleted from this list, not written badly.
 - [x] How do you ask customers for reviews without being awkward?
 - [x] How do you reply to a bad review?
 - [x] What should your home page say?
+- [x] How do you get repeat work from past customers?
+- [x] Should a small business pay for online adverts?
 
 ## Systems
 
