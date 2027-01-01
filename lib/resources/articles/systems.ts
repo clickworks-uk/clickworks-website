@@ -222,4 +222,41 @@ export const SYSTEMS: Draft[] = [
       "One unprotected account can be the way into several others. Making the second step a condition of using work systems costs a little patience at sign-in, and it is far easier than explaining to customers why somebody else has been writing to them from your address.",
     ],
   },
+
+  {
+    slug: "what-to-back-up-and-how-often",
+    title: "What should a small business back up, and how often?",
+    excerpt:
+      "Back up what you could not run without, keep a copy somewhere separate, do it automatically as often as you can afford to lose work and test a restore.",
+    publishedOn: "2027-01-01",
+    author: AUTHOR,
+    topic: "Systems",
+    body: [
+      "Back up anything the business could not run without, keep at least one copy well away from the original, make it happen automatically and test that you can get it back. How often depends on how much work you could bear to redo.",
+      { heading: "Work out what matters" },
+      "Imagine the laptop is gone and the office is locked. What would you need first? The usual answers are customer records, accounts and invoices, emails, calendars, contracts, job photographs and the files behind your website. Check phones and tablets too, which often hold the only copy of something.",
+      "Do not assume that a cloud service is a backup. Many keep your files available and in step across devices, which also means a deletion or a damaged file can be copied everywhere. Find out what each service can recover and for how long.",
+      { heading: "Keep copies apart" },
+      "A copy on a drive that stays plugged in can be lost to the same theft, fire or malicious software as the original. The National Cyber Security Centre advises keeping backups separate from the computer they came from, and cloud storage is one practical way to do that. Protect the backup account with its own strong password and a second sign-in step.",
+      { heading: "How often" },
+      {
+        list: [
+          "Records that change all day, such as bookings and orders, at least daily.",
+          "Working files, daily or whenever you finish a significant piece of work.",
+          "Things that rarely change, whenever they do change.",
+        ],
+      },
+      "Keep several earlier versions, not only the latest. Some problems are not noticed for weeks, and a single copy may already contain them.",
+      { heading: "Test the restore" },
+      "A backup you have never restored from is a hope. Every so often, choose a file, recover it and open it. Once in a while, try something larger, such as a whole folder or an export of your customer list, and note how long it takes.",
+      { heading: "Think about who can delete it" },
+      "Backups are only useful if the same mistake or the same intruder cannot remove them. Limit who can change or delete them, and do not use an everyday sign-in for the backup account. When somebody leaves the business, check what they could reach.",
+      { heading: "Remember personal information" },
+      "A backup of customer records holds personal data, so it needs the same care as the original. Choose a service that encrypts what it stores, keep drives locked away and do not keep old copies for ever without a reason. Make sure you know how to remove or dispose of them safely.",
+      { heading: "When something goes wrong" },
+      "Do not plug a backup drive into a computer you suspect is infected. Get the device checked or rebuilt first, then restore, and look over the recovered files before carrying on as normal.",
+      { heading: "Write it down" },
+      "On one page, record what is backed up, where it goes, how often, who checks it and how to restore it. Keep that page somewhere you can reach without the systems it describes. Then make sure at least one other person knows where it is.",
+    ],
+  },
 ];

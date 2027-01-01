@@ -109,6 +109,8 @@ actually knows should be deleted from this list, not written badly.
 - [x] What should your home page say?
 - [x] How do you get repeat work from past customers?
 - [x] Should a small business pay for online adverts?
+- [x] How do you write a simple marketing plan for the year?
+- [x] What should go on your Google Business Profile?
 
 ## Systems
 
@@ -126,7 +128,7 @@ actually knows should be deleted from this list, not written badly.
 - [ ] Where should your data live, and does the country matter?
 - [ ] How do you give a contractor access without giving them everything?
 - [x] What is two-factor authentication and why insist on it?
-- [ ] Backups: what to keep, where, and how often to test them
+- [x] Backups: what to keep, where, and how often to test them
 - [ ] What does Making Tax Digital mean for your systems?
 - [ ] How many tools is too many?
 - [ ] Build or buy: when is custom software the right answer?
