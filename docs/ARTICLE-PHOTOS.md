@@ -50,3 +50,6 @@ From Unsplash, under the Unsplash License (free for commercial use).
 - how-to-write-a-simple-marketing-plan: https://images.unsplash.com/photo-1512314889357-e157c22f938d
 - what-should-go-on-your-google-business-profile: https://images.unsplash.com/photo-1472851294608-062f824d29cc
 - what-to-back-up-and-how-often: https://images.unsplash.com/photo-1597852074816-d933c7d2b988
+- how-to-write-an-about-page: https://images.unsplash.com/photo-1455390582262-044cdead277a
+- what-to-do-when-enquiries-go-quiet: https://images.unsplash.com/photo-1501139083538-0139583c060f
+- what-to-check-before-buying-business-software: https://images.unsplash.com/photo-1556740758-90de374c12ad

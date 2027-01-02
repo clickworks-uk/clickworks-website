@@ -111,6 +111,8 @@ actually knows should be deleted from this list, not written badly.
 - [x] Should a small business pay for online adverts?
 - [x] How do you write a simple marketing plan for the year?
 - [x] What should go on your Google Business Profile?
+- [x] How do you write an About page people believe?
+- [x] What should you do when enquiries go quiet?
 
 ## Systems
 
@@ -122,7 +124,7 @@ actually knows should be deleted from this list, not written badly.
 - [ ] What is a webhook, and why is it better than polling?
 - [ ] How do you clean up a customer list before a migration?
 - [ ] Which system should be the single source of truth?
-- [ ] What should you check before buying business software?
+- [x] What should you check before buying business software?
 - [ ] How do you run a migration without losing a fortnight?
 - [ ] What does UK GDPR actually require of a small business's systems?
 - [ ] Where should your data live, and does the country matter?
